@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   vector.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:46 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/09/11 18:56:29 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/09/12 13:50:16 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,11 @@
 # define VECTOR_H
 # include "math.h"
 
-typedef struct s_vector
+typedef struct s_vec
 {
-    float	v_x;
-    float	v_y;
-    float	v_z;
-}	t_vector;
-
-typedef struct s_point
-{
-    float	p_x;
-    float	p_y;
-    float	p_z;
-}	t_point;
+    double x;
+    double y;
+    double z;
+}   t_vec;
 
 #endif

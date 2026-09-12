@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/09/10 17:52:34 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/09/12 13:50:10 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,21 +20,15 @@
 # include <string.h>
 # include <unistd.h>
 # include "libft.h"
-
-typedef struct s_vec
-{
-    double x;
-    double y;
-    double z;
-}   t_vec;
+# include "vector.h"
 
 typedef t_vec t_color;
 
-typedef e_num e_type
+typedef enum e_type
 {
-    SPHERE;
-    PLANE;
-    CYLINDER;
+    SPHERE,
+    PLANE,
+    CYLINDER
 }   t_type;
 
 typedef struct s_object
@@ -48,7 +42,7 @@ typedef struct s_object
     struct  s_object    *next;
 }   t_object;
 
-tydef struct s_data
+typedef struct s_data
 {
     t_color             amb_color;
     double              amb_ratio;
