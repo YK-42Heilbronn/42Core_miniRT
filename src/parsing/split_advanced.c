@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 16:45:29 by ileongar          #+#    #+#             */
-/*   Updated: 2026/09/12 17:18:20 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/09/12 21:28:31 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,15 +28,15 @@ int char_count(const char *str, char c)
     return (n);
 }
 
-void    free_fields(char **f)
+void    free_fields(char **field)
 {
     int i;
     
     i = 0;
     while (i < 3)
     {
-        free(f[i]);
-        f[i] = NULL;
+        free(field[i]);
+        field[i] = NULL;
         i++;
     }
 }
@@ -49,15 +49,15 @@ int fill_fields(const char *str, char del, char **output)
 
     i = 0;
     start = 0;
-    f = 0;
-    while (f < 3)
+    field = 0;
+    while (field < 3)
     {
         while (str[i] && str[i] != del)
             i++;
         if (i == start)
             return (1);
         output[f] = ft_substr(str, (unsigned int)start, (size_t)(i - start));
-        if (!output[f])
+        if (!output[field])
             return (1);
         f++;
         if (str[i])
