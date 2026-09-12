@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:23:13 by ileongar          #+#    #+#             */
-/*   Updated: 2026/09/12 21:48:36 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/09/12 22:17:34 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,25 @@ int parsing_direction(const char *str, t_vec *vec)
 
 int parsing_color(char const *str, t_color *color)
 {
+    char    *field[3];
+    double  comp_color[3];
+    int     i;
     
+    if (split_advanced(str, ',', field))
+        return (1);
+    i = 0;
+    while (i < 3)
+    {
+        if(ft_atou(field[i], &comp_color[i]))
+        {
+            free_fields[field];
+            return (1);
+        }
+        i++;
+    }
+    free_fields(field);
+    color->x = comp_color[0];
+    color->y = comp_color[1];
+    color->z = comp_color[2];
+    return (0);
 }
