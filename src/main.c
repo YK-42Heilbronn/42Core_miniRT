@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:20:07 by ileongar          #+#    #+#             */
-/*   Updated: 2026/09/12 14:37:31 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/09/12 22:45:13 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int main(int argc, char **argv)
     
     if (argc != 2)
     {
-        error_message("usage: ./miniRT <scene.rt>");
+        report_error("usage: ./miniRT <scene.rt>");
         return (1);
     }
     ft_bzero(&data, sizeof(t_data));
@@ -27,7 +27,7 @@ int main(int argc, char **argv)
     if (init_window(&data))
     {
         free_data(&data);
-        error_message("MiniLibX initialisation failed\n");
+        report_error("MiniLibX initialisation failed\n");
         return (1);
     }
     setup_hooks(&data);
