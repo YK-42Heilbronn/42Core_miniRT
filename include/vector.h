@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:46 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/09/12 13:50:16 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/09/12 14:59:31 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,5 +20,11 @@ typedef struct s_vec
     double y;
     double z;
 }   t_vec;
+
+// vec_ops_1.c
+t_vec* get_world_basis_vector(int axis);
+double get_vec_len(t_vec *vec);
+void normalize_vec(t_vec *vec);
+
 
 #endif
