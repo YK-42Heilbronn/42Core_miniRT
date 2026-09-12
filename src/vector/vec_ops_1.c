@@ -6,23 +6,91 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:07:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/09/12 14:16:45 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/09/12 17:26:05 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "vector.h"
 
-// t_vec* add_vecs(t_vec *vec_1, t_vec *vec_2)
-// {
-// 	t_vec *new_vec;
 
-// 	new_vec = (t_vec*)malloc(sizeof(t_vec));
-
-// 	new_vec->x = 
-// }
-
+void scale_vec(t_vec *vec, double scale)
+{
+	vec->x = vec->x * scale;
+	vec->y = vec->y * scale;
+	vec->z = vec->z * scale;
+}
 
 /*
+vector addition result resultant of the multiple vectors
+this resultant vector is the effect of produced by given multiple vectors
+*/
+t_vec add_vecs(t_vec *vec_1, t_vec *vec_2)
+{
+	t_vec new_vec;
+
+	new_vec.x = vec_1->x + vec_1->x;
+	new_vec.y = vec_1->y + vec_2->y;
+	new_vec.z = vec_1->z + vec_2->z;
+
+	return (new_vec);
+}
+
+/*
+vector substraction result the relative displacement between multiple vectors
+which is also an effect produced by given multiple vectors
+it measures the positional information(difference between one vector to another vector) among vectors
+*/
+t_vec sub_vecs(t_vec *vec_1, t_vec *vec_2)
+{
+	t_vec new_vec;
+
+	new_vec.x = vec_1->x - vec_1->x;
+	new_vec.y = vec_1->y - vec_2->y;
+	new_vec.z = vec_1->z - vec_2->z;
+
+	return (new_vec);
+}
+
+// Vector Multiplication
+/*
+
+dot product between 2 vectors tells the angle between given 2 vectors
+====================================================
+
+basis vectors = i  j  k
+vector 1      = a1 b1 c1
+vector 2      = a2 b2 c2
+-----------------------------
+vec_1 . vec_2 = ||vec_1||*||vec_2||*cos(angle)
+vec_1 . vec_2 = a1*a2 + b1*b2 + c1*c2
+||vec_1|| = vec_1 len
+||vec_2|| = vec_2 len
+cos(angle) = angle between vec_1 & vec_2
+
+*/
+double dot_product(t_vec *vec_1, t_vec *vec_2)
+{
+	double right_hand;
+	double vec_1_len;
+	double vec_2_len;
+	double value;
+	double angle;
+
+	right_hand = (vec_1->x*vec_2->x)+(vec_1->y*vec_2->y)+(vec_1->z*vec_2->z);
+	vec_1_len = get_vec_len(vec_1);
+	vec_2_len = get_vec_len(vec_2);
+
+	value = right_hand/(vec_1_len*vec_2_len);
+	angle = acos(value) * (180.0 / M_PI);
+
+	return (angle);
+}
+
+/*
+
+cross product between 2 vectors result a 3rd vector,
+perpendicular to given 2 vectors
+====================================================
 
 basis vectors = i  j  k
 vector 1      = a1 b1 c1
@@ -33,6 +101,7 @@ coeff_y = ((a1*c2)-(a2*c1)) j
 coeff_z = ((a1*b2)-(a2*b1)) k
 
 normal_vec = coeff_x.i + coeff_y.j + coeff_z.k
+
 */
 t_vec* cross_product(t_vec *vec_1, t_vec *vec_2)
 {
