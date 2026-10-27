@@ -6,12 +6,11 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 22:50:32 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 21:17:24 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/10/27 21:23:55 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include 'minirt.h'
-
+#include "minirt.h"
 
 int parsing_plane(t_data *data, char *token)
 {

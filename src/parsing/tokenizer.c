@@ -6,11 +6,11 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 20:00:25 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 20:33:19 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/10/27 21:23:37 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include 'minirt.h'
+#include "minirt.h"
 
 /* every whitespace character becomes a plain space so that a singe ft_split on ' ' handles one or more spaces and arrays */
 

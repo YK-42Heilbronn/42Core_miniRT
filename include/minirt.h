@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 19:33:23 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/10/27 21:47:01 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,10 @@
 # include "libft.h"
 # include "vector.h"
 
-#define EPSILON 1e-6
+# define EPSILON 1e-6
+
+# define FOV_MIN 0.0
+#define FOV_MAX 180.0
 
 typedef t_vec t_color;
 
@@ -48,16 +51,16 @@ typedef struct s_data
 {
     t_color             amb_color;
     double              amb_ratio;
+    int                 amb_set;
     t_vec               cam_pos;
     t_vec               cam_dir;
+    int                 cam_set;
     double              fov;
     t_vec               light_pos;
     double              light_ratio;
     t_color             light_color;
-    t_object            *objects;
-    int                 amb_set;
-    int                 cam_set;
     int                 light_set;
+    t_object            *objects;
     char                *error_message;
     int                 error_line;
     void                *mlx;
