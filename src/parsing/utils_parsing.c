@@ -1,27 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cleanup.c                                          :+:      :+:    :+:   */
+/*   utils_parsing.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/12 22:28:44 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 20:11:31 by ileongar         ###   ########.fr       */
+/*   Created: 2026/09/12 17:38:55 by ileongar          #+#    #+#             */
+/*   Updated: 2026/10/27 20:38:39 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-void    free_objects(t_object *object)
+/* digits only, 0-255, converted straingt into [0.0, 1.0] range */
+
+int ft_atou(const char *str, double *output)
 {
-    t_object    *next;
+    int i;
+    int value;
     
-    while (object)
+    i = 0;
+    value = 0;
+    while (str[i] >= '0' && str[i] <= '9')
     {
-        next = object->next;
-        free(object);
-        object = next;
+        value = value * 10 + (str[i] - '0');
+        if (value > 255)
+            return (1);
+        i++;
     }
+    if (i == 0 || str[i] != '\0')
+        return (1);
+    *output = (double)value / 255.0;
+    return (0);
 }
 
 /* 
@@ -33,19 +43,4 @@ void free_data(t_data *data)
 {
     free_objects(data->objects);
     data->objects = NULL;
-}
-
-void free_split(chat **token)
-{
-    int i;
-
-    if (!array)
-        return ;
-    i = 0;
-    while (array[i])
-    {
-        free(array[i]);
-        i++;
-    }
-    free(array);
 }
