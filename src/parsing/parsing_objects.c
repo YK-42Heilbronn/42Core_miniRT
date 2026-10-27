@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 22:50:32 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 19:50:38 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:08:32 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_object    *object_new(t_type type)
     return (object);
 }
 
-void add_object(t_data *data, t_object *object)
+void object_add(t_data *data, t_object *object)
 {
     t_object    *last;
     
@@ -38,10 +38,14 @@ void add_object(t_data *data, t_object *object)
     last->next = object;
 }
 
+/* the diameter is halved here, so the renderer only sees a radius */
 
-//add_object()
+int parse_sphere(t_data *data, char **tok)
+{
+    
+}
 
-//parsing_sphere
+
 
 //parsing_cylinder
 

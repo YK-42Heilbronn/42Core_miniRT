@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 22:28:44 by ileongar          #+#    #+#             */
-/*   Updated: 2026/09/12 22:57:08 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:11:31 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,4 +33,19 @@ void free_data(t_data *data)
 {
     free_objects(data->objects);
     data->objects = NULL;
+}
+
+void free_split(chat **token)
+{
+    int i;
+
+    if (!array)
+        return ;
+    i = 0;
+    while (array[i])
+    {
+        free(array[i]);
+        i++;
+    }
+    free(array);
 }
