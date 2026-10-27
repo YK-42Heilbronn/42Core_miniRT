@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/09/12 21:43:46 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/10/27 19:33:23 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,8 @@ typedef struct s_data
     int                 amb_set;
     int                 cam_set;
     int                 light_set;
-    char                *err_message;
-    int                 err_line;
+    char                *error_message;
+    int                 error_line;
     void                *mlx;
     void                *window;
     void                *image;
