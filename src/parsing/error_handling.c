@@ -6,16 +6,11 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:30:11 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 20:39:39 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/10/29 22:05:03 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-
-/*
-** Function stores the message instead of printing it, so prase_lines can prefix
-** the line number once, tz the point where it knows it 
-*/
 
 int set_error(t_data *data, char *message)
 {
