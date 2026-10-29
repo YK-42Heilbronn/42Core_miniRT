@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 21:47:01 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/10/29 21:48:12 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,10 @@
 # include "vector.h"
 
 # define EPSILON 1e-6
+# define BUFFER_SIZE 4096
 
 # define FOV_MIN 0.0
-#define FOV_MAX 180.0
+# define FOV_MAX 180.0
 
 typedef t_vec t_color;
 
