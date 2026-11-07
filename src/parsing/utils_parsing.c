@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:38:55 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/29 22:05:09 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/07 17:31:23 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,4 +43,26 @@ void free_data(t_data *data)
 {
     free_objects(data->objects);
     data->objects = NULL;
+}
+
+int validate_scene(t_data *data)
+{
+    t_object    *object;
+
+    data->error_line = 0;
+    if (!data->amb_set)
+        return (set_error(data, "scene has no ambient light (A)"));
+    if (!data-> cam_set)
+        return (set_error(data, "scene has no camera (C)"));
+    if (!data->light_set)
+        return (set_error(data, "scene has no light (L)"));
+    data->cam_dir = normalize_vec(data->cam_dir); //double check with Yamini, name should be right
+    object = data->objects;
+    while(object)
+    {
+        if (object->type != SPHERE)
+            object->axis = normalize_vec(object->axis);
+        object = object->next;
+    }
+    return (0);
 }
