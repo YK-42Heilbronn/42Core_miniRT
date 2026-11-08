@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils_parsing.c                                    :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:38:55 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/07 17:31:23 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 17:45:12 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,27 @@ void free_data(t_data *data)
 {
     free_objects(data->objects);
     data->objects = NULL;
+}
+
+int set_error(t_data *data, char *message)
+{
+    data->error_message = message;
+    return (1);
+}
+
+int report_error(t_data *data)
+{
+    write(2, "Error\n", 6);
+    if (data->error_line > 0)
+    {
+        write(2, "line ", 5);
+        ft_putnbr_fd(data->error_line, 2);
+        write(2, ": ", 2);
+    }
+    if (data->error_message)
+        write(2, data->error_message, ft_strlen(data->error_message));
+    write(2, "\n", 1);
+    return (1);
 }
 
 int validate_scene(t_data *data)

@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:33:43 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 17:20:23 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 17:48:45 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ int parsing_scene(char *file, t_data *data)
     fd = open(file, 0_RDONLY);
     if (fd < 0)
         return(exit_with_error(data, strerror(errno)));
-    content = read_file(fd);
+    content = file_reader(fd);
     close (fd);
     if (!content)
         return (exit_with_error(data, "could not read the scene file"));
