@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:33:43 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:10:30 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:55:09 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,15 @@ int processing_line(t_data *data, char *content, int start, int length)
     char    **token;
     int     result;
 
+    if (length == 0)
+        return (0);
     line = ft_substr(content, (unsigned int)start, (size_t)length);
     if (!line)
-        return(set_error(data, "memory allocation failed"));
+        return(set_error(data, "ft_substr / memory allocation failed"));
     token = tokenizer(line);
     free(line);
     if (!token)
-        return(set_error(data, "memory allocation failed"));
+        return(set_error(data, "token / memory allocation failed"));
     result = 0;
     if (token[0])
         result = dispatch(data, token);
