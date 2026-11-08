@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 21:24:36 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/29 21:50:43 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 18:10:44 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ char *append_and_free(char *dest, char *buffer, ssize_t n)
 
 /* file reader puts the file into one string */
 
-char    *read_file(int fd)
+char    *file_reader(int fd)
 {
     char    buffer[BUFFER_SIZE];
     char    *content;

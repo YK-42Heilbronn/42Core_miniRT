@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 17:56:22 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 18:10:09 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,19 +115,19 @@ char        *append_and_free(char *dest, char *buffer, ssize_t n);
 char        *file_reader(int fd);
 
 /* parsing */
-int parsing_vector(const char *str, t_vec *vec);
-int parsing_direction(const char *str, t_vec *vec);
-int parsing_color(char const *str, t_color *color);
-int parsing_ambient(t_data *data, char **token);
-int parsing_light(t_data *d, char **token);
-int parsing_camera(t_data *d, char **token);
-int parsing_plane(t_data *data, char *token);
-int parsing_sphere(t_data *data, char **token);
-int parsing_cylinder(t_data *data, char **token);
-int extention_check(char *file);
-int processing_line(t_data *data, char *content, int start, int length);
-int parsing_lines(t_data *data, char *content);
-int exit_with_error(t_data *data, char *message);
-int parsing_scene(char *file, t_data *data);
+int         parsing_vector(const char *str, t_vec *vec);
+int         parsing_direction(const char *str, t_vec *vec);
+int         parsing_color(char const *str, t_color *color);
+int         parsing_ambient(t_data *data, char **token);
+int         parsing_light(t_data *d, char **token);
+int         parsing_camera(t_data *d, char **token);
+int         parsing_plane(t_data *data, char *token);
+int         parsing_sphere(t_data *data, char **token);
+int         parsing_cylinder(t_data *data, char **token);
+int         extention_check(char *file);
+int         processing_line(t_data *data, char *content, int start, int length);
+int         parsing_lines(t_data *data, char *content);
+int         exit_with_error(t_data *data, char *message);
+int         parsing_scene(char *file, t_data *data);
 
 #endif
