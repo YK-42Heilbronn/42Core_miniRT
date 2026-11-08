@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   vector.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:46 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/09/12 14:59:31 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/08 19:40:05 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef VECTOR_H
 # define VECTOR_H
-# include "math.h"
+# include <math.h>
+# include <stdlib.h>
 
 typedef struct s_vec
 {

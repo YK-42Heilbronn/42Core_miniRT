@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 18:56:51 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:31:06 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,9 +73,6 @@ typedef struct s_data
     int                 endian;
 }   t_data;
 
-/* main.c */
-int         main(int argc, char **argv);
-
 /* ft_atod */
 int         handle_sign(const char *str, int *sign);
 int         handle_digits(const char *str, double *value, int *count);
@@ -106,7 +103,7 @@ int         count_tokens(char **token);
 void        free_split(char **token);
 
 /* dispatch */
-int         id_token_match(const char **token, const char *id);
+int         id_token_match(const char *token, const char *id);
 int         input_argc(const char *id);
 int         dispatch(t_data *data, char **token);
 

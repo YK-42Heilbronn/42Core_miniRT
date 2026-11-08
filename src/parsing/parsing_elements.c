@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:22:15 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:14:58 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:32:51 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int parsing_light(t_data *data, char **token)
 {
     if (data->light_set)
         return (set_error(data, "light (L) declared more than once"));
-    if (parsing_vector(token[1], &d->light_pos))
+    if (parsing_vector(token[1], &data->light_pos))
         return (set_error(data, "light coordinates are not valid numbers"));
     if (ft_atod(token[2], &data->light_ratio))
         return (set_error(data, "light brightness is not a valid number"));
@@ -48,7 +48,7 @@ int parsing_camera(t_data *data, char **token)
 {
     if (data->cam_set)
         return (set_error(data, "camera (C) declared more than once"));
-    if (parsing_vector(token[1], &d->cam_pos))
+    if (parsing_vector(token[1], &data->cam_pos))
         return (set_error(data, "camera coordinates are not valid numbers"));
     if (parsing_direction(token[2], &data->cam_dir))
         return (set_error(data, "camera orientation must be a non-zero vector, with each component in the range [-1,1]"));

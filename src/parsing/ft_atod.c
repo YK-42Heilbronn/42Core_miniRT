@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:41:57 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 18:59:06 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:32:03 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int handle_fraction(const char *str, double *value, int *count)
         *value = *value + (double)(str[i] - '0') * scale;
         scale = scale * 0.1;
         i++;
-        (*count++);
+        (*count)++;
     }
     return (i);
 }

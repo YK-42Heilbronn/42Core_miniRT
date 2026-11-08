@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 16:45:29 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:01:07 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:36:50 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,10 +56,10 @@ int fill_fields(const char *str, char del, char **output)
             i++;
         if (i == start)
             return (1);
-        output[f] = ft_substr(str, (unsigned int)start, (size_t)(i - start));
+        output[field] = ft_substr(str, (unsigned int)start, (size_t)(i - start));
         if (!output[field])
             return (1);
-        f++;
+        field++;
         if (str[i])
             i++;
         start = i;
