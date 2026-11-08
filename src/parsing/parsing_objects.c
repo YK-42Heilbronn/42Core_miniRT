@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 22:50:32 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:35:50 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:45:42 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int parsing_sphere(t_data *data, char **token)
     if (object->radius <= 0.0)
         return(object_error(data, object, "sphere diameter must be a positive number"));
     object->radius = object->radius / 2.0;
-    if(parsing_color(token[3], object->color))
+    if(parsing_color(token[3], &object->color))
         return (object_error(data, object, "sphere color must consist of three values, each ranging from 0 to 255"));
     object_add(data, object);
     return (0);

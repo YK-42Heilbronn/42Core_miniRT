@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:23:13 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:36:16 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:45:06 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int parsing_vector(const char *str, t_vec *vec)
     i = 0;
     while (i < 3)
     {
-        if (ft_atod(field[i], &comp_vec[i]])
+        if (ft_atod(field[i], &comp_vec[i]))
         {
             free_fields(field);
             return (1);
