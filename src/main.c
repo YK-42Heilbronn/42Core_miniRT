@@ -6,11 +6,13 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:20:07 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:46:40 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:58:07 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+
+//TODO: delete tests, scenes and bad_scenes before submission --> was added for test purposes
 
 int main(int argc, char **argv)
 {
