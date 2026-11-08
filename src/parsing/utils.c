@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:38:55 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 17:45:12 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:08:23 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,12 +77,12 @@ int validate_scene(t_data *data)
         return (set_error(data, "scene has no camera (C)"));
     if (!data->light_set)
         return (set_error(data, "scene has no light (L)"));
-    data->cam_dir = normalize_vec(data->cam_dir); //double check with Yamini, name should be right
+    data->cam_dir = normalize_vec(&data->cam_dir); //double check with Yamini, name should be right
     object = data->objects;
     while(object)
     {
         if (object->type != SPHERE)
-            object->axis = normalize_vec(object->axis);
+            object->axis = normalize_vec(&object->axis);
         object = object->next;
     }
     return (0);

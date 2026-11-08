@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:20:07 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 17:27:34 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:16:47 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int main(int argc, char **argv)
         return (1);
     }
     ft_bzero(&data, sizeof(t_data));
-    if (parse_scene(argv[1], &data))
+    if (parsing_scene(argv[1], &data))
         return (1);
     if (init_window(&data))
     {

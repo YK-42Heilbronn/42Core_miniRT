@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:22:15 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/29 21:07:39 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:14:58 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int parsing_ambient(t_data *data, char **token)
         return (set_error(data, "ambient ratio is not a valid number"));
     if (data->amb_ratio < 0.0 || data->amb_ratio > 1.0)
         return(set_error(data, "ambient ratio must be in the range [0.0, 1.0]"));
-    if (parse_color(token[2], &data->amb_color))
+    if (parsing_color(token[2], &data->amb_color))
         return (set_error(data, "ambient color must consist of three values, each ranging from 0 to 255"));
     data->amb_set = 1;
     return (0);
@@ -28,12 +28,28 @@ int parsing_ambient(t_data *data, char **token)
 
 /* RGB field of L is unused in the mandatory part, but it is present in the subject#s own example scene, so it must be stored */
 
-int parsing_light(t_data *d, char **token)
+int parsing_light(t_data *data, char **token)
 {
     if (data->light_set)
         return (set_error(data, "light (L) declared more than once"));
-    if (parcing_vector(token[1], &d->light_pos))
+    if (parsing_vector(token[1], &d->light_pos))
         return (set_error(data, "light coordinates are not valid numbers"));
+    if (ft_atod(token[2], &data->light_ratio))
+        return (set_error(data, "light brightness is not a valid number"));
+    if (data->light_ratio < 0.0 || data->light_ratio > 1.0)
+        return (set_error(data, "light brightness must be in the range [0.0, 1.0]"));
+    if(parsing_color(token[3], &data->light_color))
+        return (set_error(data, "light color must consist of three values, each ranging from 0 to 255"));
+    data->light_set = 1;
+    return (0);
+}
+
+int parsing_camera(t_data *data, char **token)
+{
+    if (data->cam_set)
+        return (set_error(data, "camera (C) declared more than once"));
+    if (parsing_vector(token[1], &d->cam_pos))
+        return (set_error(data, "camera coordinates are not valid numbers"));
     if (parsing_direction(token[2], &data->cam_dir))
         return (set_error(data, "camera orientation must be a non-zero vector, with each component in the range [-1,1]"));
     if (ft_atod(token[3], &data->fov))
@@ -41,21 +57,5 @@ int parsing_light(t_data *d, char **token)
     if (data->fov < FOV_MIN || data->fov > FOV_MAX)
         return (set_error(data, "camera FOV must be in the range [0, 180]"));
     data->cam_set = 1;
-    return (0);
-}
-
-int parsing_camera(t_data *d, char **token)
-{
-    if (data->cam_set)
-        return (set_error(data, "camera (C) declared more than once"));
-    if (parcing_vector(token[1], &d->cam_pos))
-        return (set_error(data, "camera coordinates are not valid numbers"));
-    if (ft_atod(token[2], &data->light_ratio))
-        return (set_error(data, "light brightness is not a valid number"));
-    if (data->light_ratio < 0.0 || data->light_ratio > 1.0)
-        return (set_error(data, "light brightness must be in the range [0.0, 1.0]"));
-    if(parse_color(token[3], &data->light_color))
-        return (set_error(data, "light color must consist of three values, each ranging from 0 to 255"))
-    data->light_set = 1;
     return (0);
 }

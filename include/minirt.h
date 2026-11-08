@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 18:10:09 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 18:56:51 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,12 +103,12 @@ int         split_advanced(const char *str, char del, char **output);
 void        normalise_spaces(char *line);
 char        **tokenizer(char *line);
 int         count_tokens(char **token);
-void        free_split(chat **token);
+void        free_split(char **token);
 
 /* dispatch */
-int         id_token_match(const char *token, const char *id);
+int         id_token_match(const char **token, const char *id);
 int         input_argc(const char *id);
-int         dispatch(t_data *data, char *token);
+int         dispatch(t_data *data, char **token);
 
 /* file reader */
 char        *append_and_free(char *dest, char *buffer, ssize_t n);
@@ -121,7 +121,7 @@ int         parsing_color(char const *str, t_color *color);
 int         parsing_ambient(t_data *data, char **token);
 int         parsing_light(t_data *d, char **token);
 int         parsing_camera(t_data *d, char **token);
-int         parsing_plane(t_data *data, char *token);
+int         parsing_plane(t_data *data, char **token);
 int         parsing_sphere(t_data *data, char **token);
 int         parsing_cylinder(t_data *data, char **token);
 int         extention_check(char *file);

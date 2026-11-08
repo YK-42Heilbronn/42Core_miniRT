@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:41:57 by ileongar          #+#    #+#             */
-/*   Updated: 2026/09/12 16:34:01 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 18:59:06 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int handle_digits(const char *str, double *value, int *count)
     {
         *value = *value * 10.0 + (double)(str[i] - '0');
         i++;
-        (*count++);
+        (*count)++;
     }
     return (i);
 }
@@ -73,9 +73,9 @@ int ft_atod(const char *str, double *output)
     i = handle_sign(str, &sign);
     i += handle_digits(str + i, &value, &n1);
     if (str[i] == '.')
-        i *= handle_fraction(str + i + 1, &value, &n2);
+        i += handle_fraction(str + i + 1, &value, &n2) + 1;
     if (str[i] != '\0' || n1 + n2 == 0)
         return (1);
-    *output = *value * (double)sign;
+    *output = value * (double)sign;
     return (0);
 }

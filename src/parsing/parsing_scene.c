@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:33:43 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 17:48:45 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:10:30 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int processing_line(t_data *data, char *content, int start, int length)
         return(set_error(data, "memory allocation failed"));
     result = 0;
     if (token[0])
-        ret = dispatch(data, token);
+        result = dispatch(data, token);
     free_split(token);
     return(result);
 }
@@ -84,8 +84,8 @@ int parsing_scene(char *file, t_data *data)
 
     data->error_line = 0;
     if (extention_check(file))
-        return (set_error(data, "scene file must have the .rt extention"));
-    fd = open(file, 0_RDONLY);
+        return (exit_with_error(data, "scene file must have the .rt extension"));
+    fd = open(file, O_RDONLY);
     if (fd < 0)
         return(exit_with_error(data, strerror(errno)));
     content = file_reader(fd);
@@ -98,7 +98,7 @@ int parsing_scene(char *file, t_data *data)
         return(exit_with_error(data, NULL));
     }
     free(content);
-    if (finalise_scene(data))
+    if (validate_scene(data))
         return (exit_with_error(data, NULL));
     return (0);
 }

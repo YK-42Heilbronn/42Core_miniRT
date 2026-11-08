@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 22:28:44 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 21:23:29 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:07:43 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void object_add(t_data *data, t_object *object)
         data->objects = object;
         return ;
     }
-    last = d->objects;
+    last = data->objects;
     while (last->next)
         last = last->next;
     last->next = object;

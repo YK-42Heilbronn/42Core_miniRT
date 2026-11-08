@@ -10,19 +10,29 @@ OBJDIR              = obj
 LIBFT_DIR           = libs/libft
 LIBFT               = $(LIBFT_DIR)/libft.a
 INCLUDES            = -I$(INCDIR) -I$(LIBFT_DIR)
-LIBS                = -lreadline
+LIBS                = -lm
 
-SRCS                = src/*files.c
-
-MAIN_SRCS           = src/main/*files.c
+SRCS                = src/parsing/dispatch.c /
+					src/parsing/file_reader.c /
+					src/parsing/ft_atod.c /
+					src/parsing/parsing_elements.c /
+					src/parsing/parsing_objects.c /
+					src/parsing/parsing_scene.c /
+					src/parsing/parsing_values.c /
+					src/parsing/split_advanced.c /
+					src/parsing/tokenizer.c /
+					src/parsing/utils_objects.c /
+					src/parsing/utils.c /
+					src/vector/vec_ops_1.c /
+					src/vector/vec_ops_2.c /
+					src/main.c
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)
-MAIN_OBJS           = $(MAIN_SRCS:%.c=$(OBJDIR)/%.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(MAIN_OBJS) $(LIBFT)
-	@$(CC) $(CFLAGS) $(OBJS) $(MAIN_OBJS) $(LIBFT) $(LIBS) -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT)
+	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME)
 
 $(LIBFT):
 	@$(MAKE) -C $(LIBFT_DIR)

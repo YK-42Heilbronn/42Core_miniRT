@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:38:04 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/07 17:29:57 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 18:56:38 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int input_argc(const char *id)
     return (-1);
 }
 
-int dispatch(t_data *data, char *token)
+int dispatch(t_data *data, char **token)
 {
     int input;
 

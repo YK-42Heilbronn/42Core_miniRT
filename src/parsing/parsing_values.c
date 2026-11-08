@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:23:13 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 21:23:49 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:03:14 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,12 @@ int parsing_vector(const char *str, t_vec *vec)
     double  comp_vec[3];
     int     i;
     
-    if split_advanced(str, ',', field)
+    if (split_advanced(str, ',', field))
         return (1);
     i = 0;
     while (i < 3)
     {
-        if (ft_atod[f[i], &comp[i]])
+        if (ft_atod[field[i], &comp_vec[i]])
         {
             free_fields(field);
             return (1);
@@ -74,7 +74,7 @@ int parsing_color(char const *str, t_color *color)
     {
         if(ft_atou(field[i], &comp_color[i]))
         {
-            free_fields[field];
+            free_fields(field);
             return (1);
         }
         i++;

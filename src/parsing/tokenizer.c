@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 20:00:25 by ileongar          #+#    #+#             */
-/*   Updated: 2026/10/27 21:23:37 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/08 19:00:11 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void normalise_spaces(char *line)
     while (line[i])
     {
         if (line[i] == '\t' || line[i] == '\v' || line[i] == '\f' || line[i] == '\r')
-            line[i] == ' ';
+            line[i] = ' ';
         i++;
     }
 }
@@ -43,17 +43,17 @@ int count_tokens(char **token)
 	return (n);
 }
 
-void free_split(chat **token)
+void free_split(char **token)
 {
     int i;
 
-    if (!array)
+    if (!token)
         return ;
     i = 0;
-    while (array[i])
+    while (token[i])
     {
-        free(array[i]);
+        free(token[i]);
         i++;
     }
-    free(array);
+    free(token);
 }
