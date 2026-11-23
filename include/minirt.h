@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:31:06 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/23 13:42:32 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,10 @@
 
 # define FOV_MIN 0.0
 # define FOV_MAX 180.0
+
+# define WIDTH 800
+# define HEIGHT 600
+# define TEST 0
 
 typedef t_vec t_color;
 
@@ -71,7 +75,24 @@ typedef struct s_data
     int                 bpp;
     int                 line_len;
     int                 endian;
+    t_camera            camera;
+    t_ray               ray;
+    
 }   t_data;
+typedef struct s_camera
+{
+    t_vec	forward;
+    t_vec	right;
+    t_vec	up;
+    double	half_w;
+    double	half_h;
+} t_camera;
+typedef struct s_ray
+{
+	t_vec	origin;
+	t_vec	dir;
+    t_vec   ray;
+}	t_ray;
 
 /* ft_atod */
 int         handle_sign(const char *str, int *sign);

@@ -3,51 +3,108 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/09/12 17:41:23 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/23 13:43:32 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "minirt.h"
+#include "test.h"
 
-void render_pixel(t_color pix_color_rgb)
+void render_pixel()
 {
 	// mlx.draw(image, )
-	void;
 }
 
 /*
-camera forward vec - z
-camera up vec 		- y
-camera right vec   - x
+camera forward vec -> z-axis basis
+camera up vec 		-> y-axis basis
+camera right vec   -> x-axis basis
+-----------------------------------
+1. camera position
+2. camera orientation - in z direction(world vector)
+3. image resolution - WxH
+4. fov - in angle
+5. world up vector - (0, 1, 0)
+...................................
+6. normalized_f_vec = normalize_vec(forward_vec)
+7. right_vec = cross_product(normalized_f_vec, world_up_vec);
+8. up_vec = cross_product(f_vec, right);
+...................................
+9. ray direction
+
 */
-void ray_origin(t_vec *forward_vec)
+void camera_basis_vecs(t_data *data)
 {
-	// camera position
-	// camera orientation - in z direction
-	// image resolution - WxH
-	// fov - in angle
-	// world up vector - (0, 1, 0)
-	
-	// normalized_f_vec = normalize_vec(forward_vec)
-	// up_vec = cross_product(normalized_f_vec, world_up_vec);
-	
-	void;
+	// calculate the camera positional vectors
+	t_vec forward = data->cam_dir;
+	normalize_vec(&forward);
+	t_vec world_up = get_world_basis_vector(2);
+	t_vec right = cross_product(forward, world_up);
+	normalize_vec(&right);
+	t_vec up = cross_product(forward, right);
+	// --- test block ---
+	if (TEST)
+	{
+		print_vec(forward, "forward");
+		print_vec(world_up, "world");
+		print_vec(right, "right");
+		print_vec(up, "up");
+	}
+	data->camera.forward = forward;
+	data->camera.right = right;
+	data->camera.up = up;
+	// --- end of test block ---
 }
 
-void ray_direction()
+void calculating_view_params(t_data *data)
 {
-	void;
+	double fov_radian = (data->fov*M_PI) / 180.0;
+	double half_w = tan(fov_radian / 2.0);
+	double half_h = half_w * (HEIGHT / (double)WIDTH);
+	data->camera.half_w = half_w;
+	data->camera.half_h = half_h;
 }
-
-void ray_construction()
+/* 
+the ray points to image plane 
+the direction is calculated by 2 points(origin, plane_center)
+half_w = tan(fov_deg * M_PI / 180.0 / 2.0)
+half_h = half_w * (HEIGHT / (double)WIDTH)
+.............................................................
+sx = (2.0 * (x + 0.5) / WIDTH  - 1.0) * half_w
+sy = (1.0 - 2.0 * (y + 0.5) / HEIGHT) * half_h
+.............................................................
+ray.origin = O
+ray.dir    = normalize(forward + sx * right + sy * up)
+*/
+void ray_generation(t_data *data, int x, int y)
 {
 	// origin = ray_origin();
+	data->ray.origin = get_world_basis_vector(0);
+	
+	// // calculate the camera positional vectors
+	// t_vec* forward = &(data->cam_dir);
+	// normalize_vec(forward);
+	// t_vec* world_up = get_world_basis_vector(2);
+	// t_vec* right = cross_product(forward, world_up);
+	// normalize_vec(right);
+	// t_vec* up = cross_product(forward, right);
+	// free(world_up);
 
 	// direction = ray_direction();
-
+	
+	
+	// double aspect = WIDTH/HEIGHT;
+	double sx = (2.0 * (x + 0.5) / WIDTH - 1.0) * data->camera.half_w;
+	double sy = (1.0 - 2.0 * (y + 0.5) / HEIGHT) * data->camera.half_h;
+	scale_vec(right, sx);
+	scale_vec(up, sy);
+	t_vec sxy = add_vecs(right, up);
+	data->ray.dir = add_vecs(sxy, forward);
+	
 	// ray = origin + direction * basis_vectors;
-	void;
+	data->ray.ray = add_vecs(origin, direction);
 }
+

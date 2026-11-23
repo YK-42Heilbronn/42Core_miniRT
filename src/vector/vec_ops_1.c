@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   vec_ops_1.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:07:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/09/12 17:26:05 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/23 13:17:56 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,13 @@ void scale_vec(t_vec *vec, double scale)
 
 /*
 vector addition result resultant of the multiple vectors
-this resultant vector is the effect of produced by given multiple vectors
+this resultant vector is the effect produced by given multiple vectors
 */
 t_vec add_vecs(t_vec *vec_1, t_vec *vec_2)
 {
 	t_vec new_vec;
 
-	new_vec.x = vec_1->x + vec_1->x;
+	new_vec.x = vec_1->x + vec_2->x;
 	new_vec.y = vec_1->y + vec_2->y;
 	new_vec.z = vec_1->z + vec_2->z;
 
@@ -44,7 +44,7 @@ t_vec sub_vecs(t_vec *vec_1, t_vec *vec_2)
 {
 	t_vec new_vec;
 
-	new_vec.x = vec_1->x - vec_1->x;
+	new_vec.x = vec_1->x - vec_2->x;
 	new_vec.y = vec_1->y - vec_2->y;
 	new_vec.z = vec_1->z - vec_2->z;
 
@@ -76,11 +76,13 @@ double dot_product(t_vec *vec_1, t_vec *vec_2)
 	double value;
 	double angle;
 
-	right_hand = (vec_1->x*vec_2->x)+(vec_1->y*vec_2->y)+(vec_1->z*vec_2->z);
+	right_hand = (vec_1->x * vec_2->x)+
+				 (vec_1->y * vec_2->y)+
+				 (vec_1->z * vec_2->z);
 	vec_1_len = get_vec_len(vec_1);
 	vec_2_len = get_vec_len(vec_2);
 
-	value = right_hand/(vec_1_len*vec_2_len);
+	value = right_hand / (vec_1_len * vec_2_len);
 	angle = acos(value) * (180.0 / M_PI);
 
 	return (angle);
@@ -93,34 +95,31 @@ perpendicular to given 2 vectors
 ====================================================
 
 basis vectors = i  j  k
-vector 1      = a1 b1 c1
-vector 2      = a2 b2 c2
+vector 1      = 1x 1y 1z
+vector 2      = 2x 2y 2z
 -----------------------------
-coeff_x = ((b1*c2)-(c1*b2)) i
-coeff_y = ((a1*c2)-(a2*c1)) j
-coeff_z = ((a1*b2)-(a2*b1)) k
+coeff_x = ((1y*2z)-(1z*2y)) i
+coeff_y = ((1x*2z)-(2x*1z)) j
+coeff_z = ((1x*2y)-(2x*1y)) k
 
-normal_vec = coeff_x.i + coeff_y.j + coeff_z.k
+normal_vec = coeff_x.i - coeff_y.j + coeff_z.k
 
 */
-t_vec* cross_product(t_vec *vec_1, t_vec *vec_2)
+t_vec cross_product(t_vec *vec_1, t_vec *vec_2)
 {
-	t_vec *normal_vec;
+	t_vec normal_vec;
 
 	double coeff_x;
 	double coeff_y;
 	double coeff_z;
 
-	normal_vec = (t_vec*)malloc(sizeof(t_vec));
-
-	coeff_x = (vec_1->y*vec_2->z) - (vec_2->z*vec_2->y);
-	coeff_y = (vec_1->x*vec_2->z) - (vec_2->z*vec_1->x);
-	coeff_z = (vec_1->x*vec_2->y) - (vec_2->y*vec_1->x);
+	coeff_x = (vec_1->y * vec_2->z) - (vec_1->z * vec_2->y);
+	coeff_y = (vec_1->x * vec_2->z) - (vec_1->z * vec_2->x);
+	coeff_z = (vec_1->x * vec_2->y) - (vec_1->y * vec_2->x);
 
 	normal_vec->x = coeff_x;
-	normal_vec->y = coeff_y;
+	normal_vec->y = -coeff_y;
 	normal_vec->z = coeff_z;
 
 	return (normal_vec);
 }
-
