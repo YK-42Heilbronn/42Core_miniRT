@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   vector.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:46 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/23 13:18:00 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/23 16:07:25 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ void normalize_vec(t_vec *vec);
 // render.c
 void render_pixel();
 void camera_basis_vecs(t_data *data);
-t_vec* ray_generation(t_data *data, int x, int y);
+void calculating_view_params(t_data *data);
+void ray_generation(t_data *data, int x, int y);
 
 #endif

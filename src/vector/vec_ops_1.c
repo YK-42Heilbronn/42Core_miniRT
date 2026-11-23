@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   vec_ops_1.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:07:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/23 13:17:56 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/23 15:56:48 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,9 +117,9 @@ t_vec cross_product(t_vec *vec_1, t_vec *vec_2)
 	coeff_y = (vec_1->x * vec_2->z) - (vec_1->z * vec_2->x);
 	coeff_z = (vec_1->x * vec_2->y) - (vec_1->y * vec_2->x);
 
-	normal_vec->x = coeff_x;
-	normal_vec->y = -coeff_y;
-	normal_vec->z = coeff_z;
+	normal_vec.x = coeff_x;
+	normal_vec.y = -coeff_y;
+	normal_vec.z = coeff_z;
 
 	return (normal_vec);
 }

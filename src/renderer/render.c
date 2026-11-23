@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/23 13:43:32 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/23 18:16:13 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,16 +42,16 @@ void camera_basis_vecs(t_data *data)
 	t_vec forward = data->cam_dir;
 	normalize_vec(&forward);
 	t_vec world_up = get_world_basis_vector(2);
-	t_vec right = cross_product(forward, world_up);
+	t_vec right = cross_product(&forward, &world_up);
 	normalize_vec(&right);
-	t_vec up = cross_product(forward, right);
+	t_vec up = cross_product(&forward, &right);
 	// --- test block ---
 	if (TEST)
 	{
-		print_vec(forward, "forward");
-		print_vec(world_up, "world");
-		print_vec(right, "right");
-		print_vec(up, "up");
+		print_vec(&forward, "forward");
+		print_vec(&world_up, "world");
+		print_vec(&right, "right");
+		print_vec(&up, "up");
 	}
 	data->camera.forward = forward;
 	data->camera.right = right;
@@ -67,8 +67,8 @@ void calculating_view_params(t_data *data)
 	data->camera.half_w = half_w;
 	data->camera.half_h = half_h;
 }
-/* 
-the ray points to image plane 
+/*
+the ray points to image plane
 the direction is calculated by 2 points(origin, plane_center)
 half_w = tan(fov_deg * M_PI / 180.0 / 2.0)
 half_h = half_w * (HEIGHT / (double)WIDTH)
@@ -83,7 +83,7 @@ void ray_generation(t_data *data, int x, int y)
 {
 	// origin = ray_origin();
 	data->ray.origin = get_world_basis_vector(0);
-	
+
 	// // calculate the camera positional vectors
 	// t_vec* forward = &(data->cam_dir);
 	// normalize_vec(forward);
@@ -94,17 +94,16 @@ void ray_generation(t_data *data, int x, int y)
 	// free(world_up);
 
 	// direction = ray_direction();
-	
-	
+
 	// double aspect = WIDTH/HEIGHT;
 	double sx = (2.0 * (x + 0.5) / WIDTH - 1.0) * data->camera.half_w;
 	double sy = (1.0 - 2.0 * (y + 0.5) / HEIGHT) * data->camera.half_h;
-	scale_vec(right, sx);
-	scale_vec(up, sy);
-	t_vec sxy = add_vecs(right, up);
-	data->ray.dir = add_vecs(sxy, forward);
-	
+	scale_vec(&(data->camera.right), sx);
+	scale_vec(&(data->camera.up), sy);
+	t_vec sxy = add_vecs(&(data->camera.right), &(data->camera.up));
+	data->ray.dir = add_vecs(&sxy, &(data->camera.forward));
+
 	// ray = origin + direction * basis_vectors;
-	data->ray.ray = add_vecs(origin, direction);
+	data->ray.ray = add_vecs(&(data->ray.origin), &(data->ray.dir));
 }
 
