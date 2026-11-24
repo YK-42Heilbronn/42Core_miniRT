@@ -24,8 +24,8 @@ SRCS                = r_test/test_utils.c r_test/test.c r_ray.c r_data.c\
 						../../src/parsing/tokenizer.c \
 						../../src/parsing/utils_objects.c \
 						../../src/parsing/utils.c \
-						../../src/vector/vec_ops.c \
-						../../src/vector/vec_utils.c \
+						../../src/vector/v_ops.c \
+						../../src/vector/v_utils.c \
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)
 
