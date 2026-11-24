@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/23 16:09:32 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/23 22:33:13 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 # define FOV_MAX 180.0
 
 # define WIDTH 800
-# define HEIGHT 600
+# define HEIGTH 400
 # define TEST 1
 
 typedef t_vec t_color;
@@ -52,21 +52,30 @@ typedef struct s_object
     struct  s_object    *next;
 }   t_object;
 
+typedef struct s_view
+{
+    double theta_x;
+    double theta_y;
+    double sx;
+    double sy;
+    double a;
+} t_view;
+
+typedef struct s_ray
+{
+	// t_vec	origin;
+	t_vec	dir;
+    t_vec   ray;
+}	t_ray;
+
 typedef struct s_camera
 {
     t_vec	forward;
     t_vec	right;
     t_vec	up;
-    double	half_w;
-    double	half_h;
+    t_view  view;
+    t_ray   ray;
 } t_camera;
-
-typedef struct s_ray
-{
-	t_vec	origin;
-	t_vec	dir;
-    t_vec   ray;
-}	t_ray;
 
 typedef struct s_data
 {
@@ -92,7 +101,6 @@ typedef struct s_data
     int                 line_len;
     int                 endian;
     t_camera            camera;
-    t_ray               ray;
 }   t_data;
 
 /* ft_atod */

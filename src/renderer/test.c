@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   test.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 17:05:59 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/23 16:09:24 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/23 22:30:44 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,19 +18,19 @@
 (799, 599), bottom-right	≈ (−0.62, −0.47, 0.63)
 (0, 300), left edge middle	≈ (0.71, 0.00, 0.71)
 */
-void test_ray_generation(t_data *data)
-{
-    // ray_origin(&data);
-    ray_generation(data, 400, 300);
-    print_vec(&(data->ray.ray), "at 400, 300");
-    ray_generation(data, 0, 0);
-    print_vec(&(data->ray.ray), "at 0, 0");
-    ray_generation(data, 799, 599);
-    print_vec(&(data->ray.ray), "at 799, 599");
-    ray_generation(data, 0, 300);
-    print_vec(&(data->ray.ray), "at 0, 300");
+// void test_ray_generation(t_data *data)
+// {
+//     // ray_origin(&data);
+//     ray_generation(data, 400, 300);
+//     print_vec(&(data->camera.ray.ray), "at 400, 300");
+//     ray_generation(data, 0, 0);
+//     print_vec(&(data->camera.ray.ray), "at 0, 0");
+//     ray_generation(data, 799, 599);
+//     print_vec(&(data->camera.ray.ray), "at 799, 599");
+//     ray_generation(data, 0, 300);
+//     print_vec(&(data->camera.ray.ray), "at 0, 300");
 
-}
+// }
 int main(int argc, char* argv[])
 {
     t_data  data;
@@ -44,7 +44,9 @@ int main(int argc, char* argv[])
     if (parsing_scene(argv[1], &data))
         return (1);
     camera_basis_vecs(&data);
-    calculating_view_params(&data);
+    view_params(&data);
+    // pixel_to_world(&data);
+    // ray_direction(&data);
     // test_ray_generation(&data);
     // free_data(&data);
 }

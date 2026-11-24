@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   vector.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:46 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/23 16:07:25 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/23 22:31:40 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ typedef struct s_vec
 }   t_vec;
 
 // vec_ops_1.c
-void scale_vec(t_vec *vec, double scale);
+t_vec scale_vec(t_vec vec, double scale);
 t_vec add_vecs(t_vec *vec_1, t_vec *vec_2);
 t_vec sub_vecs(t_vec *vec_1, t_vec *vec_2);
 double dot_product(t_vec *vec_1, t_vec *vec_2);
@@ -40,7 +40,9 @@ void normalize_vec(t_vec *vec);
 // render.c
 void render_pixel();
 void camera_basis_vecs(t_data *data);
-void calculating_view_params(t_data *data);
+void view_params(t_data *data);
+void pixel_to_world(t_data *data, int r, int c);
+void ray_direction(t_data *data);
 void ray_generation(t_data *data, int x, int y);
 
 #endif

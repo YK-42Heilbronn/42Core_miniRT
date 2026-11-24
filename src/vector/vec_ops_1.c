@@ -3,21 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   vec_ops_1.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:07:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/23 15:56:48 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/23 22:17:54 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "vector.h"
 
 
-void scale_vec(t_vec *vec, double scale)
+t_vec scale_vec(t_vec vec, double scale)
 {
-	vec->x = vec->x * scale;
-	vec->y = vec->y * scale;
-	vec->z = vec->z * scale;
+	t_vec scaled_v;
+	
+	scaled_v.x = vec.x * scale;
+	scaled_v.y = vec.y * scale;
+	scaled_v.z = vec.z * scale;
+	return(scaled_v);
 }
 
 /*
@@ -114,11 +117,11 @@ t_vec cross_product(t_vec *vec_1, t_vec *vec_2)
 	double coeff_z;
 
 	coeff_x = (vec_1->y * vec_2->z) - (vec_1->z * vec_2->y);
-	coeff_y = (vec_1->x * vec_2->z) - (vec_1->z * vec_2->x);
+	coeff_y = (vec_1->z * vec_2->x) - (vec_1->x * vec_2->z);
 	coeff_z = (vec_1->x * vec_2->y) - (vec_1->y * vec_2->x);
 
 	normal_vec.x = coeff_x;
-	normal_vec.y = -coeff_y;
+	normal_vec.y = coeff_y;
 	normal_vec.z = coeff_z;
 
 	return (normal_vec);
