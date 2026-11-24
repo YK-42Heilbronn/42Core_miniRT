@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   vec_ops_2.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:13 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/23 13:16:55 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/24 15:56:43 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "vector.h"
+#include "ray.h"
 
 t_vec get_world_basis_vector(int axis)
 {

@@ -1,5 +1,6 @@
 # project files
 .project
+*.docx
 
 # Prerequisites
 *.d

@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   vec_ops_1.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:07:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/23 22:17:54 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/24 15:56:47 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "vector.h"
+# include "ray.h"
 
 
 t_vec scale_vec(t_vec vec, double scale)
 {
 	t_vec scaled_v;
-	
+
 	scaled_v.x = vec.x * scale;
 	scaled_v.y = vec.y * scale;
 	scaled_v.z = vec.z * scale;

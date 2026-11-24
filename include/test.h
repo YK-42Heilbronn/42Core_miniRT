@@ -3,16 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   test.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 17:06:50 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/23 22:24:42 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/24 15:57:11 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-#include "vector.h"
+#include "ray.h"
 #include "stdio.h"
+#define GREEN "\x1b[32m"
+#define RED "\x1b[31m"
+#define BLUE "\x1b[34m"
+#define RESET "\x1b[0m"
+
 
 // test_utils.c
 void print_vec(t_vec* v, char* name);

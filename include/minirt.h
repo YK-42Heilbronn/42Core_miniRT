@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/23 22:33:13 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/24 15:56:22 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # include <string.h>
 # include <unistd.h>
 # include "libft.h"
-# include "vector.h"
+# include "ray.h"
 
 # define EPSILON 1e-6
 # define BUFFER_SIZE 4096
@@ -28,9 +28,7 @@
 # define FOV_MIN 0.0
 # define FOV_MAX 180.0
 
-# define WIDTH 800
-# define HEIGTH 400
-# define TEST 1
+# define TEST 0
 
 typedef t_vec t_color;
 
@@ -64,7 +62,7 @@ typedef struct s_view
 typedef struct s_ray
 {
 	// t_vec	origin;
-	t_vec	dir;
+	t_vec	norm_dir;
     t_vec   ray;
 }	t_ray;
 
@@ -76,6 +74,12 @@ typedef struct s_camera
     t_view  view;
     t_ray   ray;
 } t_camera;
+
+typedef struct s_window
+{
+    double width;
+    double heigth;
+} t_window;
 
 typedef struct s_data
 {
@@ -101,6 +105,7 @@ typedef struct s_data
     int                 line_len;
     int                 endian;
     t_camera            camera;
+    t_window            mlx_window;
 }   t_data;
 
 /* ft_atod */

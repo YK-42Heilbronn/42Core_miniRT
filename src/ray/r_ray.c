@@ -3,24 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/23 22:32:50 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/24 15:41:32 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "minirt.h"
 #include "test.h"
 
-void render_pixel()
-{
-	// mlx.draw(image, )
-}
+// void render_pixel()
+// {
+// 	// mlx.draw(image, )
+// }
 
 /*
 camera forward vec -> z-axis basis
-camera up vec 		-> y-axis basis
+camera up vec 	   -> y-axis basis
 camera right vec   -> x-axis basis
 -----------------------------------
 1. camera position
@@ -63,17 +63,24 @@ void camera_basis_vecs(t_data *data)
 	// --- end of test block ---
 }
 
+/*
+at given horizontal fov 70 degrees, WIDTH = 800, HEIGHT = 400
+aspect: 2.00 & theta_x: 0.610865 & theta_y: 0.333473 in radians
+...............................................................
+a = tan(theta_x) / tan(theta_y)
+a = WIDTH / HEIGTH
+*/
 void view_params(t_data *data)
 {
-	double fov_radian = (data->fov*M_PI) / 180.0;
-	data->camera.view.a = WIDTH / (double)HEIGTH;
-	data->camera.view.theta_y = fov_radian / 2.0;
-	data->camera.view.theta_x = atan(data->camera.view.a * 
-		tan(data->camera.view.theta_y));
-	
+	double hoz_fov_rad = degrees_to_radians(data->fov);
+	set_aspect_ratio(data);
+	data->camera.view.theta_x = hoz_fov_rad / 2.0;
+	data->camera.view.theta_y = atan(tan(data->camera.view.theta_x) /
+										data->camera.view.a);
+
 	if (TEST)
 	{
-		printf("aspect: %0.2f & theta_x: %0.2f & theta_y: %0.2f\n",
+		printf("aspect: %0.4f & theta_x: %0.4f & theta_y: %0.4f\n",
 			data->camera.view.a,
 			data->camera.view.theta_x,
 			data->camera.view.theta_y);
@@ -81,21 +88,22 @@ void view_params(t_data *data)
 }
 
 // x, y in (-1, 1)
+// sx: 0.00175, sy: -0.1744
 void pixel_to_world(t_data *data, int r, int c)
 {
 	// length in x direction
-	double x = ((2.0 * r) + 1.0) / WIDTH;
+	double x = ((2.0 * r) + 1.0) / data->mlx_window.width;
 	x -= 1.0;
 	// length in y direction
-	double y = ((2.0 * c) + 1.0) / HEIGTH;
+	double y = ((2.0 * c) + 1.0) / data->mlx_window.heigth;
 	y = 1.0 - y;
 
-	data->camera.view.sx = x * data->camera.view.theta_x;
-	data->camera.view.sy = y * data->camera.view.theta_y;
+	data->camera.view.sx = x * tan(data->camera.view.theta_x);
+	data->camera.view.sy = y * tan(data->camera.view.theta_y);
 
 	if (TEST)
 	{
-		printf("sx: %0.2f & sy: %0.2f\n",
+		printf("sx: %0.5f & sy: %0.5f\n",
 			data->camera.view.sx,
 			data->camera.view.sy);
 	}
@@ -111,7 +119,8 @@ void ray_direction(t_data *data)
 	scaled_up = scale_vec(data->camera.up, data->camera.view.sy);
 	direction = add_vecs(&scaled_right, &scaled_up);
 	direction = add_vecs(&direction, &(data->camera.forward));
-	data->camera.ray.dir = direction;
+	normalize_vec(&direction);
+	data->camera.ray.norm_dir = direction;
 }
 /*
 the ray points to image plane

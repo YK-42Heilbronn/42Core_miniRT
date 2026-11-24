@@ -1,4 +1,4 @@
-NAME                = test_render
+NAME                = test_ray
 
 CC                  = cc
 CFLAGS              = -Wall -Wextra -Werror
@@ -12,7 +12,7 @@ LIBFT               = $(LIBFT_DIR)/libft.a
 INCLUDES            = -I$(INCDIR) -I$(LIBFT_DIR)
 LIBS                = -lm
 
-SRCS                = test_utils.c test.c render.c \
+SRCS                = r_test/test_utils.c r_test/test.c r_ray.c r_data.c\
 						../../src/parsing/dispatch.c \
 						../../src/parsing/file_reader.c \
 						../../src/parsing/ft_atod.c \
@@ -24,8 +24,8 @@ SRCS                = test_utils.c test.c render.c \
 						../../src/parsing/tokenizer.c \
 						../../src/parsing/utils_objects.c \
 						../../src/parsing/utils.c \
-						../../src/vector/vec_ops_1.c \
-						../../src/vector/vec_ops_2.c \
+						../../src/vector/vec_ops.c \
+						../../src/vector/vec_utils.c \
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)
 
