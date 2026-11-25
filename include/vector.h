@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   vector.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 19:28:04 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/24 19:29:18 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/25 15:10:08 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ t_vec add_vecs(t_vec *vec_1, t_vec *vec_2);
 t_vec sub_vecs(t_vec *vec_1, t_vec *vec_2);
 double dot_product(t_vec *vec_1, t_vec *vec_2);
 t_vec cross_product(t_vec *vec_1, t_vec *vec_2);
-
 
 // v_utils.c
 t_vec get_world_basis_vector(int axis);
