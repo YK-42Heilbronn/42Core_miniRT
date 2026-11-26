@@ -1,6 +1,7 @@
 # project files
 .project
 *.docx
+libs/MLX42
 
 # Prerequisites
 *.d

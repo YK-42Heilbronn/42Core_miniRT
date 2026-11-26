@@ -9,10 +9,17 @@ INCDIR              = ../../include
 OBJDIR              = ./obj
 LIBFT_DIR           = ../../libs/libft
 LIBFT               = $(LIBFT_DIR)/libft.a
+# MLX42
+MLX_PATH = ../../libs/MLX42
+MLX_LIB = $(MLX_PATH)/build/libmlx42.a -ldl -lglfw -pthread -lm
 INCLUDES            = -I$(INCDIR) -I$(LIBFT_DIR)
 LIBS                = -lm
 
-SRCS                = i_test/test_utils.c i_test/test.c i_inter.c\
+SRCS                = i_test/test_utils.c i_test/test_sphere.c \
+						i_intersection.c \
+						i_utils.c \
+						i_sphere.c \
+						i_sphere_utils.c \
 						../../src/parsing/dispatch.c \
 						../../src/parsing/file_reader.c \
 						../../src/parsing/ft_atod.c \
@@ -26,16 +33,23 @@ SRCS                = i_test/test_utils.c i_test/test.c i_inter.c\
 						../../src/parsing/utils.c \
 						../../src/vector/v_ops.c \
 						../../src/vector/v_utils.c \
+						../../src/ray/r_data.c \
+						../../src/ray/r_ray.c
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)
 
-all: $(NAME)
+all: libmlx $(LIBFT) $(NAME)
 
-$(NAME): $(OBJS) $(LIBFT)
-	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME)
+$(NAME): $(OBJS)
+	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(MLX_LIB) $(LIBS) -o $(NAME)
 
 $(LIBFT):
 	@$(MAKE) -C $(LIBFT_DIR)
+
+# compiling MLX42
+libmlx:
+	@cmake -S $(MLX_PATH) -B $(MLX_PATH)/build
+	@cmake --build $(MLX_PATH)/build -j4
 
 $(OBJDIR)/%.o: %.c
 	@$(MKDIR_P) $(@D)
@@ -44,6 +58,7 @@ $(OBJDIR)/%.o: %.c
 clean:
 	@$(RM) -r $(OBJDIR)
 	@$(MAKE) -C $(LIBFT_DIR) clean
+	@$(RM) -r $(MLX_PATH)/build
 	@$(RM) -r ../../src/src
 
 fclean: clean

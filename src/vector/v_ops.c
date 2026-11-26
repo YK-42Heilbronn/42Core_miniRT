@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   vec_ops_1.c                                        :+:      :+:    :+:   */
+/*   v_ops.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:07:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/24 15:56:47 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/26 15:32:36 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,22 +73,13 @@ cos(angle) = angle between vec_1 & vec_2
 */
 double dot_product(t_vec *vec_1, t_vec *vec_2)
 {
-	double right_hand;
-	double vec_1_len;
-	double vec_2_len;
-	double value;
-	double angle;
+	double dot;
 
-	right_hand = (vec_1->x * vec_2->x)+
-				 (vec_1->y * vec_2->y)+
-				 (vec_1->z * vec_2->z);
-	vec_1_len = get_vec_len(vec_1);
-	vec_2_len = get_vec_len(vec_2);
+	dot = (vec_1->x * vec_2->x)+
+			(vec_1->y * vec_2->y)+
+			(vec_1->z * vec_2->z);
 
-	value = right_hand / (vec_1_len * vec_2_len);
-	angle = acos(value) * (180.0 / M_PI);
-
-	return (angle);
+	return (dot);
 }
 
 /*

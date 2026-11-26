@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/25 16:13:21 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/26 15:39:59 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,15 @@ f = o - c is the displacement vector pointing
 from the sphere's center (c)
 to the line's starting point (o)
 */
-void	set_displacement_vector(t_data *data, t_sphere *cy_wall)
+t_vec	get_displacement_vector(t_data *data)
 {
-	cy_wall->co_sc.x = data->cam_pos.x - data->camera.ray.norm_dir.x;
-	cy_wall->co_sc.y = data->cam_pos.y - data->camera.ray.norm_dir.y;
-	cy_wall->co_sc.z = data->cam_pos.z - data->camera.ray.norm_dir.z;
+	t_vec o_c;
+	t_object* obj;
+
+	obj = get_object(data, 0);
+	o_c.x = data->cam_pos.x - obj->pos.x;
+	o_c.y = data->cam_pos.y - obj->pos.y;
+	o_c.z = data->cam_pos.z - obj->pos.z;
+
+	return (o_c);
 }
