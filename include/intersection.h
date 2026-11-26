@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   intersection.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 18:31:56 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/25 16:13:37 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/25 21:36:20 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,30 +16,7 @@
 #include "minirt.h"
 #include "ray.h"
 
-typedef struct s_sphere
-{
-	double a;
-	double b;
-	double c;
-	int intersected;
-	t_vec co_sc;
-} t_sphere;
-
-typedef struct s_plane
-{
-	double denom;
-	double numer;
-	int intersected;
-} t_plane;
-
-typedef struct s_cylinder
-{
-	t_sphere curved_wall;
-	t_plane cy_top;
-	t_plane cy_bottom;
-	double cuw_f_perpndr;
-	double cuw_d_perpndr;
-} t_cylinder;
+typedef 
 
 typedef struct s_result_obj
 {

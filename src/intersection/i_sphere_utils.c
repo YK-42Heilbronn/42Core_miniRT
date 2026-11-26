@@ -3,27 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   i_sphere_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:01:35 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/25 14:50:19 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/25 19:31:42 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "intersection.h"
 #include "minirt.h"
-
-/*
-f = o - c is the displacement vector pointing
-from the sphere's center (c)
-to the line's starting point (o)
-*/
-void	set_displacement_vector(t_data *data, t_sphere *sphere)
-{
-	sphere->co_sc.x = data->cam_pos.x - data->camera.ray.norm_dir.x;
-	sphere->co_sc.x = data->cam_pos.x - data->camera.ray.norm_dir.x;
-	sphere->co_sc.x = data->cam_pos.x - data->camera.ray.norm_dir.x;
-}
 
 // step1:
 double	get_quad_coeff_a(t_data *data, t_sphere *sphere)
