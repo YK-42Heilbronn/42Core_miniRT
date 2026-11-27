@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_intersection.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:00:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/26 14:04:19 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/26 18:55:12 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,4 +90,5 @@ void ray_intersection(t_data *data, t_intersect* obj_inter)
 		printf("\n");
 		i++;
 	}
+	(void)next;
 }

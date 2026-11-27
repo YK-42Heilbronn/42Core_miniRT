@@ -1,16 +1,17 @@
 NAME                = test_intersection
-
 CC                  = cc
 CFLAGS              = -Wall -Wextra -Werror
 RM                  = rm -f
 MKDIR_P             = mkdir -p
 
+MAKEFILE_DIR        := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+PROJECT_ROOT        := $(abspath $(MAKEFILE_DIR)/../..)
 INCDIR              = ../../include
 OBJDIR              = ./obj
 LIBFT_DIR           = ../../libs/libft
 LIBFT               = $(LIBFT_DIR)/libft.a
 # MLX42
-MLX_PATH = ../../libs/MLX42
+MLX_PATH            = $(PROJECT_ROOT)/libs/MLX42
 MLX_LIB = $(MLX_PATH)/build/libmlx42.a -ldl -lglfw -pthread -lm
 INCLUDES            = -I$(INCDIR) -I$(LIBFT_DIR)
 LIBS                = -lm

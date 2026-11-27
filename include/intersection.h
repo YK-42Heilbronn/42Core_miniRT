@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   intersection.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 18:31:56 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/26 15:00:32 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/26 19:18:28 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,15 @@ double get_quad_coeff_b(t_data* data);
 double get_quad_coeff_c(t_data* data);
 
 // i_sphere.c
-int is_sp_intersected(t_data* data);
 double get_determinant(t_data* data);
+int is_sp_intersected(t_data* data);
 
-// i_cylinder_utils.c
+// i_plane.c
+double get_denom(t_data* data);
+double get_numer(t_data* data);
+int is_pl_intersected(t_data* data);
+
+// i_cylinder_wall_utils.c
 t_vec get_f_perpndr(t_vec* f, t_vec* v);
 t_vec get_d_perpndr(t_vec* d, t_vec* v);
 double	get_cy_quad_coeff_a(t_vec* d_perpndr);

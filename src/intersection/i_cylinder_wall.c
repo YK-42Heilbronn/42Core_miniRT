@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   i_cylinder_wall.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:06:57 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/25 16:10:20 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/26 20:05:20 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 #include "intersection.h"
 
-double get_determinant(t_data* data, t_sphere* cy_wall)
+double get_determinant(t_data* data)
 {
 	// determine detriminant = b2-4ac
 	// data->camera.ray.norm_dir
@@ -32,15 +32,15 @@ double get_determinant(t_data* data, t_sphere* cy_wall)
 	d_perpndr = get_d_perpndr(&d, &v);
 
 	double a = get_cy_quad_coeff_a(&d_perpndr);
-	double b = get_quad_coeff_b(&d_perpndr, &f_perpndr);
-	double c = get_quad_coeff_c(data, &f_perpndr);
+	double b = get_cy_quad_coeff_b(&d_perpndr, &f_perpndr);
+	double c = get_cy_quad_coeff_c(data, &f_perpndr);
 
 	double delta = square(b) - (4*a*c);
 	return (delta);
 }
 
 // step2:
-int is_cy_intersected(t_data* data, t_cylinder* cylinder)
+int is_cy_intersected(t_data* data)
 {
 	double delta = get_determinant(data, sphere);
 	if (delta >= 0)
@@ -54,8 +54,4 @@ void distances_from_cam()
 	// t1 and t2:
 }
 
-void sphere(t_data *data, t_result_obj* result_obj)
-{
-	if (is_cy_intersected(data, &(result_obj->result_cylinder)));
-		printf("color it\n");
-}
+

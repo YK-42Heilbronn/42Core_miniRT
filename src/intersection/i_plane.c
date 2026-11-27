@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_plane.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:20:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/25 13:31:28 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/26 19:53:48 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 // pos = point
 // axis = normal vector
-double get_numer(t_data* data, t_plane* plane)
+double get_numer(t_data* data)
 {
 	t_object* obj;
 	t_vec temp;
@@ -28,7 +28,7 @@ double get_numer(t_data* data, t_plane* plane)
 	return (numer);
 }
 
-double get_denom(t_data* data, t_plane* plane)
+double get_denom(t_data* data)
 {
 	t_object* obj;
 	t_vec temp;
@@ -40,28 +40,28 @@ double get_denom(t_data* data, t_plane* plane)
 	return (denom);
 }
 
-int is_intersected(t_data* data, t_plane* plane)
+// denom == 0, which is where ray is parallel to the plane 
+double is_pl_intersected(t_data* data)
 {
 	double denom;
 	double numer;
 	double t;
 
-	denom  = get_denom(data, plane);
-	if (denom > 0)
+	// Normalize the axis vector
+	denom  = get_denom(data);
+	if (fabs(denom) >= EPSILON)
 	{
-		numer = get_numer(data, plane);
+		numer = get_numer(data);
 		t = numer / denom;
 
-		if (t>=0)
-			return(1);
-		else
-			return(0);
+		if (t > EPSILON)
+			return(t);
 	}
-	return(0);
+	return(-1);
 }
 
-void plane(t_data* data, t_result_obj* result_obj)
-{
-	if (is_intersected(data, &(result_obj->result_plane)))
-		printf("color it\n");
-}
+// void plane(t_data* data, t_result_obj* result_obj)
+// {
+// 	if (is_intersected(data, &(result_obj->result_plane)))
+// 		printf("color it\n");
+// }
