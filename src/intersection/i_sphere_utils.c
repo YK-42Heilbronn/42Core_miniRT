@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:01:35 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/26 15:42:49 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/27 20:17:06 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 
 // step1:
 // a = d**2
-double	get_quad_coeff_a(t_data *data)
+double	get_sp_quad_coeff_a(t_data *data)
 {
 	// dot product of ray_dir to itself
 	return (dot_product(&(data->camera.ray.norm_dir),
@@ -24,7 +24,7 @@ double	get_quad_coeff_a(t_data *data)
 }
 
 // b = 2.l.d
-double	get_quad_coeff_b(t_data *data)
+double	get_sp_quad_coeff_b(t_data *data)
 {
 	t_vec	l;
 	t_vec	d;
@@ -36,7 +36,7 @@ double	get_quad_coeff_b(t_data *data)
 }
 
 // c = l**2 - r**2
-double	get_quad_coeff_c(t_data *data)
+double	get_sp_quad_coeff_c(t_data *data)
 {
 	t_vec		l;
 	double		dot_l_sqr;
@@ -48,3 +48,4 @@ double	get_quad_coeff_c(t_data *data)
 	obj = get_object(data, 0);
 	return (dot_l_sqr - pow(obj->radius, 2.0));
 }
+

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   test_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 17:00:45 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/23 22:24:31 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/27 20:36:20 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,3 +25,20 @@ int valid_vec(t_vec* v, double x, double y, double z)
     return (0);
 }
 
+void	set_objects(t_data *data)
+{
+	t_object	*sphere;
+	t_object	*plane;
+	t_object	*cylinder;
+
+	sphere = (t_object *)malloc(sizeof(t_object));
+	sphere->type = 0;
+	plane = (t_object *)malloc(sizeof(t_object));
+	plane->type = 1;
+	cylinder = (t_object *)malloc(sizeof(t_object));
+	cylinder->type = 2;
+	sphere->next = plane;
+	plane->next = cylinder;
+	cylinder->next = NULL;
+	data->objects = sphere;
+}

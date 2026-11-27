@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 17:06:50 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/24 15:57:11 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/27 20:36:31 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,3 +22,4 @@
 // test_utils.c
 void print_vec(t_vec* v, char* name);
 int valid_vec(t_vec* v, double x, double y, double z);
+void	set_objects(t_data *data);

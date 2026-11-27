@@ -3,15 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   test_plane.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:20:21 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/26 19:58:03 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/27 20:42:16 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include <math.h>
+#include "minirt.h"
+#include "test.h"
+#include "intersection.h"
 
 #define EPSILON 1e-6
 #define NO_HIT (-1.0)
@@ -38,9 +41,9 @@ static void run_plane_test(
 
     data->objects[1].pos = plane_pos;
     data->objects[1].axis = plane_normal;
-
+    printf("before\n");
     result = is_pl_intersected(data);
-
+    printf("after\n");
     printf("%-35s -> ", name);
 
     if (expected_t == NO_HIT)
@@ -61,6 +64,7 @@ void test_plane_intersection(t_data *data)
     t_vec plane_pos = {0.0, -1.0, 0.0};
     t_vec plane_normal = {0.0, 1.0, 0.0};
 
+    printf(BLUE "===== straight-down hit =====\n" RESET);
     run_plane_test(
         "straight-down hit",
         data,
@@ -71,6 +75,7 @@ void test_plane_intersection(t_data *data)
         1.0
     );
 
+    printf(BLUE "===== ray pointing away =====\n" RESET);
     run_plane_test(
         "ray pointing away",
         data,
@@ -81,6 +86,7 @@ void test_plane_intersection(t_data *data)
         NO_HIT
     );
 
+    printf(BLUE "===== parallel ray =====\n" RESET);
     run_plane_test(
         "parallel ray",
         data,
@@ -91,6 +97,7 @@ void test_plane_intersection(t_data *data)
         NO_HIT
     );
 
+    printf(BLUE "===== camera on plane =====\n" RESET);
     run_plane_test(
         "camera on plane",
         data,
@@ -101,6 +108,7 @@ void test_plane_intersection(t_data *data)
         NO_HIT
     );
 
+    printf(BLUE "===== oblique downward hit =====\n" RESET);
     run_plane_test(
         "oblique downward hit",
         data,
@@ -111,6 +119,7 @@ void test_plane_intersection(t_data *data)
         1.41421356
     );
 
+    printf(BLUE "===== negative denominator hit =====\n" RESET);
     run_plane_test(
         "negative denominator hit",
         data,
@@ -124,7 +133,12 @@ void test_plane_intersection(t_data *data)
 
 int main()
 {
-    t_data data;
+    t_data	data;
+
+	set_window_params(&data, 800, 600);
+	set_objects(&data);
 
     test_plane_intersection(&data);
+
+    // do not forget to clean objects
 }

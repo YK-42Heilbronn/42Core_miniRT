@@ -6,41 +6,100 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 17:19:20 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/26 15:44:23 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/27 20:19:39 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
 #include "intersection.h"
+#include "minirt.h"
+
 // #include "ray.h"
 // #include "vector.h"
 
-double get_determinant(t_data* data)
+double	get_sp_determinant(t_data *data)
 {
-	double a = get_quad_coeff_a(data);
-	double b = get_quad_coeff_b(data);
-	double c = get_quad_coeff_c(data);
+	double	a;
+	double	b;
+	double	c;
+	double	delta;
 
+	a = get_sp_quad_coeff_a(data);
+	b = get_sp_quad_coeff_b(data);
+	c = get_sp_quad_coeff_c(data);
 	// determine detriminant = b2-4ac
-	// printf("a: %0.2f, b: %0.2f, c: %0.2f\n", a, b, c);
-	double delta = pow(b, 2.0) - (4*a*c);
-	return (delta);
+	printf("a: %10.9f, b: %10.9f, c: %10.9f\n", a, b, c);
+	delta = pow(b, 2.0) - (4 * a * c);
+	printf("%10.9f\n", snap_to_zero(delta));
+	return (snap_to_zero(delta));
 }
 
 // step2:
-int is_sp_intersected(t_data* data)
+int	is_sp_intersected(t_data *data)
 {
-	double delta = get_determinant(data);
-	if (!isnan(delta) && delta >= 0)
+	double	delta;
+
+	delta = get_sp_determinant(data);
+	if (!isnan(delta) && delta >= 0.0)
 		return (1);
 	return (0);
 }
 
-// // step3:
-// void distances_from_cam()
-// {
-// 	// t1 and t2:
-// }
+// step3:
+// t1 and t2:
+// -b+-rt(delta)/2a
+double	get_sphere_hit_distance(t_data *data)
+{
+	double	NO_HIT;
+
+	double delta, t1, t2, a, b;
+	NO_HIT = -1.0;
+	delta = get_sp_determinant(data);
+	a = get_sp_quad_coeff_a(data);
+	b = get_sp_quad_coeff_b(data);
+	if (delta < 0.0 || snap_to_zero(a) == 0.0)
+		return (NO_HIT);
+	// @V1
+	// t1 = snap_to_zero((-b-(sqrt(delta)))/(2*a));
+	// t2 = snap_to_zero((-b+(sqrt(delta)))/(2*a));
+	// @V2
+	t1 = (-b - (sqrt(delta))) / (2 * a);
+	t2 = (-b + (sqrt(delta))) / (2 * a);
+	printf("t1: %10.9f, t2: %10.9f\n", t1, t2);
+	// @V1
+	// // t1, t2 < 0, no hit
+	// // t1, t2 >= 0 is only valid cases
+	// if (t1 >= 0.0 && t2 >= 0.0)
+	// {
+	// 	// both positive case
+	// 	if (t1 > 0.0 && t2 > 0.0)
+	// 	{
+	// 		return (t1);
+	// 	}
+	// 	// if (t1 == 0.0 || t2 == 0.0)
+	// 	// {
+	// 		// // both are zero: not counted hit, a degenerate case
+	// 		// if (t1 == 0 && t2 == 0)
+	// 		// ray cam origin on surface, the exit point is an intersection
+	// 		// if (t1 == 0 && t2 > 0)
+	// 	if (t1 == 0.0 && t2 > t1)
+	// 		return (t2);
+	// 	// }
+	// }
+	// // t1 || t2 negv, camera inside sphere: one posv & one negv
+	// if (t1 < 0.0 && t2 > 0.0)
+	// {
+	// 	return (t2);
+	// }
+	// // // ray touches exactly at surface point, no intersection
+	// // if (t1 < 0 && t2 == 0)
+	// return (NO_HIT);
+	// @V2
+	if (t1 > EPSILON)
+		return (t1);
+	if (t2 > EPSILON)
+		return (t2);
+	return (NO_HIT);
+}
 
 // void sphere(t_data *data, t_intersect* obj_inter)
 // {
@@ -48,5 +107,3 @@ int is_sp_intersected(t_data* data)
 // 	if (obj_inter->intersected);
 // 		printf("color it\n");
 // }
-
-

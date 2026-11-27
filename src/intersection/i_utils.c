@@ -6,12 +6,21 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/26 15:39:59 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/27 20:17:31 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 #include "intersection.h"
+
+// clamp to near zero using EPSILON
+double	snap_to_zero(double n)
+{
+	if (fabs(n) >= EPSILON)
+		return (n);
+	else
+		return (0.00);
+}
 
 t_object* get_object(t_data* data, t_type type)
 {
