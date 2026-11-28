@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 18:31:56 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/27 20:26:20 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/28 11:37:39 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ t_vec			get_displacement_vector(t_data *data);
 // i_intersection.c
 void			ray_intersection(t_data *data, t_intersect *obj_inter);
 
-
 // i_sphere_utils.c
 double			get_sp_quad_coeff_a(t_data *data);
 double			get_sp_quad_coeff_b(t_data *data);
@@ -40,13 +39,12 @@ double			get_sp_determinant(t_data *data);
 int				is_sp_intersected(t_data *data);
 double			get_sphere_hit_distance(t_data *data);
 
-
 // i_plane_utils.c
 // i_plane.c
 double			get_pl_denom(t_data *data);
 double			get_pl_numer(t_data *data);
-double			is_pl_intersected(t_data *data);
-
+int				is_pl_intersected(t_data *data);
+double			get_plane_hit_distance(t_data *data);
 
 // i_cylinder_wall_utils.c
 t_vec			get_f_perpndr(t_vec *f, t_vec *v);
