@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 17:19:20 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/27 20:19:39 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/28 12:07:04 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ double	get_sp_determinant(t_data *data)
 	b = get_sp_quad_coeff_b(data);
 	c = get_sp_quad_coeff_c(data);
 	// determine detriminant = b2-4ac
-	printf("a: %10.9f, b: %10.9f, c: %10.9f\n", a, b, c);
+	// printf("a: %10.9f, b: %10.9f, c: %10.9f\n", a, b, c);
 	delta = pow(b, 2.0) - (4 * a * c);
-	printf("%10.9f\n", snap_to_zero(delta));
+	// printf("%10.9f\n", snap_to_zero(delta));
 	return (snap_to_zero(delta));
 }
 

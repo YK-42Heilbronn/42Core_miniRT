@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/27 20:17:31 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/28 11:28:55 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,15 +24,15 @@ double	snap_to_zero(double n)
 
 t_object* get_object(t_data* data, t_type type)
 {
-	t_object *next = NULL;
-	next = data->objects;
-	while (next)
+	t_object *next_obj = NULL;
+	next_obj = data->objects;
+	while (next_obj)
 	{
-		if (next->type == type)
+		if (next_obj->type == type)
 			break;
-		next = next->next;
+		next_obj = next_obj->next;
 	}
-	return (next);
+	return (next_obj);
 }
 
 /*
