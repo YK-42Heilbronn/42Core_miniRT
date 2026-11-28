@@ -27,7 +27,8 @@ SRCS                = src/parsing/dispatch.c \
 					src/parsing/tokenizer.c \
 					src/parsing/utils_objects.c \
 					src/parsing/utils.c \
-					src/window/init.c \
+					src/window/init_and_close.c \
+					src/window/hooks.c \
 					src/main.c \
 					src/vector/v_ops.c \
 					src/vector/v_utils.c

@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/28 13:21:06 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:56:38 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,12 @@
 
 # define WIN_W 800
 # define WIN_H 600
+
+# ifdef __APPLE__
+#  define KEY_ESC 53
+# else
+#  define KEY_ESC 65307
+# endif
 
 # define TEST 0
 
@@ -170,5 +176,11 @@ int         parsing_scene(char *file, t_data *data);
 
 /* window */
 int         init_window(t_data *data);
+int         close_window(t_data *data);
+
+/* hooks */
+int         key_hook(int keycode, t_data *data);
+int         expose_hook(t_data *data);
+void        setup_hooks(t_data *data);
 
 #endif
