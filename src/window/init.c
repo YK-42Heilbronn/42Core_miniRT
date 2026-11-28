@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 12:50:46 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/28 13:12:17 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/28 15:58:31 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,13 @@
 
 int init_window(t_data *data)
 {
-    data->mlx = mlx_init;
+    char    title[] = "miniRT";
+    
+    data->mlx = mlx_init();
     if (!data->mlx)
         return (1);
-    data->window = mlx_new_window(data->mlx, WIN_W, WIN_H, "miniRT");
-    if (!data->image)
+    data->window = mlx_new_window(data->mlx, WIN_W, WIN_H, title);
+    if (!data->window)
         return (1);
     data->image = mlx_new_image(data->mlx, WIN_W, WIN_H);
     if (!data->image)

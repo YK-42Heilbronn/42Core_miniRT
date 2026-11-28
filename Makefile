@@ -28,19 +28,22 @@ SRCS                = src/parsing/dispatch.c \
 					src/parsing/utils_objects.c \
 					src/parsing/utils.c \
 					src/window/init.c \
-					src/main.c
-# 					src/vector/vec_ops_1.c \
-# 					src/vector/vec_ops_2.c \
+					src/main.c \
+					src/vector/v_ops.c \
+					src/vector/v_utils.c
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(LIBFT)
+$(NAME): $(OBJS) $(LIBFT) $(MLX)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME)
 
 $(LIBFT):
 	@$(MAKE) -C $(LIBFT_DIR)
+
+$(MLX):
+	@$(MAKE) -C $(MLX_DIR)
 
 $(OBJDIR)/%.o: %.c
 	@$(MKDIR_P) $(@D)

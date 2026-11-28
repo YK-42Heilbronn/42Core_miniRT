@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:20:07 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/28 15:06:18 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:03:08 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int main(int argc, char **argv)
     }
     // setup_hooks(&data);
     // render(&data);
-    // mlx_loop(data.mlx);
+    mlx_loop(data.mlx);
     // print_scene(&data);
     free_data(&data);
     return (0);
