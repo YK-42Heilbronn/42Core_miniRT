@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/26 13:41:40 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/28 13:21:06 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,16 @@
 # include "libft.h"
 # include "vector.h"
 # include "ray.h"
+# include "../mlx/mlx.h"
 
 # define EPSILON 1e-6
 # define BUFFER_SIZE 4096
 
 # define FOV_MIN 0.0
 # define FOV_MAX 180.0
+
+# define WIN_W 800
+# define WIN_H 600
 
 # define TEST 0
 
@@ -163,5 +167,8 @@ int         processing_line(t_data *data, char *content, int start, int length);
 int         parsing_lines(t_data *data, char *content);
 int         exit_with_error(t_data *data, char *message);
 int         parsing_scene(char *file, t_data *data);
+
+/* window */
+int         init_window(t_data *data);
 
 #endif

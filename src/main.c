@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:20:07 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:58:07 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/28 15:06:18 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,13 @@ int main(int argc, char **argv)
     ft_bzero(&data, sizeof(t_data));
     if (parsing_scene(argv[1], &data))
         return (1);
-    // if (init_window(&data))
-    // {
-    //     free_data(&data);
-    //     report_error("MiniLibX initialisation failed\n");
-    //     return (1);
-    // }
+    if (init_window(&data))
+    {
+        set_error(&data, "mlx initialisaiton has failed");
+        report_error(&data);
+        free_data(&data);
+        return (1);
+    }
     // setup_hooks(&data);
     // render(&data);
     // mlx_loop(data.mlx);

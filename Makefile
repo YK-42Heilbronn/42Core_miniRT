@@ -8,9 +8,13 @@ MKDIR_P             = mkdir -p
 INCDIR              = include
 OBJDIR              = obj
 LIBFT_DIR           = libs/libft
+MLX_DIR             = libs/mlx
+
 LIBFT               = $(LIBFT_DIR)/libft.a
-INCLUDES            = -I$(INCDIR) -I$(LIBFT_DIR)
-LIBS                = -lm
+MLX                 = $(MLX_DIR)/libmlx.a
+
+INCLUDES            = -I$(INCDIR) -I$(LIBFT_DIR) -I$(MLX_DIR)
+LIBS				= -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit -lm
 
 SRCS                = src/parsing/dispatch.c \
 					src/parsing/file_reader.c \
@@ -23,9 +27,10 @@ SRCS                = src/parsing/dispatch.c \
 					src/parsing/tokenizer.c \
 					src/parsing/utils_objects.c \
 					src/parsing/utils.c \
-					src/vector/vec_ops_1.c \
-					src/vector/vec_ops_2.c \
+					src/window/init.c \
 					src/main.c
+# 					src/vector/vec_ops_1.c \
+# 					src/vector/vec_ops_2.c \
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)
 
