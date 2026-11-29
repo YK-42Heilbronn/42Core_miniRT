@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 18:31:56 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/28 11:37:39 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/28 15:56:13 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ double			snap_to_zero(double n);
 t_object		*get_object(t_data *data, t_type type);
 t_vec			get_displacement_vector(t_data *data);
 // i_intersection.c
-void			ray_intersection(t_data *data, t_intersect *obj_inter);
+void			ray_intersection(t_data *data);
 
 // i_sphere_utils.c
 double			get_sp_quad_coeff_a(t_data *data);

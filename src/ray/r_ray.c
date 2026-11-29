@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   render.c                                           :+:      :+:    :+:   */
+/*   r_ray.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/24 15:41:32 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/29 12:12:25 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void camera_basis_vecs(t_data *data)
 	normalize_vec(&right);
 	t_vec up = cross_product(&forward, &right);
 	// --- test block ---
-	if (TEST)
+	if (TEST_RAY)
 	{
 		print_vec(&forward, "forward");
 		printf("%d\n", valid_vec(&forward, 0.0, 0.0, 1.0));
@@ -70,6 +70,7 @@ aspect: 2.00 & theta_x: 0.610865 & theta_y: 0.333473 in radians
 a = tan(theta_x) / tan(theta_y)
 a = WIDTH / HEIGTH
 */
+// @TODO: window resizing management needs this function to be updated
 void view_params(t_data *data)
 {
 	double hoz_fov_rad = degrees_to_radians(data->fov);
@@ -78,9 +79,9 @@ void view_params(t_data *data)
 	data->camera.view.theta_y = atan(tan(data->camera.view.theta_x) /
 										data->camera.view.a);
 
-	if (TEST)
+	if (TEST_RAY)
 	{
-		printf("aspect: %0.4f & theta_x: %0.4f & theta_y: %0.4f\n",
+		printf("aspect: %10.6f & theta_x: %10.6f & theta_y: %10.6f\n",
 			data->camera.view.a,
 			data->camera.view.theta_x,
 			data->camera.view.theta_y);
@@ -89,21 +90,22 @@ void view_params(t_data *data)
 
 // x, y in (-1, 1)
 // sx: 0.00175, sy: -0.1744
-void pixel_to_world(t_data *data, int r, int c)
+// x = col, y = row
+void pixel_to_world(t_data *data, int col, int row)
 {
 	// length in x direction
-	double x = ((2.0 * r) + 1.0) / data->mlx_window.width;
+	double x = ((2.0 * col) + 1.0) / data->mlx_window.width;
 	x -= 1.0;
 	// length in y direction
-	double y = ((2.0 * c) + 1.0) / data->mlx_window.heigth;
+	double y = ((2.0 * row) + 1.0) / data->mlx_window.heigth;
 	y = 1.0 - y;
 
 	data->camera.view.sx = x * tan(data->camera.view.theta_x);
 	data->camera.view.sy = y * tan(data->camera.view.theta_y);
 
-	if (TEST)
+	if (TEST_RAY)
 	{
-		printf("sx: %0.5f & sy: %0.5f\n",
+		printf(GREEN "sx: %10.6f & sy: %10.6f " RESET,
 			data->camera.view.sx,
 			data->camera.view.sy);
 	}
@@ -121,6 +123,11 @@ void ray_direction(t_data *data)
 	direction = add_vecs(&direction, &(data->camera.forward));
 	normalize_vec(&direction);
 	data->camera.ray.norm_dir = direction;
+
+	if (TEST_RAY)
+	{
+		print_vec(&(data->camera.ray.norm_dir), "ray dir");
+	}
 }
 /*
 the ray points to image plane
@@ -162,3 +169,13 @@ ray.dir    = normalize(forward + sx * right + sy * up)
 // 	data->ray.ray = add_vecs(&(data->ray.origin), &(data->ray.dir));
 // }
 
+void calculate_ray_dir_per_pixel(t_data* data, int r, int c, int set_up)
+{
+	if (set_up == 1)
+	{
+		camera_basis_vecs(data);
+		view_params(data);
+	}
+	pixel_to_world(data, r, c);
+	ray_direction(data);
+}

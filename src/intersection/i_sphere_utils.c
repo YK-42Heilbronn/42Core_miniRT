@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:01:35 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/27 20:17:06 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/28 19:48:23 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,11 @@ double	get_sp_quad_coeff_c(t_data *data)
 	l = get_displacement_vector(data);
 	dot_l_sqr = dot_product(&l, &l);
 	obj = get_object(data, 0);
+	if (TEST_INTER_SP)
+	{
+		print_vec(&l, "dis_vec");
+		printf("l.l: %10.9f, r2: %10.9f\n", dot_l_sqr, pow(obj->radius, 2.0));
+	}
 	return (dot_l_sqr - pow(obj->radius, 2.0));
 }
 

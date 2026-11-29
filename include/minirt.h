@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/28 17:56:38 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:47:28 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,9 @@
 # include "libft.h"
 # include "vector.h"
 # include "ray.h"
-# include "../mlx/mlx.h"
+// leongar mac path
+// #include "../mlx/mlx.h"
+# include "../../libs/MLX42/include/MLX42/MLX42.h"
 
 # define EPSILON 1e-6
 # define BUFFER_SIZE 4096
@@ -41,6 +43,11 @@
 # endif
 
 # define TEST 0
+# define TEST_RAY 0
+# define TEST_INTER_SP 0
+# define TEST_INTER_PL 0
+# define TEST_INTER_CY 0
+# define TEST_LIGHT 0
 
 typedef t_vec t_color;
 
@@ -87,6 +94,8 @@ typedef struct s_camera
     t_ray   ray;
 } t_camera;
 
+// width = number of rows
+// height = number of columns
 typedef struct s_window
 {
     double width;

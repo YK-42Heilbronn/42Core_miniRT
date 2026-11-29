@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 17:19:20 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/28 12:07:04 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/28 19:48:08 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,8 @@ double	get_sp_determinant(t_data *data)
 	b = get_sp_quad_coeff_b(data);
 	c = get_sp_quad_coeff_c(data);
 	// determine detriminant = b2-4ac
-	// printf("a: %10.9f, b: %10.9f, c: %10.9f\n", a, b, c);
+	if (TEST_INTER_SP)
+		printf("a: %10.9f, b: %10.9f, c: %10.9f\n", a, b, c);
 	delta = pow(b, 2.0) - (4 * a * c);
 	// printf("%10.9f\n", snap_to_zero(delta));
 	return (snap_to_zero(delta));
@@ -56,7 +57,11 @@ double	get_sphere_hit_distance(t_data *data)
 	delta = get_sp_determinant(data);
 	a = get_sp_quad_coeff_a(data);
 	b = get_sp_quad_coeff_b(data);
-	if (delta < 0.0 || snap_to_zero(a) == 0.0)
+	if (TEST_INTER_SP)
+	{
+		printf("delta: %10.9f, a: %10.9f\n", delta, a);
+	}
+	if (delta < 0.0 || a < EPSILON)
 		return (NO_HIT);
 	// @V1
 	// t1 = snap_to_zero((-b-(sqrt(delta)))/(2*a));
@@ -64,7 +69,8 @@ double	get_sphere_hit_distance(t_data *data)
 	// @V2
 	t1 = (-b - (sqrt(delta))) / (2 * a);
 	t2 = (-b + (sqrt(delta))) / (2 * a);
-	printf("t1: %10.9f, t2: %10.9f\n", t1, t2);
+	if (TEST_INTER_SP)
+		printf("t1: %10.9f, t2: %10.9f\n", t1, t2);
 	// @V1
 	// // t1, t2 < 0, no hit
 	// // t1, t2 >= 0 is only valid cases
