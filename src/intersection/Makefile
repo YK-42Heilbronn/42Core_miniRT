@@ -31,6 +31,10 @@ VECTOR_FILES		= ../../src/vector/v_ops.c \
 						../../src/vector/v_utils.c
 RAY_FILES			= ../../src/ray/r_data.c \
 						../../src/ray/r_ray.c
+LIGHTING_FILES		= ../../src/lighting/l_utils.c \
+					  ../../src/lighting/l_ambient.c \
+					  ../../src/lighting/l_diffuse.c \
+					  ../../src/lighting/l_color.c
 INTERSECTION_FILES	= i_intersection.c \
 						i_utils.c \
 						i_sphere.c \
@@ -54,6 +58,7 @@ SRCS                = i_test/test_utils.c \
 						$(PARSER_FILES) \
 						$(VECTOR_FILES) \
 						$(RAY_FILES) \
+						$(LIGHTING_FILES) \
 						$(INTERSECTION_FILES) \
 						$(MLX_TEST_FILES)
 # 						$(SP_RT_TEST_FILES)

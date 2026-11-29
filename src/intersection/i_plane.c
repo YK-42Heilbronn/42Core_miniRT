@@ -58,9 +58,7 @@ double	get_plane_hit_distance(t_data *data)
 	double	denom;
 	double	numer;
 	double	t;
-	double	NO_HIT;
 
-	NO_HIT = -1.0;
 	// Normalize the axis vector
 	denom = get_pl_denom(data);
 	if (!(isnan(denom)) && fabs(denom) >= EPSILON)

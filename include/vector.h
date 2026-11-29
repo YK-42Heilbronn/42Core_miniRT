@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 19:28:04 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/25 15:10:08 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/29 19:41:34 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,13 @@
 # include <math.h>
 # include <stdlib.h>
 
+// possible types: [point(0), vector(1), color(2)[x->r, y->g, z->b]]
 typedef struct s_vec
 {
     double x;
     double y;
     double z;
+    int type;
 }   t_vec;
 
 // v_ops.c

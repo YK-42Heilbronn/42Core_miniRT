@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_values.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:23:13 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:45:06 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/29 17:20:55 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,12 +61,13 @@ int parsing_direction(const char *str, t_vec *vec)
     return (0);
 }
 
+// @COMMENT: why amb-color is set to all fields 1.0
 int parsing_color(char const *str, t_color *color)
 {
     char    *field[3];
     double  comp_color[3];
     int     i;
-    
+
     if (split_advanced(str, ',', field))
         return (1);
     i = 0;

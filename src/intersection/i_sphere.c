@@ -50,10 +50,8 @@ int	is_sp_intersected(t_data *data)
 // -b+-rt(delta)/2a
 double	get_sphere_hit_distance(t_data *data)
 {
-	double	NO_HIT;
-
 	double delta, t1, t2, a, b;
-	NO_HIT = -1.0;
+
 	delta = get_sp_determinant(data);
 	a = get_sp_quad_coeff_a(data);
 	b = get_sp_quad_coeff_b(data);

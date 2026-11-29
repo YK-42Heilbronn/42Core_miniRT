@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:07:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/26 15:32:36 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/29 21:03:37 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ t_vec scale_vec(t_vec vec, double scale)
 	scaled_v.x = vec.x * scale;
 	scaled_v.y = vec.y * scale;
 	scaled_v.z = vec.z * scale;
+	scaled_v.type = 1;
+
 	return(scaled_v);
 }
 
@@ -34,6 +36,7 @@ t_vec add_vecs(t_vec *vec_1, t_vec *vec_2)
 	new_vec.x = vec_1->x + vec_2->x;
 	new_vec.y = vec_1->y + vec_2->y;
 	new_vec.z = vec_1->z + vec_2->z;
+	new_vec.type  = 1;
 
 	return (new_vec);
 }
@@ -50,6 +53,7 @@ t_vec sub_vecs(t_vec *vec_1, t_vec *vec_2)
 	new_vec.x = vec_1->x - vec_2->x;
 	new_vec.y = vec_1->y - vec_2->y;
 	new_vec.z = vec_1->z - vec_2->z;
+	new_vec.type = 1;
 
 	return (new_vec);
 }
@@ -114,6 +118,7 @@ t_vec cross_product(t_vec *vec_1, t_vec *vec_2)
 	normal_vec.x = coeff_x;
 	normal_vec.y = coeff_y;
 	normal_vec.z = coeff_z;
+	normal_vec.type = 1;
 
 	return (normal_vec);
 }

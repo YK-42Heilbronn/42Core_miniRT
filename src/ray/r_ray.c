@@ -6,17 +6,12 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/29 12:12:25 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/29 19:35:30 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "minirt.h"
 #include "test.h"
-
-// void render_pixel()
-// {
-// 	// mlx.draw(image, )
-// }
 
 /*
 camera forward vec -> z-axis basis
@@ -129,6 +124,7 @@ void ray_direction(t_data *data)
 		print_vec(&(data->camera.ray.norm_dir), "ray dir");
 	}
 }
+
 /*
 the ray points to image plane
 the direction is calculated by 2 points(origin, plane_center)
@@ -178,4 +174,14 @@ void calculate_ray_dir_per_pixel(t_data* data, int r, int c, int set_up)
 	}
 	pixel_to_world(data, r, c);
 	ray_direction(data);
+}
+
+void ray(t_data* data)
+{
+	t_vec dir_vec;
+
+	dir_vec = scale_vec(data->camera.ray.norm_dir, data->camera.ray.hit_distance);
+
+	// ray = origin + direction * length;
+	data->camera.ray.hit_point = add_vecs(&(data->cam_pos), &(dir_vec));
 }

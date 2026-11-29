@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/29 13:47:28 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/29 19:55:36 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 # include "libft.h"
 # include "vector.h"
 # include "ray.h"
+# include "lighting.h"
 // leongar mac path
 // #include "../mlx/mlx.h"
 # include "../../libs/MLX42/include/MLX42/MLX42.h"
@@ -35,6 +36,7 @@
 
 # define WIN_W 800
 # define WIN_H 600
+# define NO_HIT (-1.0)
 
 # ifdef __APPLE__
 #  define KEY_ESC 53
@@ -78,11 +80,13 @@ typedef struct s_view
     double a;
 } t_view;
 
+// ray is an line in 3D
 typedef struct s_ray
 {
 	// t_vec	origin;
 	t_vec	norm_dir;
-    t_vec   ray;
+    t_vec   hit_point;
+    double  hit_distance;
 }	t_ray;
 
 typedef struct s_camera
