@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:00:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 20:20:26 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 21:41:54 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void fill_pixel(t_data* data, int i, int j, int o_type, double hit)
 	lit  =0;
 	data->camera.ray.hit_distance = hit;
 	ray(&(data->camera.ray));
-	lit = cast_shadow_ray(data, 0);
+	lit = cast_shadow_ray(data, o_type);
 	mlx_put_pixel(data->image, i, j, obj_final_color(data, o_type, lit));
 }
 

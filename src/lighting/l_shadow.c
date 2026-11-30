@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 20:24:54 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 22:15:41 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,12 @@ Formula && Pseudocode:
 
 */
 
+// @TODO: to apply normal to s ray origin to avoid shadow acne
+void set_s_ray_origin(t_data* data)
+{
+	data->shadow_ray.origin = data->camera.ray.hit_point;
+}
+
 // @REQUIRE: must be invoked after the first object hit point
 double set_shadow_ray(t_data* data)
 {
@@ -46,7 +52,7 @@ double set_shadow_ray(t_data* data)
 	double d_light;
 
 	// set s ray origin
-	data->shadow_ray.origin = data->camera.ray.hit_point;
+	set_s_ray_origin(data);
 
 	// calculate s ray unit direction
 	s_d_ray = sub_vecs(&(data->light_pos), &(data->shadow_ray.origin));
@@ -73,7 +79,7 @@ int cast_shadow_ray(t_data* data, int hit_o_type)
 		if (i != hit_o_type)
 		{
 			obj = get_object(data, i);
-			hit = hit_distance_per_obj(data, i);
+			hit = hit_distance_per_obj(&(data->shadow_ray), obj);
 			if (hit > EPSILON && hit < l_distance)
 			{
 				return (0);

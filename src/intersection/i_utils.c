@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 19:55:06 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 20:37:49 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,17 +66,17 @@ t_vec	get_displacement_vector(t_ray* ray, t_object* obj)
 	return (o_c);
 }
 
-double hit_distance_per_obj(t_data* data, int o_type)
+double hit_distance_per_obj(t_ray* ray, t_object* obj)
 {
 	double hit;
 
-	switch (o_type)
+	switch (obj->type)
 	{
 		case (0):
-			hit = get_sphere_hit_distance(&(data->camera.ray), get_object(data, o_type));
+			hit = get_sphere_hit_distance(ray, obj);
 			break;
 		case (1):
-			hit = get_plane_hit_distance(&(data->camera.ray), get_object(data, o_type));
+			hit = get_plane_hit_distance(ray, obj);
 			break;
 		default:
 			hit = -1.0;

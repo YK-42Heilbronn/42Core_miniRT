@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:12:59 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/29 20:58:37 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 22:14:07 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ static double diffuse_factor(t_vec* s_normal, t_vec* light_v)
 	return (fmax(0.0, dot));
 }
 
+// t_vec get_suf_normal()
 // @REQUIRE: ray(data)
 // C(d) = b . c(l)/255 . f(d) . c(o)
 // madatory: c(l)/255 = (1, 1, 1)
@@ -84,7 +85,11 @@ t_color diffuse_lighting(t_data* data, int o_type)
 	obj_c = obj->pos;
 	light_p = data->light_pos;
 
-	s_normal = obj_surface_normal(&hit_pt, &obj_c);
+	if (o_type == 1)
+		s_normal = obj->axis;
+	else
+		s_normal = obj_surface_normal(&hit_pt, &obj_c);
+
 	light_v = light_vec(&light_p, &hit_pt);
 	df = diffuse_factor(&s_normal, &light_v);
 

@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 18:31:56 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 20:08:30 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 20:39:40 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ double			snap_to_zero(double n);
 t_object		*get_object(t_data *data, t_type type);
 int				get_objects_len(t_object **head);
 t_vec			get_displacement_vector(t_ray *ray, t_object *obj);
-double			hit_distance_per_obj(t_data *data, int o_type);
+double			hit_distance_per_obj(t_ray *ray, t_object *obj);
 // i_intersection.c
 void			ray_intersection(t_data *data);
 
