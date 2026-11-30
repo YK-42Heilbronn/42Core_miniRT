@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_shadow.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 22:15:41 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 22:30:24 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ int cast_shadow_ray(t_data* data, int hit_o_type)
 {
 	int i;
 	double l_distance, hit;
-	t_object* obj;
+	t_object* obj = 0;
 	int objs_len;
 
 	l_distance = set_shadow_ray(data);
@@ -87,5 +87,6 @@ int cast_shadow_ray(t_data* data, int hit_o_type)
 		}
 		i++;
 	}
+	(void)obj;
 	return (1);
 }

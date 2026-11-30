@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:46 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/30 18:38:02 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 21:50:43 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ void					ray_direction(t_data *data);
 void					calculate_ray_dir_per_pixel(t_data *data, int r, int c,
 							int set_up);
 void					ray(t_ray *ray);
+void 					ray_intersection(t_data *data);
 
 // r_data.c
 double					degrees_to_radians(double degrees);
