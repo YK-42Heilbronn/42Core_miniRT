@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   i_utils.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 20:37:49 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 23:05:06 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 #include "intersection.h"
+#include "test.h"
 
 // clamp to near zero using EPSILON
 double	snap_to_zero(double n)

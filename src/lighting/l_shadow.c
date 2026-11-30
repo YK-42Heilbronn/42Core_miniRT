@@ -6,7 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 22:30:24 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/11/30 23:03:51 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,12 +69,13 @@ int cast_shadow_ray(t_data* data, int hit_o_type)
 	int i;
 	double l_distance, hit;
 	t_object* obj = 0;
-	int objs_len;
+	//int objs_len;
 
 	l_distance = set_shadow_ray(data);
-	objs_len = get_objects_len(&(data->objects));
+	// objs_len = get_objects_len(&(data->objects));
 	i = 0;
-	while (i < objs_len)
+	//printf("%d\n", objs_len);
+	while (i < 3)
 	{
 		if (i != hit_o_type)
 		{
@@ -90,3 +91,25 @@ int cast_shadow_ray(t_data* data, int hit_o_type)
 	(void)obj;
 	return (1);
 }
+
+// @REQUIRE: ray(data);
+// int	cast_shadow_ray(t_data *data, t_object *hit_obj)
+// {
+// 	t_object	*obj;
+// 	double		l_distance;
+// 	double		hit;
+
+// 	l_distance = set_shadow_ray(data);
+// 	obj = data->objects;
+// 	while (obj)
+// 	{
+// 		if (obj != hit_obj)
+// 		{
+// 			hit = hit_distance_per_obj(&(data->shadow_ray), obj);
+// 			if (hit > EPSILON && hit < l_distance)
+// 				return (0);
+// 		}
+// 		obj = obj->next;
+// 	}
+// 	return (1);
+// }
