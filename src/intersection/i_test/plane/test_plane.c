@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:20:21 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/28 13:16:17 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 19:28:41 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ static void set_camera(t_data *data, double ox, double oy, double oz,
     data->camera.ray.norm_dir.x = dx;
     data->camera.ray.norm_dir.y = dy;
     data->camera.ray.norm_dir.z = dz;
+    data->camera.ray.origin = data->cam_pos;
 }
 
 static void set_plane(t_data *data, double px, double py, double pz,
@@ -71,10 +72,10 @@ static void run_plane_tests(t_data *data)
     set_camera(data, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
     set_plane(data, 0.0, 0.0, 5.0, 0.0, 0.0, 1.0);
 
-    test_int("plane ahead: intersected", is_pl_intersected(data), 1);
-    test_double("plane ahead: hit distance", get_plane_hit_distance(data), 5.0);
-    test_double("plane ahead: numerator", get_pl_numer(data), 5.0);
-    test_double("plane ahead: denominator", get_pl_denom(data), 1.0);
+    test_int("plane ahead: intersected", is_pl_intersected(&(data->camera.ray), get_object(data, 1)), 1);
+    test_double("plane ahead: hit distance", get_plane_hit_distance(&(data->camera.ray), get_object(data, 1)), 5.0);
+    test_double("plane ahead: numerator", get_pl_numer(&(data->camera.ray), get_object(data, 1)), 5.0);
+    test_double("plane ahead: denominator", get_pl_denom(&(data->camera.ray), get_object(data, 1)), 1.0);
 
     /* Plane at z = -5, normal (0, 0, 1).
        Camera at origin looking +z.
@@ -84,10 +85,10 @@ static void run_plane_tests(t_data *data)
     set_camera(data, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
     set_plane(data, 0.0, 0.0, -5.0, 0.0, 0.0, 1.0);
 
-    test_int("plane behind camera: intersected", is_pl_intersected(data), 1);
-    test_double("plane behind camera: no hit distance", get_plane_hit_distance(data), -1.0);
-    test_double("plane behind camera: numerator", get_pl_numer(data), -5.0);
-    test_double("plane behind camera: denominator", get_pl_denom(data), 1.0);
+    test_int("plane behind camera: intersected", is_pl_intersected(&(data->camera.ray), get_object(data, 1)), 1);
+    test_double("plane behind camera: no hit distance", get_plane_hit_distance(&(data->camera.ray), get_object(data, 1)), -1.0);
+    test_double("plane behind camera: numerator", get_pl_numer(&(data->camera.ray), get_object(data, 1)), -5.0);
+    test_double("plane behind camera: denominator", get_pl_denom(&(data->camera.ray), get_object(data, 1)), 1.0);
 
     /* Ray parallel to plane.
        Plane normal (0, 1, 0), ray direction (0, 0, 1).
@@ -97,10 +98,10 @@ static void run_plane_tests(t_data *data)
     set_camera(data, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
     set_plane(data, 0.0, 5.0, 0.0, 0.0, 1.0, 0.0);
 
-    test_int("ray parallel to plane: not intersected", is_pl_intersected(data), 0);
-    test_double("ray parallel to plane: no hit distance", get_plane_hit_distance(data), -1.0);
-    test_double("ray parallel to plane: numerator", get_pl_numer(data), 5.0);
-    test_double("ray parallel to plane: denominator", get_pl_denom(data), 0.0);
+    test_int("ray parallel to plane: not intersected", is_pl_intersected(&(data->camera.ray), get_object(data, 1)), 0);
+    test_double("ray parallel to plane: no hit distance", get_plane_hit_distance(&(data->camera.ray), get_object(data, 1)), -1.0);
+    test_double("ray parallel to plane: numerator", get_pl_numer(&(data->camera.ray), get_object(data, 1)), 5.0);
+    test_double("ray parallel to plane: denominator", get_pl_denom(&(data->camera.ray), get_object(data, 1)), 0.0);
 
     /* Camera origin lies on the plane.
        Plane at origin, normal (0, 0, 1).
@@ -111,10 +112,10 @@ static void run_plane_tests(t_data *data)
     set_camera(data, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
     set_plane(data, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
 
-    test_int("camera on plane: intersected", is_pl_intersected(data), 1);
-    test_double("camera on plane: hit distance", get_plane_hit_distance(data), 0.0);
-    test_double("camera on plane: numerator", get_pl_numer(data), 0.0);
-    test_double("camera on plane: denominator", get_pl_denom(data), 1.0);
+    test_int("camera on plane: intersected", is_pl_intersected(&(data->camera.ray), get_object(data, 1)), 1);
+    test_double("camera on plane: hit distance", get_plane_hit_distance(&(data->camera.ray), get_object(data, 1)), 0.0);
+    test_double("camera on plane: numerator", get_pl_numer(&(data->camera.ray), get_object(data, 1)), 0.0);
+    test_double("camera on plane: denominator", get_pl_denom(&(data->camera.ray), get_object(data, 1)), 1.0);
 
     /* Camera origin lies on the plane, but ray is parallel to it.
        Plane at origin, normal (0, 0, 1).
@@ -125,10 +126,10 @@ static void run_plane_tests(t_data *data)
     set_camera(data, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0);
     set_plane(data, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
 
-    test_int("camera on plane, ray parallel: not intersected", is_pl_intersected(data), 0);
-    test_double("camera on plane, ray parallel: no hit distance", get_plane_hit_distance(data), -1.0);
-    test_double("camera on plane, ray parallel: numerator", get_pl_numer(data), 0.0);
-    test_double("camera on plane, ray parallel: denominator", get_pl_denom(data), 0.0);
+    test_int("camera on plane, ray parallel: not intersected", is_pl_intersected(&(data->camera.ray), get_object(data, 1)), 0);
+    test_double("camera on plane, ray parallel: no hit distance", get_plane_hit_distance(&(data->camera.ray), get_object(data, 1)), -1.0);
+    test_double("camera on plane, ray parallel: numerator", get_pl_numer(&(data->camera.ray), get_object(data, 1)), 0.0);
+    test_double("camera on plane, ray parallel: denominator", get_pl_denom(&(data->camera.ray), get_object(data, 1)), 0.0);
 
     /* Diagonal ray toward plane.
        Plane at z = 5, normal (0, 0, 1).
@@ -139,10 +140,10 @@ static void run_plane_tests(t_data *data)
     set_camera(data, 0.0, 0.0, 0.0, 0.7071067811865476, 0.0, 0.7071067811865476);
     set_plane(data, 0.0, 0.0, 5.0, 0.0, 0.0, 1.0);
 
-    test_int("diagonal ray toward plane: intersected", is_pl_intersected(data), 1);
-    test_double("diagonal ray toward plane: hit distance", get_plane_hit_distance(data), 7.071067812);
-    test_double("diagonal ray toward plane: numerator", get_pl_numer(data), 5.0);
-    test_double("diagonal ray toward plane: denominator", get_pl_denom(data), 0.7071067811865476);
+    test_int("diagonal ray toward plane: intersected", is_pl_intersected(&(data->camera.ray), get_object(data, 1)), 1);
+    test_double("diagonal ray toward plane: hit distance", get_plane_hit_distance(&(data->camera.ray), get_object(data, 1)), 7.071067812);
+    test_double("diagonal ray toward plane: numerator", get_pl_numer(&(data->camera.ray), get_object(data, 1)), 5.0);
+    test_double("diagonal ray toward plane: denominator", get_pl_denom(&(data->camera.ray), get_object(data, 1)), 0.7071067811865476);
 
     /* Negative plane normal.
        Plane at z = 5, normal (0, 0, -1).
@@ -153,10 +154,10 @@ static void run_plane_tests(t_data *data)
     set_camera(data, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
     set_plane(data, 0.0, 0.0, 5.0, 0.0, 0.0, -1.0);
 
-    test_int("negative plane normal: intersected", is_pl_intersected(data), 1);
-    test_double("negative plane normal: hit distance", get_plane_hit_distance(data), 5.0);
-    test_double("negative plane normal: numerator", get_pl_numer(data), -5.0);
-    test_double("negative plane normal: denominator", get_pl_denom(data), -1.0);
+    test_int("negative plane normal: intersected", is_pl_intersected(&(data->camera.ray), get_object(data, 1)), 1);
+    test_double("negative plane normal: hit distance", get_plane_hit_distance(&(data->camera.ray), get_object(data, 1)), 5.0);
+    test_double("negative plane normal: numerator", get_pl_numer(&(data->camera.ray), get_object(data, 1)), -5.0);
+    test_double("negative plane normal: denominator", get_pl_denom(&(data->camera.ray), get_object(data, 1)), -1.0);
 
     /* Non-normalized plane axis.
        Plane at z = 5, axis (0, 0, 2).
@@ -167,10 +168,10 @@ static void run_plane_tests(t_data *data)
     set_camera(data, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0); // o, r_dir
     set_plane(data, 0.0, 0.0, 5.0, 0.0, 0.0, 2.0); // p, pl_normal
 
-    test_int("non-normalized axis: intersected", is_pl_intersected(data), 1);
-    test_double("non-normalized axis: hit distance", get_plane_hit_distance(data), 5.0);
-    test_double("non-normalized axis: numerator", get_pl_numer(data), 10.0);
-    test_double("non-normalized axis: denominator", get_pl_denom(data), 2.0);
+    test_int("non-normalized axis: intersected", is_pl_intersected(&(data->camera.ray), get_object(data, 1)), 1);
+    test_double("non-normalized axis: hit distance", get_plane_hit_distance(&(data->camera.ray), get_object(data, 1)), 5.0);
+    test_double("non-normalized axis: numerator", get_pl_numer(&(data->camera.ray), get_object(data, 1)), 10.0);
+    test_double("non-normalized axis: denominator", get_pl_denom(&(data->camera.ray), get_object(data, 1)), 2.0);
 }
 
 int main(void)

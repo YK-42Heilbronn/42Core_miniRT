@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:37:30 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/28 19:56:54 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 19:09:14 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int main(int argc, char* argv[])
     // camera_basis_vecs(&data);
 	// view_params(&data);
 	// printf("before");
-    calculate_ray_dir_per_pixel(&data, 200, 799, 1);
+    calculate_ray_dir_per_pixel(&data, 799, 199, 1);
 	// printf("after");
 
     return (0);

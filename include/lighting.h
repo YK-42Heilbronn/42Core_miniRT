@@ -6,14 +6,14 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:44:47 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/29 22:19:51 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 19:42:30 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # ifndef LIGHTING_H
 # define LIGHTING_H
 
-// # include "minirt.h"
+# include "minirt.h"
 
 typedef struct s_data	t_data;
 
@@ -33,6 +33,7 @@ t_vec diffuse_lighting(t_data* data, int o_type);
 int obj_final_color(t_data* data, int o_type, int lit);
 
 // l_shadow.c
+double set_shadow_ray(t_data* data);
 int cast_shadow_ray(t_data* data, int hit_obj);
 
 # endif

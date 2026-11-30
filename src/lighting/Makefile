@@ -38,7 +38,7 @@ INTERSECTION_FILES	= ../../src/intersection/i_intersection.c \
 						../../src/intersection/i_plane.c \
 						../../src/intersection/i_plane_utils.c
 
-LIGHTING_FILES		= l_utils.c l_ambient.c l_diffuse.c l_color.c
+LIGHTING_FILES		= l_utils.c l_ambient.c l_diffuse.c l_color.c l_shadow.c
 
 LIGHT_TEST_FILES	= l_test/test.c
 

@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:27:26 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/27 20:39:38 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 19:19:21 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,9 @@ int	is_sp_hit(t_data *data)
 	double	t1;
 	double	t2;
 
-	a = get_sp_quad_coeff_a(data);
-	b = get_sp_quad_coeff_b(data);
-	c = get_sp_quad_coeff_c(data);
+	a = get_sp_quad_coeff_a(&(data->camera.ray));
+	b = get_sp_quad_coeff_b(&(data->camera.ray), get_object(data, 0));
+	c = get_sp_quad_coeff_c(&(data->camera.ray), get_object(data, 0));
 	delta = pow(b, 2.0) - 4 * a * c;
 	if (delta < 0.0)
 		return (0);
@@ -65,10 +65,11 @@ void	test_sphere_coefficients(t_data *data)
 	data->objects[0].pos.y = 0.0;
 	data->objects[0].pos.z = 5.0;
 	data->objects[0].radius = 1.0;
-	test_double("coefficient a", get_sp_quad_coeff_a(data), 1.0);
-	test_double("coefficient b", get_sp_quad_coeff_b(data), -10.0);
-	test_double("coefficient c", get_sp_quad_coeff_c(data), 24.0);
-	test_double("discriminant", get_sp_determinant(data), 4.0);
+	data->camera.ray.origin = data->cam_pos;
+	test_double("coefficient a", get_sp_quad_coeff_a(&(data->camera.ray)), 1.0);
+	test_double("coefficient b", get_sp_quad_coeff_b(&(data->camera.ray), get_object(data, 0)), -10.0);
+	test_double("coefficient c", get_sp_quad_coeff_c(&(data->camera.ray), get_object(data, 0)), 24.0);
+	test_double("discriminant", get_sp_determinant(&(data->camera.ray), get_object(data, 0)), 4.0);
 }
 
 void	test_sphere_hit_cases(t_data *data)
@@ -85,21 +86,22 @@ void	test_sphere_hit_cases(t_data *data)
 	data->objects[0].pos.y = 0.0;
 	data->objects[0].pos.z = 5.0;
 	data->objects[0].radius = 1.0;
-	test_int("direct hit", is_sp_intersected(data), 1);
-	test_double("nearest hit distance", get_sphere_hit_distance(data), 4.0);
+	data->camera.ray.origin = data->cam_pos;
+	test_int("direct hit", is_sp_intersected(&(data->camera.ray), get_object(data, 0)), 1);
+	test_double("nearest hit distance", get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)), 4.0);
 	/* Ray parallel to sphere: should miss */
 	data->camera.ray.norm_dir.x = 1.0;
 	data->camera.ray.norm_dir.y = 0.0;
 	data->camera.ray.norm_dir.z = 0.0;
-	test_int("parallel miss", is_sp_intersected(data), 0);
-	test_double("parallel miss distance", get_sphere_hit_distance(data), -1.0);
+	test_int("parallel miss", is_sp_intersected(&(data->camera.ray), get_object(data, 0)), 0);
+	test_double("parallel miss distance", get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)), -1.0);
 	/* Line intersects, but sphere is behind camera: no ray hit */
 	data->camera.ray.norm_dir.x = 0.0;
 	data->camera.ray.norm_dir.y = 0.0;
 	data->camera.ray.norm_dir.z = -1.0;
-	test_int("line intersects behind camera", is_sp_intersected(data), 1);
+	test_int("line intersects behind camera", is_sp_intersected(&(data->camera.ray), get_object(data, 0)), 1);
 	test_int("no valid forward hit", is_sp_hit(data), 0);
-	test_double("no valid forward hit distance", get_sphere_hit_distance(data),
+	test_double("no valid forward hit distance", get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)),
 		-1.0);
 }
 
@@ -116,9 +118,10 @@ void	test_sphere_tangent(t_data *data)
 	data->objects[0].pos.y = 0.0;
 	data->objects[0].pos.z = 5.0;
 	data->objects[0].radius = 1.0;
-	test_int("tangent hit", is_sp_intersected(data), 1);
-	test_double("tangent discriminant", get_sp_determinant(data), 0.0);
-	test_double("tangent distance", get_sphere_hit_distance(data), 5.0);
+	data->camera.ray.origin = data->cam_pos;
+	test_int("tangent hit", is_sp_intersected(&(data->camera.ray), get_object(data, 0)), 1);
+	test_double("tangent discriminant", get_sp_determinant(&(data->camera.ray), get_object(data, 0)), 0.0);
+	test_double("tangent distance", get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)), 5.0);
 }
 
 void	test_sphere_behind_camera(t_data *data)
@@ -134,11 +137,12 @@ void	test_sphere_behind_camera(t_data *data)
 	data->objects[0].pos.y = 0.0;
 	data->objects[0].pos.z = -5.0;
 	data->objects[0].radius = 1.0;
-	test_int("sphere behind camera: line intersects", is_sp_intersected(data),
+	data->camera.ray.origin = data->cam_pos;
+	test_int("sphere behind camera: line intersects", is_sp_intersected(&(data->camera.ray), get_object(data, 0)),
 		1);
 	test_int("sphere behind camera: no ray hit", is_sp_hit(data), 0);
 	test_double("sphere behind camera: no hit distance",
-		get_sphere_hit_distance(data), -1.0);
+		get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)), -1.0);
 }
 
 void	test_camera_inside_sphere(t_data *data)
@@ -154,8 +158,9 @@ void	test_camera_inside_sphere(t_data *data)
 	data->objects[0].pos.y = 0.0;
 	data->objects[0].pos.z = 5.0;
 	data->objects[0].radius = 1.0;
-	test_int("camera inside sphere", is_sp_intersected(data), 1);
-	test_double("camera inside sphere distance", get_sphere_hit_distance(data),
+	data->camera.ray.origin = data->cam_pos;
+	test_int("camera inside sphere", is_sp_intersected(&(data->camera.ray), get_object(data, 0)), 1);
+	test_double("camera inside sphere distance", get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)),
 		1.0);
 }
 
@@ -172,9 +177,10 @@ void	test_sphere_nan_safety(t_data *data)
 	data->objects[0].pos.y = 0.0;
 	data->objects[0].pos.z = 5.0;
 	data->objects[0].radius = 1.0;
-	test_int("zero direction no hit", is_sp_intersected(data), 1);
+	data->camera.ray.origin = data->cam_pos;
+	test_int("zero direction no hit", is_sp_intersected(&(data->camera.ray), get_object(data, 0)), 1);
 	test_int("zero direction no hit, roots are 0", is_sp_hit(data), 0);
-	test_double("zero direction no distance", get_sphere_hit_distance(data),
+	test_double("zero direction no distance", get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)),
 		-1.0);
 }
 

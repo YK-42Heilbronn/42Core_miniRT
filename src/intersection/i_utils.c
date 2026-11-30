@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_utils.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 15:29:24 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/30 19:55:06 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,25 +35,52 @@ t_object* get_object(t_data* data, t_type type)
 	return (next_obj);
 }
 
+int get_objects_len(t_object** head)
+{
+	int i;
+	t_object* next;
+
+	i = 0;
+	next = *head;
+	while (next)
+	{
+		i++;
+		next = next->next;
+	}
+	return (i);
+}
+
 /*
 f = o - c is the displacement vector pointing
 from the sphere's center (c)
 to the line's starting point (o)
 */
-t_vec	get_displacement_vector(t_data *data)
+t_vec	get_displacement_vector(t_ray* ray, t_object* obj)
 {
 	t_vec o_c;
-	t_object* obj;
 
-	obj = get_object(data, 0);
-	o_c.x = data->cam_pos.x - obj->pos.x;
-	o_c.y = data->cam_pos.y - obj->pos.y;
-	o_c.z = data->cam_pos.z - obj->pos.z;
+	o_c.x = ray->origin.x - obj->pos.x;
+	o_c.y = ray->origin.y - obj->pos.y;
+	o_c.z = ray->origin.z - obj->pos.z;
 
 	return (o_c);
 }
 
-// t_vec get_shadow_displacement_vector(t_data* data)
-// {
-	
-// }
+double hit_distance_per_obj(t_data* data, int o_type)
+{
+	double hit;
+
+	switch (o_type)
+	{
+		case (0):
+			hit = get_sphere_hit_distance(&(data->camera.ray), get_object(data, o_type));
+			break;
+		case (1):
+			hit = get_plane_hit_distance(&(data->camera.ray), get_object(data, o_type));
+			break;
+		default:
+			hit = -1.0;
+			break;
+	}
+	return (hit);
+}

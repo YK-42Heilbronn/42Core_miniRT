@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   r_ray.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 15:24:19 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/30 19:08:43 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ void view_params(t_data *data)
 	data->camera.view.theta_x = hoz_fov_rad / 2.0;
 	data->camera.view.theta_y = atan(tan(data->camera.view.theta_x) /
 										data->camera.view.a);
-	// data->camera.ray.origin = data->cam_pos;
+	data->camera.ray.origin = data->cam_pos;
 
 	if (TEST_RAY)
 	{
@@ -87,6 +87,7 @@ void view_params(t_data *data)
 // x, y in (-1, 1)
 // sx: 0.00175, sy: -0.1744
 // x = col, y = row
+// One can make an copy of rows and cols, then call them when need to avoid recomputing
 void pixel_to_world(t_data *data, int col, int row)
 {
 	// length in x direction
@@ -101,7 +102,7 @@ void pixel_to_world(t_data *data, int col, int row)
 
 	if (TEST_RAY)
 	{
-		printf(GREEN "sx: %10.6f & sy: %10.6f " RESET,
+		printf(GREEN "sx: %10.6f & sy: %10.6f\n" RESET,
 			data->camera.view.sx,
 			data->camera.view.sy);
 	}
@@ -177,13 +178,16 @@ void calculate_ray_dir_per_pixel(t_data* data, int r, int c, int set_up)
 	ray_direction(data);
 }
 
-void ray(t_data* data)
+// this is invoked only in the case of hit
+void ray(t_ray* ray)
 {
 	t_vec dir_vec;
 
-	dir_vec = scale_vec(data->camera.ray.norm_dir, data->camera.ray.hit_distance);
+	// if only hit_distance
+	dir_vec = scale_vec(ray->norm_dir, ray->hit_distance);
 
 	// ray = origin + direction * length;
-	data->camera.ray.hit_point = add_vecs(&(data->cam_pos), &(dir_vec));
-	data->shadow_ray.origin = data->camera.ray.hit_point;
+	ray->hit_point = add_vecs(&(ray->origin), &(dir_vec));
 }
+
+

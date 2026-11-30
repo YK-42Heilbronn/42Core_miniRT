@@ -34,7 +34,8 @@ RAY_FILES			= ../../src/ray/r_data.c \
 LIGHTING_FILES		= ../../src/lighting/l_utils.c \
 					  ../../src/lighting/l_ambient.c \
 					  ../../src/lighting/l_diffuse.c \
-					  ../../src/lighting/l_color.c
+					  ../../src/lighting/l_color.c \
+					  ../../src/lighting/l_shadow.c
 INTERSECTION_FILES	= i_intersection.c \
 						i_utils.c \
 						i_sphere.c \
@@ -61,10 +62,10 @@ SRCS                = i_test/test_utils.c \
 						$(LIGHTING_FILES) \
 						$(INTERSECTION_FILES) \
 						$(MLX_TEST_FILES)
-# 						$(SP_RT_TEST_FILES)
-# 						$(SP_RIGHT_EDGE_RAY)
-# 						$(SP_TEST_FILES)
 # 						$(SP_TERMINAL)
+# 						$(SP_RIGHT_EDGE_RAY)
+# 						$(SP_RT_TEST_FILES)
+# 						$(SP_TEST_FILES)
 # 						$(PL_TEST_FILES)
 # 						$(PL_TERMINAL)
 # 						$(MLX_TEST_FILES)

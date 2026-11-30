@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_shadow.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 15:08:54 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/11/30 20:24:54 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,9 @@ Shadowing:
 	- else:
 		+ ambient + diffuse light
 
-Formula + Pseudocode:
-	+ O(s) = (L - P) / ||(L - P)||
+Formula && Pseudocode:
+	+ O(s) = P(hit point)
+	+ d(s) = (L - P) / ||(L - P)||
 	+ d(light) = ||(L - P)||
 	+ for (every obj && obj != hit obj)
 		  {
@@ -39,46 +40,46 @@ Formula + Pseudocode:
 */
 
 // @REQUIRE: must be invoked after the first object hit point
-static t_vec shadow_ray(t_data* data)
+double set_shadow_ray(t_data* data)
 {
-	t_vec s_ray;
+	t_vec s_d_ray;
+	double d_light;
 
-	// O = L - P
-	s_ray = sub_vecs(&(data->light_pos), &(data->camera.ray.hit_point));
+	// set s ray origin
+	data->shadow_ray.origin = data->camera.ray.hit_point;
 
-	return (s_ray);
-}
+	// calculate s ray unit direction
+	s_d_ray = sub_vecs(&(data->light_pos), &(data->shadow_ray.origin));
+	d_light = get_vec_len(&s_d_ray);
+	normalize_vec(&s_d_ray);
+	data->shadow_ray.norm_dir = s_d_ray;
 
-static double get_hit_to_light_distance(t_data* data)
-{
-	t_vec s_ray;
-
-	s_ray = shadow_ray(data);
-	return (get_vec_len(&s_ray));
+	return (d_light);
 }
 
 // @REQUIRE: ray(data);
-int cast_shadow_ray(t_data* data, int hit_obj)
+int cast_shadow_ray(t_data* data, int hit_o_type)
 {
-	int i, lit;
-	double l_distance;
+	int i;
+	double l_distance, hit;
 	t_object* obj;
+	int objs_len;
 
-	l_distance = get_hit_to_distance(data);
+	l_distance = set_shadow_ray(data);
+	objs_len = get_objects_len(&(data->objects));
 	i = 0;
-	lit = 0;
-	while (i < 3)
+	while (i < objs_len)
 	{
-		if (i != hit_obj)
+		if (i != hit_o_type)
 		{
 			obj = get_object(data, i);
-			hit = hit_distance_obj(data, i);
-			if (hit != -1.0)
+			hit = hit_distance_per_obj(data, i);
+			if (hit > EPSILON && hit < l_distance)
 			{
-				lit = 1;
+				return (0);
 			}
 		}
 		i++;
 	}
-	return (lit);
+	return (1);
 }

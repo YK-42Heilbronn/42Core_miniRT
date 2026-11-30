@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:32:09 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/29 13:13:45 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 19:23:22 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ static int has_sphere_hit(t_data *data)
 {
     double hit;
 
-    hit = get_sphere_hit_distance(data);
+    hit = get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0));
 
     return (hit > EPSILON);
 }
@@ -166,7 +166,7 @@ static void run_pipeline_tests(t_data *data)
         if (has_sphere_hit(data))
         {
             printf("hit at col = %d, t = %.9f\n",
-                col, get_sphere_hit_distance(data));
+                col, get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)));
 
             row_hits++;
         }
@@ -197,7 +197,7 @@ static void run_pipeline_tests(t_data *data)
         if (has_sphere_hit(data))
         {
             // printf("hit at row = %d, t = %.9f\n",
-            //     row, get_sphere_hit_distance(data));
+            //     row, get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0)));
 
             column_hits++;
         }

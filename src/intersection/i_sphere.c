@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 17:19:20 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/28 19:48:08 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 18:51:43 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,16 @@
 // #include "ray.h"
 // #include "vector.h"
 
-double	get_sp_determinant(t_data *data)
+double	get_sp_determinant(t_ray* ray, t_object* obj)
 {
 	double	a;
 	double	b;
 	double	c;
 	double	delta;
 
-	a = get_sp_quad_coeff_a(data);
-	b = get_sp_quad_coeff_b(data);
-	c = get_sp_quad_coeff_c(data);
+	a = get_sp_quad_coeff_a(ray);
+	b = get_sp_quad_coeff_b(ray, obj);
+	c = get_sp_quad_coeff_c(ray, obj);
 	// determine detriminant = b2-4ac
 	if (TEST_INTER_SP)
 		printf("a: %10.9f, b: %10.9f, c: %10.9f\n", a, b, c);
@@ -35,11 +35,11 @@ double	get_sp_determinant(t_data *data)
 }
 
 // step2:
-int	is_sp_intersected(t_data *data)
+int	is_sp_intersected(t_ray* ray, t_object* obj)
 {
 	double	delta;
 
-	delta = get_sp_determinant(data);
+	delta = get_sp_determinant(ray, obj);
 	if (!isnan(delta) && delta >= 0.0)
 		return (1);
 	return (0);
@@ -48,13 +48,13 @@ int	is_sp_intersected(t_data *data)
 // step3:
 // t1 and t2:
 // -b+-rt(delta)/2a
-double	get_sphere_hit_distance(t_data *data)
+double	get_sphere_hit_distance(t_ray* ray, t_object* obj)
 {
 	double delta, t1, t2, a, b;
 
-	delta = get_sp_determinant(data);
-	a = get_sp_quad_coeff_a(data);
-	b = get_sp_quad_coeff_b(data);
+	delta = get_sp_determinant(ray, obj);
+	a = get_sp_quad_coeff_a(ray);
+	b = get_sp_quad_coeff_b(ray, obj);
 	if (TEST_INTER_SP)
 	{
 		printf("delta: %10.9f, a: %10.9f\n", delta, a);
