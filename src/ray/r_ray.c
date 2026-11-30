@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   r_ray.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/29 19:35:30 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 15:24:19 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ void view_params(t_data *data)
 	data->camera.view.theta_x = hoz_fov_rad / 2.0;
 	data->camera.view.theta_y = atan(tan(data->camera.view.theta_x) /
 										data->camera.view.a);
+	// data->camera.ray.origin = data->cam_pos;
 
 	if (TEST_RAY)
 	{
@@ -184,4 +185,5 @@ void ray(t_data* data)
 
 	// ray = origin + direction * length;
 	data->camera.ray.hit_point = add_vecs(&(data->cam_pos), &(dir_vec));
+	data->shadow_ray.origin = data->camera.ray.hit_point;
 }

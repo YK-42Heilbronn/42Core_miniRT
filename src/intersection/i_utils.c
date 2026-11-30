@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_utils.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/28 11:28:55 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 15:29:24 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,3 +52,8 @@ t_vec	get_displacement_vector(t_data *data)
 
 	return (o_c);
 }
+
+// t_vec get_shadow_displacement_vector(t_data* data)
+// {
+	
+// }

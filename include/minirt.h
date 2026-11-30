@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/29 19:55:36 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/11/30 15:19:46 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,12 +81,14 @@ typedef struct s_view
 } t_view;
 
 // ray is an line in 3D
+// type = [camera(0), shadow(1)]
 typedef struct s_ray
 {
-	// t_vec	origin;
+	t_vec	origin;
 	t_vec	norm_dir;
     t_vec   hit_point;
     double  hit_distance;
+    int type;
 }	t_ray;
 
 typedef struct s_camera
@@ -130,6 +132,7 @@ typedef struct s_data
     int                 line_len;
     int                 endian;
     t_camera            camera;
+    t_ray               shadow_ray;
     t_window            mlx_window;
 }   t_data;
 
