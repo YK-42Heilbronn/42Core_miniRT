@@ -6,22 +6,24 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 14:07:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/29 21:03:37 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/01 10:30:14 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "ray.h"
+#include "minirt.h"
 
 
 t_vec scale_vec(t_vec vec, double scale)
 {
-	t_vec scaled_v;
+	t_vec scaled_v = init_vec();
 
-	scaled_v.x = vec.x * scale;
-	scaled_v.y = vec.y * scale;
-	scaled_v.z = vec.z * scale;
-	scaled_v.type = 1;
-
+	if (is_v_nan(&vec) == VEC_VALID)
+	{
+		scaled_v.x = vec.x * scale;
+		scaled_v.y = vec.y * scale;
+		scaled_v.z = vec.z * scale;
+		scaled_v.type = 1;
+	}
 	return(scaled_v);
 }
 
@@ -31,13 +33,15 @@ this resultant vector is the effect produced by given multiple vectors
 */
 t_vec add_vecs(t_vec *vec_1, t_vec *vec_2)
 {
-	t_vec new_vec;
+	t_vec new_vec = init_vec();
 
-	new_vec.x = vec_1->x + vec_2->x;
-	new_vec.y = vec_1->y + vec_2->y;
-	new_vec.z = vec_1->z + vec_2->z;
-	new_vec.type  = 1;
-
+	if (is_v_nan(vec_1) == VEC_VALID && is_v_nan(vec_2) == VEC_VALID)
+	{
+		new_vec.x = vec_1->x + vec_2->x;
+		new_vec.y = vec_1->y + vec_2->y;
+		new_vec.z = vec_1->z + vec_2->z;
+		new_vec.type  = 1;
+	}
 	return (new_vec);
 }
 
@@ -48,13 +52,15 @@ it measures the positional information(difference between one vector to another 
 */
 t_vec sub_vecs(t_vec *vec_1, t_vec *vec_2)
 {
-	t_vec new_vec;
+	t_vec new_vec = init_vec();
 
-	new_vec.x = vec_1->x - vec_2->x;
-	new_vec.y = vec_1->y - vec_2->y;
-	new_vec.z = vec_1->z - vec_2->z;
-	new_vec.type = 1;
-
+	if (is_v_nan(vec_1) == VEC_VALID && is_v_nan(vec_2) == VEC_VALID)
+	{
+		new_vec.x = vec_1->x - vec_2->x;
+		new_vec.y = vec_1->y - vec_2->y;
+		new_vec.z = vec_1->z - vec_2->z;
+		new_vec.type = 1;
+	}
 	return (new_vec);
 }
 
@@ -77,12 +83,14 @@ cos(angle) = angle between vec_1 & vec_2
 */
 double dot_product(t_vec *vec_1, t_vec *vec_2)
 {
-	double dot;
+	double dot = NAN;
 
-	dot = (vec_1->x * vec_2->x)+
-			(vec_1->y * vec_2->y)+
-			(vec_1->z * vec_2->z);
-
+	if (is_v_nan(vec_1) == VEC_VALID && is_v_nan(vec_2) == VEC_VALID)
+	{
+		dot = (vec_1->x * vec_2->x)+
+				(vec_1->y * vec_2->y)+
+				(vec_1->z * vec_2->z);
+	}
 	return (dot);
 }
 
@@ -105,20 +113,22 @@ normal_vec = coeff_x.i - coeff_y.j + coeff_z.k
 */
 t_vec cross_product(t_vec *vec_1, t_vec *vec_2)
 {
-	t_vec normal_vec;
+	t_vec normal_vec = init_vec();
 
 	double coeff_x;
 	double coeff_y;
 	double coeff_z;
 
-	coeff_x = (vec_1->y * vec_2->z) - (vec_1->z * vec_2->y);
-	coeff_y = (vec_1->z * vec_2->x) - (vec_1->x * vec_2->z);
-	coeff_z = (vec_1->x * vec_2->y) - (vec_1->y * vec_2->x);
+	if (is_v_nan(vec_1) == VEC_VALID && is_v_nan(vec_2) == VEC_VALID)
+	{
+		coeff_x = (vec_1->y * vec_2->z) - (vec_1->z * vec_2->y);
+		coeff_y = (vec_1->z * vec_2->x) - (vec_1->x * vec_2->z);
+		coeff_z = (vec_1->x * vec_2->y) - (vec_1->y * vec_2->x);
 
-	normal_vec.x = coeff_x;
-	normal_vec.y = coeff_y;
-	normal_vec.z = coeff_z;
-	normal_vec.type = 1;
-
+		normal_vec.x = coeff_x;
+		normal_vec.y = coeff_y;
+		normal_vec.z = coeff_z;
+		normal_vec.type = 1;
+	}
 	return (normal_vec);
 }

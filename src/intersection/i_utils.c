@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_utils.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 23:05:06 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:47:09 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,9 @@ double hit_distance_per_obj(t_ray* ray, t_object* obj)
 			break;
 		case (1):
 			hit = get_plane_hit_distance(ray, obj);
+			break;
+		case (2):
+			hit = get_cylinder_hit_distance(ray, obj);
 			break;
 		default:
 			hit = -1.0;

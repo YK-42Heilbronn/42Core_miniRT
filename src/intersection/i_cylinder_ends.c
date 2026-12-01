@@ -6,60 +6,98 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:42:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/27 20:16:10 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/01 04:32:48 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "intersection.h"
 #include "minirt.h"
 
-// @TODO
-// pos = point
-// axis = normal vector
-double	get_pl_numer(t_data *data, t_plane *plane)
+// side = 0, top || side = 1, bottom
+// numer_top = (-f.v - h/2)
+// numer_bottom = (-f.v + h/2)
+// f = O(cam) - C(obj center)
+double	get_cy_ends_numer(t_ray *ray, t_object *obj, int side)
 {
-	t_object	*obj;
-	t_vec		temp;
-	double		numer;
+	double	numer;
 
-	obj = get_object(data, 1);
-	temp = sub_vecs(&(obj->pos), &(data->cam_pos));
-	numer = dot_product(&temp, &(obj->axis));
+	t_vec f, v;
+	f = get_displacement_vector(ray, obj);
+	v = obj->axis;
+	if (side == 0)
+		numer = (obj->height / 2) - dot_product(&f, &v) ;
+	else
+		numer = - (obj->height / 2) - dot_product(&f, &v);
 	return (numer);
 }
 
-double	get_pl_denom(t_data *data, t_plane *plane)
+// d.v
+double	get_cy_ends_denom(t_ray *ray, t_object *obj)
 {
-	t_object	*obj;
-	t_vec		temp;
-	double		denom;
+	double	denom;
 
-	obj = get_object(data, 1);
-	denom = dot_product(&(data->camera.ray.norm_dir), &(obj->axis));
+	denom = dot_product(&(ray->norm_dir), &(obj->axis));
 	return (denom);
 }
 
-int	is_intersected(t_data *data, t_plane *plane)
+// denom == 0, which is where ray is parallel to the plane
+int	is_cy_ends_intersected(t_ray *ray, t_object *obj)
+{
+	double	denom;
+
+	// Normalize the axis vector
+	denom = get_cy_ends_denom(ray, obj);
+	if (!(isnan(denom)) && fabs(denom) >= EPSILON)
+	{
+		return (1);
+	}
+	return (0);
+}
+
+// if distance(u) = hitpoint - disk center <= r: color it
+// disk center = C+(h/2)v (top)
+// disk center = C-(h/2)v (bottom)
+// C is cylinder center
+double  clip_ends(t_ray *ray, t_object *obj, double hit, int side)
+{
+    t_vec   cap_center, d_vec, point, diff, scaled_norm;
+    double  dist_sq;
+
+    if (hit <= EPSILON)
+        return (NO_HIT);
+    d_vec = scale_vec(obj->axis, obj->height / 2.0);
+    if (side == 0)
+        cap_center = add_vecs(&obj->pos, &d_vec);
+    else
+	{
+		cap_center = sub_vecs(&obj->pos, &d_vec);
+	}
+	scaled_norm = scale_vec(ray->norm_dir, hit);
+    point = add_vecs(&ray->origin, &(scaled_norm));
+    diff = sub_vecs(&point, &cap_center);
+    dist_sq = dot_product(&diff, &diff);
+    if (dist_sq <= pow(obj->radius, 2))
+        return (hit);
+    return (NO_HIT);
+}
+
+double	get_cy_ends_hit_distance(t_ray *ray, t_object *obj, int side)
 {
 	double	denom;
 	double	numer;
 	double	t;
 
-	denom = get_pl_denom(data, plane);
-	if (denom > 0)
+	// Normalize the axis vector
+	denom = get_cy_ends_denom(ray, obj);
+	if (!(isnan(denom)) && fabs(denom) >= EPSILON)
 	{
-		numer = get_pl_numer(data, plane);
+		numer = get_cy_ends_numer(ray, obj, side);
+		if (isnan(numer))
+			return (NO_HIT);
 		t = numer / denom;
-		if (t >= 0)
-			return (1);
-		else
-			return (0);
+		return (clip_ends(ray, obj, t, side));
 	}
-	return (0);
+	return (NO_HIT);
 }
 
-void	plane(t_data *data, t_result_obj *result_obj)
-{
-	if (is_intersected(data, &(result_obj->result_plane)))
-		printf("color it\n");
-}
+

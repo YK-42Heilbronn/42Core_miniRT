@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:12:59 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 22:14:07 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/01 02:17:32 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,16 @@ formula:
 	f(d) = max(0, n.l)
 	C(d) = b . c(l)/255 . f(d) . c(o)
 */
-static t_vec obj_surface_normal(t_vec* hit_pt, t_vec* obj_cntr)
-{
-	t_vec temp;
-	t_vec normal;
+// static t_vec get_sphere_normal(t_vec* hit_pt, t_vec* obj_cntr)
+// {
+// 	t_vec temp;
+// 	t_vec normal;
 
-	temp = sub_vecs(hit_pt, obj_cntr);
-	normal = vec_div(&temp, get_vec_len(&temp));
+// 	temp = sub_vecs(hit_pt, obj_cntr);
+// 	normal = vec_div(&temp, get_vec_len(&temp));
 
-	return (normal);
-}
+// 	return (normal);
+// }
 
 static t_vec light_vec(t_vec* light_pos, t_vec* hit_pt)
 {
@@ -85,10 +85,7 @@ t_color diffuse_lighting(t_data* data, int o_type)
 	obj_c = obj->pos;
 	light_p = data->light_pos;
 
-	if (o_type == 1)
-		s_normal = obj->axis;
-	else
-		s_normal = obj_surface_normal(&hit_pt, &obj_c);
+	s_normal = get_obj_normal(&(data->camera.ray), obj, data->camera.ray.hit_distance);
 
 	light_v = light_vec(&light_p, &hit_pt);
 	df = diffuse_factor(&s_normal, &light_v);

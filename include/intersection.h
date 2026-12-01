@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 18:31:56 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 20:39:40 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/01 04:28:45 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,12 +49,20 @@ int				is_pl_intersected(t_ray *ray, t_object *obj);
 double			get_plane_hit_distance(t_ray *ray, t_object *obj);
 
 // i_cylinder_wall_utils.c
-t_vec			get_f_perpndr(t_vec *f, t_vec *v);
-t_vec			get_d_perpndr(t_vec *d, t_vec *v);
-double			get_cy_quad_coeff_a(t_vec *d_perpndr);
-double			get_cy_quad_coeff_b(t_vec *d_perpndr, t_vec *f_perpndr);
-double			get_cy_quad_coeff_c(t_data *data, t_vec *f_perpndr);
+t_vec			get_cy_wall_f_perpndr(t_vec *f, t_vec *v);
+t_vec			get_cy_wall_d_perpndr(t_vec *d, t_vec *v);
+double			get_cy_wall_quad_coeff_a(t_ray *ray, t_object *obj);
+double			get_cy_wall_quad_coeff_b(t_ray *ray, t_object *obj);
+double			get_cy_wall_quad_coeff_c(t_ray *ray, t_object *obj);
 // i_cylinder_wall.c
-int				is_cy_intersected(t_data *data);
-
+double			get_cy_wall_determinant(t_ray *ray, t_object *obj);
+int				is_cy_wall_intersected(t_ray *ray, t_object *obj);
+double			get_cy_wall_hit_distance(t_ray *ray, t_object *obj);
+double			clip_cy_wall(t_ray *ray, t_object *obj, double t1, double t2);
+// i_cylinder_ends.c
+int				is_cy_ends_intersected(t_ray *ray, t_object *obj);
+double			clip_ends(t_ray *ray, t_object *obj, double hit, int side);
+double			get_cy_ends_hit_distance(t_ray *ray, t_object *obj, int side);
+// i_cylinder.c
+double			get_cylinder_hit_distance(t_ray *ray, t_object *obj);
 #endif

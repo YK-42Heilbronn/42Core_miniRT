@@ -35,13 +35,20 @@ LIGHTING_FILES		= ../../src/lighting/l_utils.c \
 					  ../../src/lighting/l_ambient.c \
 					  ../../src/lighting/l_diffuse.c \
 					  ../../src/lighting/l_color.c \
-					  ../../src/lighting/l_shadow.c
+					  ../../src/lighting/l_shadow.c \
+					  ../../src/lighting/l_normals.c \
+					  ../../src/lighting/l_cy_normals.c
 INTERSECTION_FILES	= i_intersection.c \
 						i_utils.c \
 						i_sphere.c \
 						i_sphere_utils.c \
 						i_plane.c \
-						i_plane_utils.c
+						i_plane_utils.c \
+						i_cylinder_wall_utils.c \
+						i_cylinder_wall.c \
+						i_cylinder_ends_utils.c \
+						i_cylinder_ends.c \
+						i_cylinder.c
 
 SP_TEST_FILES		= i_test/sphere/test_sphere.c
 SP_RT_TEST_FILES	= i_test/sphere/test_sphere_rtFile.c
@@ -61,7 +68,7 @@ SRCS                = i_test/test_utils.c \
 						$(RAY_FILES) \
 						$(LIGHTING_FILES) \
 						$(INTERSECTION_FILES) \
-						$(MLX_TEST_FILES)
+						$(CY_TEST_FILES)
 # 						$(SP_TERMINAL)
 # 						$(SP_RIGHT_EDGE_RAY)
 # 						$(SP_RT_TEST_FILES)
@@ -69,6 +76,7 @@ SRCS                = i_test/test_utils.c \
 # 						$(PL_TEST_FILES)
 # 						$(PL_TERMINAL)
 # 						$(MLX_TEST_FILES)
+# 						$(CY_TEST_FILES)
 
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)

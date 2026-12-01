@@ -6,11 +6,11 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:13 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/29 21:04:00 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/01 10:36:34 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ray.h"
+#include "minirt.h"
 
 t_vec get_world_basis_vector(int axis)
 {
@@ -27,34 +27,48 @@ t_vec get_world_basis_vector(int axis)
 		basis_vec.y = 1.0;
 	else if (axis == 3)
 		basis_vec.z = 1.0;
-
+	else
+		basis_vec = init_vec();
 	return (basis_vec);
 }
 
 double get_vec_len(t_vec *vec)
 {
-	double vec_len;
+	double vec_len = NAN;
 	double xx;
 	double yy;
 	double zz;
 
-	xx = vec->x * vec->x;
-	yy = vec->y * vec->y;
-	zz = vec->z * vec->z;
+	if (is_v_nan(vec) == VEC_VALID)
+	{
+		xx = vec->x * vec->x;
+		yy = vec->y * vec->y;
+		zz = vec->z * vec->z;
 
-	vec_len = sqrt(xx + yy + zz);
-
+		vec_len = sqrt(xx + yy + zz);
+	}
 	return (vec_len);
 }
 
-void normalize_vec(t_vec *vec)
+t_error normalize_vec(t_vec *vec)
 {
-	double mod_of_vec;
+    double length;
 
-	mod_of_vec = get_vec_len(vec);
+    if (vec == NULL || is_v_nan(vec) == VEC_NAN)
+        return (VEC_NAN);
 
-	vec->x = vec->x / mod_of_vec;
-	vec->y = vec->y / mod_of_vec;
-	vec->z = vec->z / mod_of_vec;
+    length = get_vec_len(vec);
+
+    if (length == 0.0)
+    {
+        *vec = init_vec();
+        return (VEC_NAN);
+    }
+
+    vec->x = vec->x / length;
+    vec->y = vec->y / length;
+    vec->z = vec->z / length;
+
+    return (VEC_VALID);
 }
 

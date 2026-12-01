@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:00:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 21:41:54 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/01 02:32:27 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,42 +31,43 @@ static void fill_pixel(t_data* data, int i, int j, int o_type, double hit)
 	mlx_put_pixel(data->image, i, j, obj_final_color(data, o_type, lit));
 }
 
-void fill_nearest_object_color(t_data* data, int i, int j)
+static double   get_obj_hit(t_data *data, t_ray *ray, int idx)
 {
-	double hit[3];
-	// int lit = 0;
+    t_object    *obj;
 
-	hit[0] = -1.0; // sphere
-	hit[1] = -1.0; // plane
-	// hit[2] = -1.0;
+    obj = get_object(data, idx);
+    if (idx == 0)
+        return (get_sphere_hit_distance(ray, obj));
+    if (idx == 1)
+        return (get_plane_hit_distance(ray, obj));
+    if (idx == 2)
+        return (get_cylinder_hit_distance(ray, obj));
+    return (NO_HIT);
+}
 
-	// === ray dir
-	calculate_ray_dir_per_pixel(data, i, j, 0);
-	// === Object Construction
-	// printf("%d", is_sp_intersected(data));
-	hit[0] = get_sphere_hit_distance(&(data->camera.ray), get_object(data, 0));
-	hit[1] = get_plane_hit_distance(&(data->camera.ray), get_object(data, 1));
-	// obj_inter->intersected = hit;
-	// printf("%0.2f\n", hit);
-	if (hit[0] != -1.0 && hit[1] != -1.0)
-	{
-		if (hit[0] < hit[1])
-		{
-			fill_pixel(data, i, j, 0, hit[0]);
-		}
-		else
-		{
-			fill_pixel(data, i, j, 1, hit[1]);
-		}
-	}
-	else if (hit[0] != -1.0)
-	{
-		fill_pixel(data, i, j, 0, hit[0]);
-	}
-	else if (hit[1] != -1.0)
-	{
-		fill_pixel(data, i, j, 1, hit[1]);
-	}
+void    fill_nearest_object_color(t_data *data, int i, int j)
+{
+    int     k;
+    int     nearest;
+    double  hit;
+    double  nearest_hit;
+
+    calculate_ray_dir_per_pixel(data, i, j, 0);
+    nearest = -1;
+    nearest_hit = NO_HIT;
+    k = 0;
+    while (k < get_objects_len(&data->objects))
+    {
+        hit = get_obj_hit(data, &data->camera.ray, k);
+        if (hit > EPSILON && (nearest == -1 || hit < nearest_hit))
+        {
+            nearest = k;
+            nearest_hit = hit;
+        }
+        k++;
+    }
+    if (nearest != -1)
+        fill_pixel(data, i, j, nearest, nearest_hit);
 }
 
 void ray_intersection(t_data *data)
