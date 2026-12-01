@@ -6,11 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/11/30 21:45:38 by ileongar         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/01 09:24:34 by ykonka           ###   ########.fr       */
->>>>>>> db96f39 (feat(refactorization): working on setting failure modes for each math function where possible)
+/*   Updated: 2026/12/01 23:06:59 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,15 +24,8 @@
 # include <stdlib.h>
 # include <string.h>
 # include <unistd.h>
-<<<<<<< HEAD
-# include "libft.h"
-# include "vector.h"
-# include "ray.h"
-# include "lighting.h"
-=======
 // leongar mac path
 // #include "../mlx/mlx.h"
->>>>>>> db96f39 (feat(refactorization): working on setting failure modes for each math function where possible)
 # include "../../libs/MLX42/include/MLX42/MLX42.h"
 
 # define EPSILON 1e-6
@@ -220,22 +209,12 @@ int					exit_with_error(t_data *data, char *message);
 int					parsing_scene(char *file, t_data *data);
 
 /* window */
-<<<<<<< HEAD
-int         init_window(t_data *data);
-void        close_window(void *param);
+int                 init_window(t_data *data);
+void                close_window(void *param);
 
 /* hooks */
-void        key_hook(mlx_key_data_t keydata, void *param);
-void        resize_hook(int32_t width, int32_t height, void *param);
-void	    setup_hooks(t_data *data);
-=======
-int					init_window(t_data *data);
-int					close_window(t_data *data);
-
-/* hooks */
-int					key_hook(int keycode, t_data *data);
-int					expose_hook(t_data *data);
-void				setup_hooks(t_data *data);
->>>>>>> db96f39 (feat(refactorization): working on setting failure modes for each math function where possible)
+void                key_hook(mlx_key_data_t keydata, void *param);
+void                resize_hook(int32_t width, int32_t height, void *param);
+void                setup_hooks(t_data *data);
 
 #endif

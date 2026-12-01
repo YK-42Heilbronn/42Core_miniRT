@@ -6,11 +6,13 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 17:42:47 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/30 21:49:13 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/02 00:03:08 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+
+//TODO: rewrite hooks!!
 
 // int key_hook(int keycode, t_data *data)
 // {

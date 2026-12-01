@@ -20,38 +20,47 @@ MLX_FLAGS           = $(MLX) -ldl -lglfw -pthread
 INCLUDES            = -I$(INCDIR) -I$(LIBFT_DIR) -I$(MLX_DIR)/include/MLX42
 LIBS                = $(MLX_FLAGS) -lm
 
-PARSING_FILES       = src/parsing/dispatch.c \
-                      src/parsing/file_reader.c \
-                      src/parsing/ft_atod.c \
-                      src/parsing/parsing_elements.c \
-                      src/parsing/parsing_objects.c \
-                      src/parsing/parsing_scene.c \
-                      src/parsing/parsing_values.c \
-                      src/parsing/split_advanced.c \
-                      src/parsing/tokenizer.c \
-                      src/parsing/utils_objects.c \
-                      src/parsing/utils.c
+	PARSING_FILES = 	src/parsing/dispatch.c \
+						src/parsing/file_reader.c \
+						src/parsing/ft_atod.c \
+						src/parsing/parsing_elements.c \
+						src/parsing/parsing_objects.c \
+						src/parsing/parsing_scene.c \
+						src/parsing/parsing_values.c \
+						src/parsing/split_advanced.c \
+						src/parsing/tokenizer.c \
+						src/parsing/utils_objects.c \
+						src/parsing/utils.c
 
-VECTOR_FILES        = src/vector/v_ops.c \
-                      src/vector/v_utils.c
+VECTOR_FILES = 			src/vector/v_ops.c \
+                		src/vector/v_utils.c \
+						src/vector/v_valid.c
 
-RAY_FILES           = src/ray/r_data.c \
-                      src/ray/r_ray.c
+RAY_FILES = 			src/ray/r_data.c \
+                		src/ray/r_ray.c
 
-INTERSECTION_FILES  = src/intersection/i_intersection.c \
-                      src/intersection/i_sphere.c \
-                      src/intersection/i_sphere_utils.c \
-                      src/intersection/i_plane.c \
-                      src/intersection/i_utils.c
+INTERSECTION_FILES = 	src/intersection/i_cylinder_ends_utils.c \
+						src/intersection/i_cylinder_ends.c \
+						src/intersection/i_cylinder_wall_utils.c \
+						src/intersection/i_cylinder_wall.c \
+						src/intersection/i_cylinder.c \
+						src/intersection/i_intersection.c \
+						src/intersection/i_plane_utils.c \
+                      	src/intersection/i_plane.c \
+                      	src/intersection/i_sphere_utils.c \
+                      	src/intersection/i_sphere.c \
+                      	src/intersection/i_utils.c
 
-LIGHTING_FILES      = src/lighting/l_utils.c \
-                      src/lighting/l_ambient.c \
-                      src/lighting/l_diffuse.c \
-                      src/lighting/l_color.c \
-                      src/lighting/l_shadow.c
+LIGHTING_FILES =		src/lighting/l_ambient.c \
+                		src/lighting/l_color.c \
+                    	src/lighting/l_cy_normals.c \
+						src/lighting/l_diffuse.c \
+						src/lighting/l_normals.c \
+						src/lighting/l_shadow.c \
+                    	src/lighting/l_utils.c
 
-WINDOW_FILES        = src/window/init_and_close.c \
-                      src/window/hooks.c
+WINDOW_FILES = 			src/window/init_and_close.c \
+                		src/window/hooks.c
 
 SRCS                = src/main.c \
                       $(PARSING_FILES) \

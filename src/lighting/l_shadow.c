@@ -6,11 +6,7 @@
 /*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/11/30 23:03:51 by ileongar         ###   ########.fr       */
-=======
-/*   Updated: 2026/11/30 23:32:50 by ykonka           ###   ########.fr       */
->>>>>>> db96f39 (feat(refactorization): working on setting failure modes for each math function where possible)
+/*   Updated: 2026/12/01 23:14:33 by ileongar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,12 +74,8 @@ int cast_shadow_ray(t_data* data, int hit_o_type)
 	l_distance = set_shadow_ray(data);
 	// objs_len = get_objects_len(&(data->objects));
 	i = 0;
-<<<<<<< HEAD
 	//printf("%d\n", objs_len);
 	while (i < 3)
-=======
-	while (i < SIZE)
->>>>>>> db96f39 (feat(refactorization): working on setting failure modes for each math function where possible)
 	{
 		if (i != hit_o_type)
 		{
