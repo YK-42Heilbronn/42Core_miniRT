@@ -6,9 +6,10 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/12/02 23:52:58 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/02 23:53:56 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #ifndef MINIRT_H
 # define MINIRT_H
