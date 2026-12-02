@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lighting.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:44:47 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 04:26:35 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 17:33:13 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,17 +24,17 @@ t_vec					vec_mul(t_vec *v1, t_vec *v2);
 t_vec					vec_div(t_vec *v, double fractor);
 
 // l_ambient.c
-t_vec					ambient_lighting(t_data *data, int o_type);
+t_vec					ambient_lighting(t_data *data, int ind);
 
 // l_diffuse.c
-t_vec					diffuse_lighting(t_data *data, int o_type);
+t_vec					diffuse_lighting(t_data *data, int ind);
 
 // l_color.c
-int						obj_final_color(t_data *data, int o_type, int lit);
+int						pixel_final_color(t_data *data, int ind, int lit);
 
 // l_shadow.c
 double					set_shadow_ray(t_data *data);
-int						cast_shadow_ray(t_data *data, int hit_obj);
+int						cast_shadow_ray(t_data *data, int ind);
 
 // l_normals.c
 t_vec					get_obj_normal(t_ray *ray, t_object *obj, double hit);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   intersection.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 18:31:56 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 04:28:45 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 17:16:15 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,13 @@ typedef struct s_intersect
 
 // utils.c
 double			snap_to_zero(double n);
-t_object		*get_object(t_data *data, t_type type);
+t_object*		get_object(t_data *data, t_type type);
+t_object* 		get_object_by_ind(t_data* data, int ind);
 int				get_objects_len(t_object **head);
 t_vec			get_displacement_vector(t_ray *ray, t_object *obj);
 double			hit_distance_per_obj(t_ray *ray, t_object *obj);
 // i_intersection.c
-void			ray_intersection(t_data *data);
+t_error			ray_intersection(t_data *data);
 
 // i_sphere_utils.c
 double			get_sp_quad_coeff_a(t_ray *ray);

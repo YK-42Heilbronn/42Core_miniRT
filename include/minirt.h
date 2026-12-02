@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/12/02 23:54:41 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 00:20:19 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,6 @@
 #ifndef MINIRT_H
 # define MINIRT_H
 
-# include "libft.h"
-# include "lighting.h"
-# include "ray.h"
-# include "vector.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <math.h>
@@ -25,9 +21,11 @@
 # include <stdlib.h>
 # include <string.h>
 # include <unistd.h>
-// leongar mac path
-// #include "../mlx/mlx.h"
-# include "../../libs/MLX42/include/MLX42/MLX42.h"
+# include "vector.h"
+# include "ray.h"
+# include "lighting.h"
+// # include "libft.h"
+// # include "../../libs/MLX42/include/MLX42/MLX42.h"
 
 # define EPSILON 1e-6
 # define BUFFER_SIZE 4096
@@ -56,9 +54,20 @@ typedef t_vec		t_color;
 
 typedef enum e_error
 {
+	WINDOW_CONFIG_FAIL,
+	WINDOW_CONFIG_SUCCESS,
 	VEC_NAN,
 	VEC_VALID,
-	VEC_OPS_INVALID
+	VEC_OPS_FAIL,
+	VEC_OPS_SUCCESS,
+	RAY_DIRECT_FAIL,
+	RAY_DIRECT_SUCCESS,
+	RAY_HIT_FAIL,
+	RAY_HIT_SUCCESS,
+	RAY_INTERSECTION_FAIL,
+	RAY_INTERSECTION_SUCCESS,
+	SHADOW_RAY_FAIL,
+	SHADOW_RAY_SUCCESS
 } t_error;
 
 typedef enum e_type
@@ -86,6 +95,7 @@ typedef struct s_object
 	double			height;
 	t_color			color;
 	t_cy_surface	surface;
+	int				index;
 	struct s_object	*next;
 }					t_object;
 
