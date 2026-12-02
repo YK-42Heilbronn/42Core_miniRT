@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   r_ray.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 00:44:32 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:04:53 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "minirt.h"
-#include "test.h"
+# include "test.h"
 
 /*
 camera forward vec -> z-axis basis
@@ -29,9 +29,8 @@ camera right vec   -> x-axis basis
 8. up_vec = cross_product(f_vec, right);
 ...................................
 9. ray direction
-
 */
-void camera_basis_vecs(t_data *data)
+t_error camera_basis_vecs(t_data *data)
 {
 	// calculate the camera positional vectors
 	t_vec forward = data->cam_dir;
@@ -40,7 +39,6 @@ void camera_basis_vecs(t_data *data)
 	t_vec right = cross_product(&world_up, &forward);
 	normalize_vec(&right);
 	t_vec up = cross_product(&forward, &right);
-	// --- test block ---
 	if (TEST_RAY)
 	{
 		print_vec(&forward, "forward");
@@ -55,7 +53,11 @@ void camera_basis_vecs(t_data *data)
 	data->camera.forward = forward;
 	data->camera.right = right;
 	data->camera.up = up;
-	// --- end of test block ---
+	if (is_v_nan(&(data->camera.forward)) == VEC_VALID ||
+		is_v_nan(&(data->camera.right)) == VEC_VALID ||
+		is_v_nan(&(data->camera.up)) == VEC_VALID)
+		return (VEC_OPS_FAIL);
+	return (VEC_OPS_SUCCESS);
 }
 
 /*
@@ -66,7 +68,7 @@ a = tan(theta_x) / tan(theta_y)
 a = WIDTH / HEIGTH
 */
 // @TODO: window resizing management needs this function to be updated
-void view_params(t_data *data)
+t_error view_params(t_data *data)
 {
 	double hoz_fov_rad = degrees_to_radians(data->fov);
 	set_aspect_ratio(data);
@@ -82,13 +84,21 @@ void view_params(t_data *data)
 			data->camera.view.theta_x,
 			data->camera.view.theta_y);
 	}
+	if (isnan(data->camera.view.a) ||
+		isnan(data->camera.view.theta_x) ||
+		isnan(data->camera.view.theta_y))
+		return (VEC_OPS_FAIL);
+	return (VEC_OPS_SUCCESS);
 }
 
-// x, y in (-1, 1)
-// sx: 0.00175, sy: -0.1744
-// x = col, y = row
-// One can make an copy of rows and cols, then call them when need to avoid recomputing
-void pixel_to_world(t_data *data, int col, int row)
+/*
+x, y in (-1, 1)
+sx: 0.00175, sy: -0.1744
+x = col, y = row
+One can make an copy of rows and cols, then call them when need to 
+avoid recomputing
+*/
+t_error pixel_to_world(t_data *data, int col, int row)
 {
 	// length in x direction
 	double x = ((2.0 * col) + 1.0) / data->mlx_window.width;
@@ -106,9 +116,25 @@ void pixel_to_world(t_data *data, int col, int row)
 			data->camera.view.sx,
 			data->camera.view.sy);
 	}
+	if (isnan(data->camera.view.sx) ||
+		isnan(data->camera.view.sy))
+		return (VEC_OPS_FAIL);
+	return (VEC_OPS_SUCCESS);
 }
 
-void ray_direction(t_data *data)
+/*
+the ray points to image plane
+the direction is calculated by 2 points(origin, plane_center)
+half_w = tan(fov_deg * M_PI / 180.0 / 2.0)
+half_h = half_w * (HEIGHT / (double)WIDTH)
+.............................................................
+sx = (2.0 * (x + 0.5) / WIDTH  - 1.0) * half_w
+sy = (1.0 - 2.0 * (y + 0.5) / HEIGHT) * half_h
+.............................................................
+ray.origin = O
+ray.dir    = normalize(forward + sx * right + sy * up)
+*/
+t_error ray_direction(t_data *data)
 {
 	t_vec direction;
 	t_vec scaled_right;
@@ -125,69 +151,41 @@ void ray_direction(t_data *data)
 	{
 		print_vec(&(data->camera.ray.norm_dir), "ray dir");
 	}
+	if (is_v_nan(&(data->camera.ray.norm_dir)) == VEC_NAN)
+		return (VEC_OPS_FAIL);
+	return (VEC_OPS_SUCCESS);
 }
 
-/*
-the ray points to image plane
-the direction is calculated by 2 points(origin, plane_center)
-half_w = tan(fov_deg * M_PI / 180.0 / 2.0)
-half_h = half_w * (HEIGHT / (double)WIDTH)
-.............................................................
-sx = (2.0 * (x + 0.5) / WIDTH  - 1.0) * half_w
-sy = (1.0 - 2.0 * (y + 0.5) / HEIGHT) * half_h
-.............................................................
-ray.origin = O
-ray.dir    = normalize(forward + sx * right + sy * up)
-*/
-// void ray_generation(t_data *data, int x, int y)
-// {
-// 	// origin = ray_origin();
-// 	// data->ray.origin = get_world_basis_vector(0);
-
-// 	// // calculate the camera positional vectors
-// 	// t_vec* forward = &(data->cam_dir);
-// 	// normalize_vec(forward);
-// 	// t_vec* world_up = get_world_basis_vector(2);
-// 	// t_vec* right = cross_product(forward, world_up);
-// 	// normalize_vec(right);
-// 	// t_vec* up = cross_product(forward, right);
-// 	// free(world_up);
-
-// 	// direction = ray_direction();
-
-// 	// double aspect = WIDTH/HEIGHT;
-// 	double sx = (2.0 * (x + 0.5) / WIDTH - 1.0) * data->camera.half_w;
-// 	double sy = (1.0 - 2.0 * (y + 0.5) / HEIGHT) * data->camera.half_h;
-// 	scale_vec(&(data->camera.right), sx);
-// 	scale_vec(&(data->camera.up), sy);
-// 	t_vec sxy = add_vecs(&(data->camera.right), &(data->camera.up));
-// 	data->ray.dir = add_vecs(&sxy, &(data->camera.forward));
-
-// 	// ray = origin + direction * basis_vectors;
-// 	data->ray.ray = add_vecs(&(data->ray.origin), &(data->ray.dir));
-// }
-
-void calculate_ray_dir_per_pixel(t_data* data, int r, int c, int set_up)
+t_error	setup_ray_generation(t_data *data)
 {
-	if (set_up == 1)
-	{
-		camera_basis_vecs(data);
-		view_params(data);
-	}
-	pixel_to_world(data, r, c);
-	ray_direction(data);
+    if (camera_basis_vecs(data) != VEC_OPS_SUCCESS)
+        return (RAY_DIRECT_FAIL);
+    if (view_params(data) != VEC_OPS_SUCCESS)
+        return (RAY_DIRECT_FAIL);
+    return (RAY_DIRECT_SUCCESS);
+}
+
+t_error	calculate_ray_dir_per_pixel(t_data *data, int r, int c)
+{
+    if (pixel_to_world(data, r, c) != VEC_OPS_SUCCESS)
+        return (RAY_DIRECT_FAIL);
+    if (ray_direction(data) != VEC_OPS_SUCCESS)
+        return (RAY_DIRECT_FAIL);
+    return (RAY_DIRECT_SUCCESS);
 }
 
 // this is invoked only in the case of hit
-void ray(t_ray* ray)
+t_error ray(t_ray* ray)
 {
-	t_vec dir_vec;
+	t_vec dir_vec = init_vec();
 
 	// if only hit_distance
 	dir_vec = scale_vec(ray->norm_dir, ray->hit_distance);
 
 	// ray = origin + direction * length;
 	ray->hit_point = add_vecs(&(ray->origin), &(dir_vec));
+	if (is_v_nan(&(ray->hit_point)) == VEC_NAN)
+		return (RAY_HIT_FAIL);
+	return (RAY_HIT_SUCCESS);
 }
-
 

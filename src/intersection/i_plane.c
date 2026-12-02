@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_plane.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:20:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 18:59:39 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 15:06:46 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,6 @@ double	get_plane_hit_distance(t_ray* ray, t_object* obj)
 	if (!(isnan(denom)) && fabs(denom) >= EPSILON)
 	{
 		numer = get_pl_numer(ray, obj);
-		if (isnan(numer))
-			return (NO_HIT);
 		t = snap_to_zero(numer / denom);
 		if (t >= 0.00)
 			return (t);

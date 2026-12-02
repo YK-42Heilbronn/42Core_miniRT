@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_objects.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 22:28:44 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/08 19:07:43 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:30:04 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,13 @@ void object_add(t_data *data, t_object *object)
     if (!data->objects)
     {
         data->objects = object;
+        data->objects->index = 0;
         return ;
     }
     last = data->objects;
     while (last->next)
         last = last->next;
+    object->index = last->index + 1;
     last->next = object;
 }
 

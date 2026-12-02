@@ -2,7 +2,9 @@
 .project
 *.docx
 libs/MLX42
-
+.DS_Store
+QUICK_CHECK.c
+tasks.md
 # Prerequisites
 *.d
 

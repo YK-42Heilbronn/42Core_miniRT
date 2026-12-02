@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_sphere_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:01:35 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 18:46:25 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/01 17:10:34 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,4 +51,3 @@ double	get_sp_quad_coeff_c(t_ray* ray, t_object* obj)
 	}
 	return (dot_l_sqr - pow(obj->radius, 2.0));
 }
-

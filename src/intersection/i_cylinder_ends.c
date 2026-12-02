@@ -3,20 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   i_cylinder_ends.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:42:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 04:32:48 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 15:44:00 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "intersection.h"
 #include "minirt.h"
 
-// side = 0, top || side = 1, bottom
-// numer_top = (-f.v - h/2)
-// numer_bottom = (-f.v + h/2)
-// f = O(cam) - C(obj center)
+/*
+side = 0, top || side = 1, bottom
+numer_top = (-f.v - h/2)
+numer_bottom = (-f.v + h/2)
+f = O(cam) - C(obj center)
+*/
 double	get_cy_ends_numer(t_ray *ray, t_object *obj, int side)
 {
 	double	numer;
@@ -54,10 +56,13 @@ int	is_cy_ends_intersected(t_ray *ray, t_object *obj)
 	return (0);
 }
 
-// if distance(u) = hitpoint - disk center <= r: color it
-// disk center = C+(h/2)v (top)
-// disk center = C-(h/2)v (bottom)
-// C is cylinder center
+/*
+if distance(u) = hitpoint - disk center <= r: color it
+disk center = C+(h/2)v (top)
+disk center = C-(h/2)v (bottom)
+C is cylinder center
+*/
+// @TODO: rewrite the code logic
 double  clip_ends(t_ray *ray, t_object *obj, double hit, int side)
 {
     t_vec   cap_center, d_vec, point, diff, scaled_norm;
@@ -99,5 +104,3 @@ double	get_cy_ends_hit_distance(t_ray *ray, t_object *obj, int side)
 	}
 	return (NO_HIT);
 }
-
-

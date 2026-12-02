@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_sphere.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 17:19:20 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 18:51:43 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 15:02:26 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 // #include "ray.h"
 // #include "vector.h"
 
+// snap to zero returns NAN in case of nan value is an argument
 double	get_sp_determinant(t_ray* ray, t_object* obj)
 {
 	double	a;
@@ -59,7 +60,7 @@ double	get_sphere_hit_distance(t_ray* ray, t_object* obj)
 	{
 		printf("delta: %10.9f, a: %10.9f\n", delta, a);
 	}
-	if (delta < 0.0 || a < EPSILON)
+	if (delta < 0.0 || isnan(a) || isnan(b) || a < EPSILON)
 		return (NO_HIT);
 	// @V1
 	// t1 = snap_to_zero((-b-(sqrt(delta)))/(2*a));

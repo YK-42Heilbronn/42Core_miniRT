@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_ambient.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:57:59 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/29 21:08:04 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 17:13:13 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,14 @@ Light management:
 	- You must implement ambient and diffuse lighting
 */
 
-t_color ambient_lighting(t_data* data, int o_type)
+t_color ambient_lighting(t_data* data, int ind)
 {
 	// t_vec amb_c = (scale_vec(data->amb_color, 255.0));
 	t_color color;
 	t_object* obj;
 	// int r, g, b, a;
 
-	obj = get_object(data, o_type);
+	obj = get_object_by_ind(data, ind);
 	color = vec_mul(&(data->amb_color), &(obj->color));
 	color = scale_vec(color, data->amb_ratio);
 	color = scale_vec(color, 255.0);

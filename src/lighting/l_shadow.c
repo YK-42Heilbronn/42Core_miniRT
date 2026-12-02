@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_shadow.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 23:14:33 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:04:35 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,8 @@ double set_shadow_ray(t_data* data)
 	set_s_ray_origin(data);
 
 	// calculate s ray unit direction
-	s_d_ray = sub_vecs(&(data->light_pos), &(data->shadow_ray.origin));
+	s_d_ray = sub_vecs(&(data->light_pos),
+						&(data->shadow_ray.origin));
 	d_light = get_vec_len(&s_d_ray);
 	normalize_vec(&s_d_ray);
 	data->shadow_ray.norm_dir = s_d_ray;
@@ -64,22 +65,24 @@ double set_shadow_ray(t_data* data)
 }
 
 // @REQUIRE: ray(data);
-int cast_shadow_ray(t_data* data, int hit_o_type)
+int cast_shadow_ray(t_data* data, int ind)
 {
-	int i;
+	int i, len;
 	double l_distance, hit;
-	t_object* obj = 0;
+	t_object* obj;
 	//int objs_len;
 
 	l_distance = set_shadow_ray(data);
+	if (isnan(l_distance))
+		return (1);
 	// objs_len = get_objects_len(&(data->objects));
 	i = 0;
-	//printf("%d\n", objs_len);
-	while (i < 3)
+	len = get_objects_len(data);
+	while (i < len)
 	{
-		if (i != hit_o_type)
+		if (i != ind)
 		{
-			obj = get_object(data, i);
+			obj = get_object_by_ind(data, i);
 			hit = hit_distance_per_obj(&(data->shadow_ray), obj);
 			if (hit > EPSILON && hit < l_distance)
 			{
@@ -88,7 +91,6 @@ int cast_shadow_ray(t_data* data, int hit_o_type)
 		}
 		i++;
 	}
-	(void)obj;
 	return (1);
 }
 

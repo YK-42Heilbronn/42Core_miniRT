@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_cylinder_wall.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:06:57 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 03:57:45 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 15:37:17 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,28 +27,6 @@
 		v = cylinder axis
 3. if -h/2 < m < h/2, then color it
 */
-static int	is_within_cy_wall_height(t_ray *ray, t_object *obj, double t)
-{
-	t_vec	dir_vec;
-	t_vec	point;
-	t_vec	p_c;
-	double	m;
-
-	dir_vec = scale_vec(ray->norm_dir, t);
-	point = add_vecs(&ray->origin, &dir_vec);
-	p_c = sub_vecs(&point, &obj->pos);
-	m = dot_product(&p_c, &obj->axis);
-	return (fabs(m) <= obj->height / 2.0);
-}
-
-double	clip_cy_wall(t_ray *ray, t_object *obj, double t1, double t2)
-{
-	if (t1 > EPSILON && is_within_cy_wall_height(ray, obj, t1))
-		return (t1);
-	if (t2 > EPSILON && is_within_cy_wall_height(ray, obj, t2))
-		return (t2);
-	return (NO_HIT);
-}
 
 double	get_cy_wall_determinant(t_ray *ray, t_object *obj)
 {
@@ -63,18 +41,40 @@ double	get_cy_wall_determinant(t_ray *ray, t_object *obj)
 	return (delta);
 }
 
-// step2:
 int	is_cy_wall_intersected(t_ray *ray, t_object *obj)
 {
 	double	delta;
 
 	delta = get_cy_wall_determinant(ray, obj);
-	if (delta > EPSILON)
+	if (!isnan(delta) && delta > EPSILON)
 		return (1);
 	return (0);
 }
 
-// step3:
+// step2:
+static int	is_within_cy_wall_height(t_ray *ray, t_object *obj, double t)
+{
+	t_vec	dir_vec;
+	t_vec	hit_point;
+	t_vec	p_c;
+	double	m;
+
+	dir_vec = scale_vec(ray->norm_dir, t);
+	hit_point = add_vecs(&ray->origin, &dir_vec);
+	p_c = sub_vecs(&hit_point, &obj->pos);
+	m = dot_product(&p_c, &obj->axis);
+	return (fabs(m) <= obj->height / 2.0);
+}
+double	clip_cy_wall(t_ray *ray, t_object *obj, double t1, double t2)
+{
+	if (t1 > EPSILON && is_within_cy_wall_height(ray, obj, t1))
+		return (t1);
+	if (t2 > EPSILON && is_within_cy_wall_height(ray, obj, t2))
+		return (t2);
+	return (NO_HIT);
+}
+
+// step1&3:
 double	get_cy_wall_hit_distance(t_ray *ray, t_object *obj)
 {
 	double delta, t1, t2, a, b;
@@ -85,7 +85,7 @@ double	get_cy_wall_hit_distance(t_ray *ray, t_object *obj)
 	{
 		printf("delta: %10.9f, a: %10.9f\n", delta, a);
 	}
-	if (delta < 0.0 || a < EPSILON)
+	if (delta < 0.0 || isnan(a) || isnan(b) || a < EPSILON)
 		return (NO_HIT);
 	t1 = (-b - (sqrt(delta))) / (2 * a);
 	t2 = (-b + (sqrt(delta))) / (2 * a);

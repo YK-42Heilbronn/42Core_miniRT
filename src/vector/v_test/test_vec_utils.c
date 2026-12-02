@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   test_vec_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:37:52 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 16:42:09 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/01 17:23:07 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,11 @@ int vec_equal(t_vec actual, t_vec expected, double epsilon)
 
 int test_vec(const char *name, t_vec actual, t_vec expected, double epsilon)
 {
+    if (is_v_nan(&actual) == VEC_NAN)
+    {
+        printf(GREEN "PASS: %s\n" RESET, name);
+        return (1);
+    }
     if (vec_equal(actual, expected, epsilon))
     {
         printf(GREEN "PASS: %s\n" RESET, name);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_intersection.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:00:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 02:32:27 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 17:07:03 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,16 @@
 // lit = cast_shadow_ray(data, 0);
 // // data->camera.ray.hit_point = hit_point;
 // mlx_put_pixel(data->image, i, j, obj_final_color(data, 0, lit));
-static void fill_pixel(t_data* data, int i, int j, int o_type, double hit)
+static void fill_pixel(t_data* data, int i, int j, int ind, double hit)
 {
 	int lit;
 
-	lit  =0;
+	lit  = 0;
 	data->camera.ray.hit_distance = hit;
 	ray(&(data->camera.ray));
-	lit = cast_shadow_ray(data, o_type);
-	mlx_put_pixel(data->image, i, j, obj_final_color(data, o_type, lit));
+    // move this to pixel_final_color() function
+	lit = cast_shadow_ray(data, ind);
+	mlx_put_pixel(data->image, i, j, pixel_final_color(data, ind, lit));
 }
 
 static double   get_obj_hit(t_data *data, t_ray *ray, int idx)
@@ -52,7 +53,7 @@ void    fill_nearest_object_color(t_data *data, int i, int j)
     double  hit;
     double  nearest_hit;
 
-    calculate_ray_dir_per_pixel(data, i, j, 0);
+    calculate_ray_dir_per_pixel(data, i, j);
     nearest = -1;
     nearest_hit = NO_HIT;
     k = 0;
@@ -70,13 +71,13 @@ void    fill_nearest_object_color(t_data *data, int i, int j)
         fill_pixel(data, i, j, nearest, nearest_hit);
 }
 
-void ray_intersection(t_data *data)
+t_error ray_intersection(t_data *data)
 {
 	int i, j;
 
 	// === configure ray params
-	camera_basis_vecs(data);
-    view_params(data);
+	if(setup_ray_generation(data) != RAY_DIRECT_SUCCESS)
+        return (RAY_INTERSECTION_FAIL);
 	// per pixel calculations
 	j = 0;
 	// next = get_object(data, 0);
@@ -90,5 +91,6 @@ void ray_intersection(t_data *data)
 		}
 		j++;
 	}
+    return (RAY_INTERSECTION_SUCCESS);
 }
 

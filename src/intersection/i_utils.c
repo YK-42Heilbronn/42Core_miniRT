@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_utils.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:25:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 16:47:09 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/02 17:12:23 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 // clamp to near zero using EPSILON
 double	snap_to_zero(double n)
 {
+	if (isnan(n))
+		return (NAN);
 	if (fabs(n) >= EPSILON)
 		return (n);
 	else
@@ -36,19 +38,31 @@ t_object* get_object(t_data* data, t_type type)
 	return (next_obj);
 }
 
+t_object* get_object_by_ind(t_data* data, int ind)
+{
+	t_object *next_obj = NULL;
+	next_obj = data->objects;
+	while (next_obj)
+	{
+		if (next_obj->index == ind)
+			break;
+		next_obj = next_obj->next;
+	}
+	return (next_obj);
+}
+
 int get_objects_len(t_object** head)
 {
-	int i;
 	t_object* next;
 
-	i = 0;
 	next = *head;
-	while (next)
+	if (!next)
+		return (0);
+	while (next->next)
 	{
-		i++;
 		next = next->next;
 	}
-	return (i);
+	return (next->index);
 }
 
 /*
@@ -73,18 +87,19 @@ double hit_distance_per_obj(t_ray* ray, t_object* obj)
 
 	switch (obj->type)
 	{
-		case (0):
+		case (SPHERE):
 			hit = get_sphere_hit_distance(ray, obj);
 			break;
-		case (1):
+		case (PLANE):
 			hit = get_plane_hit_distance(ray, obj);
 			break;
-		case (2):
+		case (CYLINDER):
 			hit = get_cylinder_hit_distance(ray, obj);
 			break;
 		default:
-			hit = -1.0;
+			hit = NO_HIT;
 			break;
 	}
 	return (hit);
 }
+

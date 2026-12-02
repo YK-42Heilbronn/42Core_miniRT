@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_diffuse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:12:59 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 23:13:55 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:03:56 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ static double diffuse_factor(t_vec* s_normal, t_vec* light_v)
 // 	return (color);
 // }
 
-t_color	diffuse_lighting(t_data *data, int o_type)
+t_color diffuse_lighting(t_data* data, int ind)
 {
 	t_vec		s_normal;
 	t_vec		light_v;
@@ -124,7 +124,7 @@ t_color	diffuse_lighting(t_data *data, int o_type)
 	t_object	*obj;
 	double		df;
 
-	obj = get_object(data, o_type);
+	obj = get_object_by_ind(data, ind);
 	hit_pt = data->camera.ray.hit_point;
 	s_normal = get_obj_normal(&(data->camera.ray), obj,
 			data->camera.ray.hit_distance);
@@ -132,4 +132,21 @@ t_color	diffuse_lighting(t_data *data, int o_type)
 	df = diffuse_factor(&s_normal, &light_v);
 	return (scale_vec(scale_vec(obj->color, 255.0),
 			data->light_ratio * df));
+
+	color = scale_vec(scale_vec(obj->color, 255.0), data->light_ratio*df);
+
+	if (TEST_LIGHT)
+	{
+		printf(GREEN "light ratio: %10.9f\n" RESET, data->light_ratio);
+		print_vec(&(data->light_pos), GREEN "light pos" RESET);
+		print_vec(&(hit_pt), BLUE "ray hit point" RESET);
+		print_vec(&(data->light_color), "light color");
+		print_vec(&obj->color, "obj color");
+		print_vec(&s_normal, BLUE "sur normal" RESET);
+		print_vec(&light_v, BLUE "light vector" RESET);
+		printf(GREEN "df: %10.9f\n" RESET, df);
+		print_vec(&color, "obj diffuse color");
+	}
+
+	return (color);
 }
