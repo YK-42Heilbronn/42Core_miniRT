@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/12/02 00:45:12 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/02 23:48:27 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
