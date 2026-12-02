@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:52:46 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/12/02 12:48:17 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 00:27:13 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,3 +32,4 @@ t_error					set_window_params(t_data *data, double w, double h);
 void					set_aspect_ratio(t_data *data);
 
 #endif
+

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   r_ray.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 21:04:53 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/02 22:37:26 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ t_error view_params(t_data *data)
 x, y in (-1, 1)
 sx: 0.00175, sy: -0.1744
 x = col, y = row
-One can make an copy of rows and cols, then call them when need to 
+One can make an copy of rows and cols, then call them when need to
 avoid recomputing
 */
 t_error pixel_to_world(t_data *data, int col, int row)
