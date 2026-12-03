@@ -43,3 +43,5 @@
 ./miniRT new_scenes/valid_ratio_zero.rt
 ./miniRT new_scenes/valid_tiny_and_huge.rt
 ./miniRT new_scenes/valid_whitespace_tabs.rt
+./miniRT new_scenes/valid_cylinder_inside_flip.rt
+./miniRT new_scenes/valid_cylinder_upright.rt

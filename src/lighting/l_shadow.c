@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 17:43:25 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 19:19:50 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void set_s_ray_origin(t_data* data, t_object* obj)
 	t_vec s_normal;
 	double offset_v;
 
-	offset_v = 1e-2;
+	offset_v = 1e-4;
 	s_normal = get_obj_normal(&(data->camera.ray), obj, data->camera.ray.hit_distance);
 	temp = scale_vec(s_normal, offset_v);
 	data->shadow_ray.origin = add_vecs(&(data->camera.ray.hit_point), &temp);
