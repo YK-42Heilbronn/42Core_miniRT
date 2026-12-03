@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_shadow.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 21:04:35 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 00:42:40 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int cast_shadow_ray(t_data* data, int ind)
 		return (1);
 	// objs_len = get_objects_len(&(data->objects));
 	i = 0;
-	len = get_objects_len(data);
+	len = get_objects_len(&(data->objects));
 	while (i < len)
 	{
 		if (i != ind)

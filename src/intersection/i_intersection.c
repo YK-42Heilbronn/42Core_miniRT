@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_intersection.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:00:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 17:07:03 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 06:04:07 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ static void fill_pixel(t_data* data, int i, int j, int ind, double hit)
 
 	lit  = 0;
 	data->camera.ray.hit_distance = hit;
+    // printf("sp hit: %10.9f\n", data->camera.ray.hit_distance);
 	ray(&(data->camera.ray));
     // move this to pixel_final_color() function
 	lit = cast_shadow_ray(data, ind);
@@ -36,30 +37,31 @@ static double   get_obj_hit(t_data *data, t_ray *ray, int idx)
 {
     t_object    *obj;
 
-    obj = get_object(data, idx);
-    if (idx == 0)
+    obj = get_object_by_ind(data, idx);
+    if (obj->type == SPHERE)
         return (get_sphere_hit_distance(ray, obj));
-    if (idx == 1)
+    if (obj->type == PLANE)
         return (get_plane_hit_distance(ray, obj));
-    if (idx == 2)
+    if (obj->type == CYLINDER)
         return (get_cylinder_hit_distance(ray, obj));
     return (NO_HIT);
 }
 
-void    fill_nearest_object_color(t_data *data, int i, int j)
+static void    fill_nearest_object_color(t_data *data, int* i, int* j, int* len)
 {
     int     k;
     int     nearest;
     double  hit;
     double  nearest_hit;
 
-    calculate_ray_dir_per_pixel(data, i, j);
+    calculate_ray_dir_per_pixel(data, *i, *j);
     nearest = -1;
     nearest_hit = NO_HIT;
     k = 0;
-    while (k < get_objects_len(&data->objects))
+    while (k < *len)
     {
         hit = get_obj_hit(data, &data->camera.ray, k);
+        // printf("sp hit: %10.9f\n", hit);
         if (hit > EPSILON && (nearest == -1 || hit < nearest_hit))
         {
             nearest = k;
@@ -68,12 +70,13 @@ void    fill_nearest_object_color(t_data *data, int i, int j)
         k++;
     }
     if (nearest != -1)
-        fill_pixel(data, i, j, nearest, nearest_hit);
+        fill_pixel(data, *i, *j, nearest, nearest_hit);
 }
 
 t_error ray_intersection(t_data *data)
 {
 	int i, j;
+    int len;
 
 	// === configure ray params
 	if(setup_ray_generation(data) != RAY_DIRECT_SUCCESS)
@@ -81,12 +84,13 @@ t_error ray_intersection(t_data *data)
 	// per pixel calculations
 	j = 0;
 	// next = get_object(data, 0);
+    len = get_objects_len(&data->objects);
 	while (j < data->mlx_window.heigth)
 	{
 		i = 0;
 		while (i < data->mlx_window.width)
 		{
-			fill_nearest_object_color(data, i, j);
+			fill_nearest_object_color(data, &i, &j, &len);
 			i++;
 		}
 		j++;

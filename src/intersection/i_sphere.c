@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   i_sphere.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 17:19:20 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 15:02:26 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 06:02:22 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "intersection.h"
-#include "minirt.h"
 
 // #include "ray.h"
 // #include "vector.h"
@@ -27,11 +26,19 @@ double	get_sp_determinant(t_ray* ray, t_object* obj)
 	a = get_sp_quad_coeff_a(ray);
 	b = get_sp_quad_coeff_b(ray, obj);
 	c = get_sp_quad_coeff_c(ray, obj);
+	if (isnan(a))
+		printf("a is nan\n");
+	if (isnan(b))
+		printf("b is nan\n");
+	if (isnan(c))
+		printf("c is nan\n");
 	// determine detriminant = b2-4ac
-	if (TEST_INTER_SP)
-		printf("a: %10.9f, b: %10.9f, c: %10.9f\n", a, b, c);
 	delta = pow(b, 2.0) - (4 * a * c);
-	// printf("%10.9f\n", snap_to_zero(delta));
+	if (TEST_INTER_SP)
+	{
+		printf("a: %10.9f, b: %10.9f, c: %10.9f\n", a, b, c);
+		printf("delta: %10.9f\n", snap_to_zero(delta));
+	}
 	return (snap_to_zero(delta));
 }
 
@@ -58,9 +65,13 @@ double	get_sphere_hit_distance(t_ray* ray, t_object* obj)
 	b = get_sp_quad_coeff_b(ray, obj);
 	if (TEST_INTER_SP)
 	{
-		printf("delta: %10.9f, a: %10.9f\n", delta, a);
+		printf("delta: %10.9f, a: %10.9f, b: %10.9f\n", delta, a, b);
 	}
-	if (delta < 0.0 || isnan(a) || isnan(b) || a < EPSILON)
+	if (isnan(delta) ||
+		isnan(a) ||
+		isnan(b) ||
+		delta < 0.0 ||
+		a < EPSILON)
 		return (NO_HIT);
 	// @V1
 	// t1 = snap_to_zero((-b-(sqrt(delta)))/(2*a));

@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 17:42:47 by ileongar          #+#    #+#             */
-/*   Updated: 2026/12/02 00:03:08 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/03 06:51:51 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+#include "intersection.h"
 
 //TODO: rewrite hooks!!
 

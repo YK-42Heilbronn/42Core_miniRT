@@ -28,7 +28,8 @@ PARSER_FILES		= ../../src/parsing/dispatch.c \
 						../../src/parsing/utils_objects.c \
 						../../src/parsing/utils.c
 VECTOR_FILES		= ../../src/vector/v_ops.c \
-						../../src/vector/v_utils.c
+						../../src/vector/v_utils.c \
+						../../src/vector/v_valid.c
 RAY_FILES			= ../../src/ray/r_data.c \
 						../../src/ray/r_ray.c
 INTERSECTION_FILES	= ../../src/intersection/i_intersection.c \
@@ -36,9 +37,17 @@ INTERSECTION_FILES	= ../../src/intersection/i_intersection.c \
 						../../src/intersection/i_sphere.c \
 						../../src/intersection/i_sphere_utils.c \
 						../../src/intersection/i_plane.c \
-						../../src/intersection/i_plane_utils.c
+						../../src/intersection/i_plane_utils.c \
+						../../src/intersection/i_cylinder_wall_utils.c \
+						../../src/intersection/i_cylinder_wall.c \
+						../../src/intersection/i_cylinder_ends_utils.c \
+						../../src/intersection/i_cylinder_ends.c \
+						../../src/intersection/i_cylinder.c
 
-LIGHTING_FILES		= l_utils.c l_ambient.c l_diffuse.c l_color.c l_shadow.c
+LIGHTING_FILES		= l_utils.c \
+						l_ambient.c l_diffuse.c \
+						l_color.c l_shadow.c \
+						l_normals.c l_cy_normals.c
 
 LIGHT_TEST_FILES	= l_test/test.c
 

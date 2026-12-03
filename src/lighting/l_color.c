@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_color.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:56:13 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 17:03:09 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 06:08:26 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ int pixel_final_color(t_data* data, int ind, int lit)
 		color = ambient_lighting(data, ind);
 	}
 
+	if (is_v_nan(&color) == VEC_NAN)
+		return (get_rgba(0, 0, 0, 0));
 	return (get_rgba((int)color.x,
 					(int)color.y,
 					(int)color.z,

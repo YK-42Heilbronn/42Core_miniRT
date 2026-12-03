@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:58:53 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 19:25:12 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 02:51:49 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,8 @@ void ray_sphere_intersection_on_terminal(t_data *data)
 		while (i < data->mlx_window.width)
 		{
 			// === ray dir
-			calculate_ray_dir_per_pixel(data, i, j, 0);
-			hit = get_sphere_hit_distance(&(data->camera.ray), next);
+			calculate_ray_dir_per_pixel(data, i, j);
+			hit = hit_distance_per_obj(&(data->camera.ray), next);
 			if (hit > EPSILON)
 			{
 				printf(BLUE "0" RESET);

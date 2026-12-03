@@ -1,12 +1,15 @@
 NAME                = miniRT
+NAME_VAL			= miniRT_valgrind
 
 CC                  = cc
 CFLAGS              = -Wall -Wextra -Werror
+CFLAGS_VAL			= -DVALGRIND -g3
 RM                  = rm -f
 MKDIR_P             = mkdir -p
 
 INCDIR              = include
 OBJDIR              = obj
+OBJDIR_VAL			= $(OBJDIR)/val
 LIBFT_DIR           = libs/libft
 LIBFT               = $(LIBFT_DIR)/libft.a
 
@@ -20,7 +23,7 @@ MLX_FLAGS           = $(MLX) -ldl -lglfw -pthread
 INCLUDES            = -I$(INCDIR) -I$(LIBFT_DIR) -I$(MLX_DIR)/include/MLX42
 LIBS                = $(MLX_FLAGS) -lm
 
-	PARSING_FILES = 	src/parsing/dispatch.c \
+PARSING_FILES 		= 	src/parsing/dispatch.c \
 						src/parsing/file_reader.c \
 						src/parsing/ft_atod.c \
 						src/parsing/parsing_elements.c \
@@ -71,6 +74,7 @@ SRCS                = src/main.c \
                       $(WINDOW_FILES)
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)
+OBJS_VAL			= $(SRCS:%.c=$(OBJDIR_VAL)/%.o)
 
 all: $(NAME)
 
@@ -89,6 +93,18 @@ $(OBJDIR)/%.o: %.c $(INCDIR)/minirt.h
 	@$(MKDIR_P) $(@D)
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
+$(OBJDIR_VAL)/%.o: %.c $(INCDIR)/minirt.h
+	@$(MKDIR_P) $(@D)
+	@$(CC) $(CFLAGS) $(CFLAGS_VAL) $(INCLUDES) -c $< -o $@
+
+$(NAME_VAL): $(LIBFT) $(MLX) $(OBJS_VAL)
+	@$(CC) $(CFLAGS) $(CFLAGS_VAL) $(OBJS_VAL) $(LIBFT) $(LIBS) -o $(NAME_VAL)
+	@echo "$(NAME_VAL) built"
+
+valgrind: $(NAME_VAL)
+valgrind-check:
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./miniRT_valgrind scenes/minimal.rt
+
 clean:
 	@$(RM) -r $(OBJDIR)
 	@$(MAKE) -C $(LIBFT_DIR) clean
@@ -96,13 +112,14 @@ clean:
 
 fclean: clean
 	@$(RM) $(NAME)
+	@$(RM) $(NAME_VAL)
 	@$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
 bonus: all
 
-.PHONY: all clean fclean re bonus
+.PHONY: all clean fclean re bonus valgrind
 
 # NAME                = miniRT
 

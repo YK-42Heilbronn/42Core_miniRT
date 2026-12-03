@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:14:10 by ileongar          #+#    #+#             */
-/*   Updated: 2026/12/03 00:26:29 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 07:34:11 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@
 # include "vector.h"
 # include "ray.h"
 # include "lighting.h"
-// # include "libft.h"
-// # include "../../libs/MLX42/include/MLX42/MLX42.h"
+# include "libft.h"
+# include "../../libs/MLX42/include/MLX42/MLX42.h"
 
 # define EPSILON 1e-6
 # define BUFFER_SIZE 4096
@@ -33,8 +33,14 @@
 # define FOV_MIN 0.0
 # define FOV_MAX 180.0
 
+#ifdef VALGRIND
+# define WIN_W 200
+# define WIN_H 100
+#else
 # define WIN_W 800
 # define WIN_H 600
+#endif
+
 # define NO_HIT (-1.0)
 
 # ifdef __APPLE__
@@ -224,7 +230,7 @@ int                 init_window(t_data *data);
 void                close_window(void *param);
 
 /* hooks */
-void                key_hook(mlx_key_data_t keydata, void *param);
+// void                key_hook(mlx_key_data_t keydata, void *param);
 void                resize_hook(int32_t width, int32_t height, void *param);
 void                setup_hooks(t_data *data);
 

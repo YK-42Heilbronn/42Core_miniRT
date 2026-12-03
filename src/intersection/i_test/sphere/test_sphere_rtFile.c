@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:32:09 by ykonka            #+#    #+#             */
-/*   Updated: 2026/11/30 19:23:22 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 03:20:31 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@
    up       = (0, 1, 0)
 
    The function signature is:
-   calculate_ray_dir_per_pixel(data, row, col, setup)
+   calculate_ray_dir_per_pixel(data, row, col)
 
    Therefore:
    row = vertical pixel coordinate
@@ -102,7 +102,7 @@ static void run_pipeline_tests(t_data *data)
     //    Camera is at (-50, 0, 20), looking along +z.
     //    Sphere center is (0, 0, 20), radius 10.
     //    The central ray remains at x = -50, so it misses the sphere. */
-    // calculate_ray_dir_per_pixel(data, center_row, center_col, 0);
+    // calculate_ray_dir_per_pixel(data, center_row, center_col);
 
     // print_pixel_ray(data, center_row, center_col);
 
@@ -112,7 +112,7 @@ static void run_pipeline_tests(t_data *data)
     // /* Left-edge pixel, middle row.
     //    This should generate a ray angled to the left.
     //    It should not hit the sphere. */
-    // calculate_ray_dir_per_pixel(data, center_row, 0, 0);
+    // calculate_ray_dir_per_pixel(data, center_row, 0);
 
     // print_pixel_ray(data, center_row, 0);
 
@@ -122,7 +122,7 @@ static void run_pipeline_tests(t_data *data)
     // /* Right-edge pixel, middle row.
     //    This should generate a ray angled to the right.
     //    It may hit the sphere, depending on FOV and aspect ratio. */
-    // calculate_ray_dir_per_pixel(data, center_row, width - 1, 0);
+    // calculate_ray_dir_per_pixel(data, center_row, width - 1);
 
     // print_pixel_ray(data, center_row, width - 1);
 
@@ -131,7 +131,7 @@ static void run_pipeline_tests(t_data *data)
     // /* Top-center pixel.
     //    This should generate a ray angled upward.
     //    It should not hit the sphere. */
-    // calculate_ray_dir_per_pixel(data, 0, center_col, 0);
+    // calculate_ray_dir_per_pixel(data, 0, center_col);
 
     // print_pixel_ray(data, 0, center_col);
 
@@ -141,7 +141,7 @@ static void run_pipeline_tests(t_data *data)
     // /* Bottom-center pixel.
     //    This should generate a ray angled downward.
     //    It may hit the plane, but should not hit the sphere. */
-    // calculate_ray_dir_per_pixel(data, height - 1, center_col, 0);
+    // calculate_ray_dir_per_pixel(data, height - 1, center_col);
 
     // print_pixel_ray(data, height - 1, center_col);
 
@@ -161,7 +161,7 @@ static void run_pipeline_tests(t_data *data)
 
     while (col < width)
     {
-        calculate_ray_dir_per_pixel(data, col, center_row, 0);
+        calculate_ray_dir_per_pixel(data, col, center_row);
 
         if (has_sphere_hit(data))
         {
@@ -192,7 +192,7 @@ static void run_pipeline_tests(t_data *data)
 
     while (row < height)
     {
-        calculate_ray_dir_per_pixel(data, center_col, row, 0);
+        calculate_ray_dir_per_pixel(data, center_col, row);
 
         if (has_sphere_hit(data))
         {
@@ -206,7 +206,7 @@ static void run_pipeline_tests(t_data *data)
     }
 
     printf("middle column hit count: %d\n", column_hits);
-    test_int("middle row contains sphere hits",
+    test_int("middle column contains sphere hits",
         column_hits > 0, 1);
 
     /* Full-image scan.
@@ -225,7 +225,7 @@ static void run_pipeline_tests(t_data *data)
 
         while (col < width)
         {
-            calculate_ray_dir_per_pixel(data, col, row, 0);
+            calculate_ray_dir_per_pixel(data, col, row);
 
             if (has_sphere_hit(data))
                 total_hits++;

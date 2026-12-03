@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ileongar <ileongar@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:20:07 by ileongar          #+#    #+#             */
-/*   Updated: 2026/11/30 21:57:47 by ileongar         ###   ########.fr       */
+/*   Updated: 2026/12/03 06:50:18 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+#include "intersection.h"
 
 //TODO: delete tests, scenes and bad_scenes before submission --> was added for test purposes
 
 // int main(int argc, char **argv)
 // {
 //     t_data  data;
-    
 //     if (argc != 2)
 //     {
 //         write(2, "Error\nusage: ./miniRT <scene.rt>\n", 33);

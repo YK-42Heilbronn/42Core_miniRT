@@ -28,7 +28,8 @@ PARSER_FILES		= ../../src/parsing/dispatch.c \
 						../../src/parsing/utils_objects.c \
 						../../src/parsing/utils.c
 VECTOR_FILES		= ../../src/vector/v_ops.c \
-						../../src/vector/v_utils.c
+						../../src/vector/v_utils.c \
+						../../src/vector/v_valid.c
 RAY_FILES			= ../../src/ray/r_data.c \
 						../../src/ray/r_ray.c
 LIGHTING_FILES		= ../../src/lighting/l_utils.c \
@@ -54,6 +55,7 @@ SP_TEST_FILES		= i_test/sphere/test_sphere.c
 SP_RT_TEST_FILES	= i_test/sphere/test_sphere_rtFile.c
 SP_RIGHT_EDGE_RAY	= i_test/sphere/test_right_edge_ray_dir.c
 SP_TERMINAL			= i_test/sphere/test_sphere_on_terminal.c
+SP_DEBUG_FILE		= i_test/sphere/test_sphere_debug.c
 
 PL_TEST_FILES	 	= i_test/plane/test_plane.c
 PL_TERMINAL			= i_test/plane/test_plane_on_terminal.c
@@ -62,22 +64,25 @@ CY_TEST_FILES		= i_test/cylinder/test_cylinder.c
 
 MLX_TEST_FILES		= i_test/test_mlx.c
 
+OBJECTS_TEST_FILE	= i_test/test_t_objects.c
+
 SRCS                = i_test/test_utils.c \
 						$(PARSER_FILES) \
 						$(VECTOR_FILES) \
 						$(RAY_FILES) \
 						$(LIGHTING_FILES) \
 						$(INTERSECTION_FILES) \
-						$(CY_TEST_FILES)
+						$(MLX_TEST_FILES)
 # 						$(SP_TERMINAL)
 # 						$(SP_RIGHT_EDGE_RAY)
 # 						$(SP_RT_TEST_FILES)
 # 						$(SP_TEST_FILES)
+# 						$(SP_DEBUG_FILE)
 # 						$(PL_TEST_FILES)
 # 						$(PL_TERMINAL)
 # 						$(MLX_TEST_FILES)
 # 						$(CY_TEST_FILES)
-
+# 						$(OBJECTS_TEST_FILE)
 
 OBJS                = $(SRCS:%.c=$(OBJDIR)/%.o)
 

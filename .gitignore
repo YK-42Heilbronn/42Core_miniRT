@@ -2,15 +2,10 @@
 .project
 *.docx
 libs/MLX42
-<<<<<<< Updated upstream
-.DS_Store
-src/QUICK_CHECK.c
-src/tasks.md
-=======
 *DS_Store
 src/tasks.md
 src/QUICK_CHECK.c
->>>>>>> Stashed changes
+*checklist.md
 
 # Prerequisites
 *.d

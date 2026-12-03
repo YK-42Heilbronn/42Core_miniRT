@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 17:05:59 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/11/29 13:42:38 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 02:02:37 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,13 @@
 #define WIDTH 800
 #define HEIGHT 600
 
+int exit_program(mlx_t* mlx)
+{
+	mlx_terminate(mlx);
+	fprintf(stderr, "ray intersection failed\n");
+	return (EXIT_FAILURE);
+}
+
 int32_t	main(int argc, char *argv[])
 {
 	t_data		data;
@@ -112,7 +119,8 @@ int32_t	main(int argc, char *argv[])
 	// 	i++;
 	// }
 
-	ray_intersection(&data);
+	if (ray_intersection(&data) == RAY_INTERSECTION_FAIL)
+		return (exit_program(mlx));
 
 	if (mlx_image_to_window(mlx, image, 0, 0) < 0)
 	{

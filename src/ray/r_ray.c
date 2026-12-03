@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:30:18 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 22:37:26 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 02:02:04 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,9 @@ t_error camera_basis_vecs(t_data *data)
 	data->camera.forward = forward;
 	data->camera.right = right;
 	data->camera.up = up;
-	if (is_v_nan(&(data->camera.forward)) == VEC_VALID ||
-		is_v_nan(&(data->camera.right)) == VEC_VALID ||
-		is_v_nan(&(data->camera.up)) == VEC_VALID)
+	if (is_v_nan(&(data->camera.forward)) != VEC_VALID ||
+		is_v_nan(&(data->camera.right)) != VEC_VALID ||
+		is_v_nan(&(data->camera.up)) != VEC_VALID)
 		return (VEC_OPS_FAIL);
 	return (VEC_OPS_SUCCESS);
 }
@@ -159,9 +159,13 @@ t_error ray_direction(t_data *data)
 t_error	setup_ray_generation(t_data *data)
 {
     if (camera_basis_vecs(data) != VEC_OPS_SUCCESS)
-        return (RAY_DIRECT_FAIL);
+    {
+		return (RAY_DIRECT_FAIL);
+	}
     if (view_params(data) != VEC_OPS_SUCCESS)
-        return (RAY_DIRECT_FAIL);
+    {
+		return (RAY_DIRECT_FAIL);
+	}
     return (RAY_DIRECT_SUCCESS);
 }
 
