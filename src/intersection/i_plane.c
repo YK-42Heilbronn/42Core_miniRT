@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_plane.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 12:20:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 15:06:46 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 18:38:53 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,8 @@ double	get_plane_hit_distance(t_ray* ray, t_object* obj)
 
 	// Normalize the axis vector
 	denom = get_pl_denom(ray, obj);
+	if (fabs(dot_product(&(obj->axis), &(ray->norm_dir))) < EPSILON)
+		return (NO_HIT);
 	if (!(isnan(denom)) && fabs(denom) >= EPSILON)
 	{
 		numer = get_pl_numer(ray, obj);

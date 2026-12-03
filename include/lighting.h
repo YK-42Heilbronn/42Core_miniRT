@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lighting.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:44:47 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 17:33:13 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 16:15:01 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ t_vec					diffuse_lighting(t_data *data, int ind);
 int						pixel_final_color(t_data *data, int ind, int lit);
 
 // l_shadow.c
-double					set_shadow_ray(t_data *data);
+double					set_shadow_ray(t_data *data, t_object* obj);
 int						cast_shadow_ray(t_data *data, int ind);
 
 // l_normals.c

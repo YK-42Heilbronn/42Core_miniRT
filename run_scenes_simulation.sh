@@ -24,3 +24,4 @@
 ./miniRT scenes/t1_before.rt
 ./miniRT scenes/t2_after.rt
 ./miniRT scenes/t2_before.rt
+./miniRT scenes/3_scene_sp_test_shadow_acne_example.rt

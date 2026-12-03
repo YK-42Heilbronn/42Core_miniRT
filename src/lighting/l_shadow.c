@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 10:06:05 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 17:43:25 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,21 +40,29 @@ Formula && Pseudocode:
 */
 
 // @TODO: to apply normal to s ray origin to avoid shadow acne
-void set_s_ray_origin(t_data* data)
+// O(shadow) = P + (epsilon*s_normal);
+void set_s_ray_origin(t_data* data, t_object* obj)
 {
-	data->shadow_ray.origin = data->camera.ray.hit_point;
+	t_vec temp;
+	t_vec s_normal;
+	double offset_v;
+
+	offset_v = 1e-2;
+	s_normal = get_obj_normal(&(data->camera.ray), obj, data->camera.ray.hit_distance);
+	temp = scale_vec(s_normal, offset_v);
+	data->shadow_ray.origin = add_vecs(&(data->camera.ray.hit_point), &temp);
 }
 
 // @REQUIRE: must be invoked after the first object hit point
 // both origin and direction vecs are set and determined,
 // afterwards set to shadow ray dire vec of data struct element
-double set_shadow_ray(t_data* data)
+double set_shadow_ray(t_data* data, t_object* obj)
 {
 	t_vec s_d_ray;
 	double d_light;
 
 	// set s ray origin
-	set_s_ray_origin(data);
+	set_s_ray_origin(data, obj);
 
 	// calculate s ray unit direction
 	s_d_ray = sub_vecs(&(data->light_pos),
@@ -73,7 +81,7 @@ int cast_shadow_ray(t_data* data, int ind)
 	double l_distance, hit;
 	t_object* obj;
 
-	l_distance = set_shadow_ray(data);
+	l_distance = set_shadow_ray(data, get_object_by_ind(data, ind));
 	if (isnan(l_distance))
 		return (1);
 
