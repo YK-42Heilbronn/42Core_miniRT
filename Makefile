@@ -35,14 +35,16 @@ PARSING_FILES 		= 	src/parsing/dispatch.c \
 						src/parsing/utils_objects.c \
 						src/parsing/utils.c
 
-VECTOR_FILES = 			src/vector/v_ops.c \
+VECTOR_FILES 		= 	src/vector/v_ops.c \
                 		src/vector/v_utils.c \
 						src/vector/v_valid.c
 
-RAY_FILES = 			src/ray/r_data.c \
-                		src/ray/r_ray.c
+RAY_FILES 			= 	src/ray/r_camera.c \
+						src/ray/r_data.c \
+                		src/ray/r_ray.c \
+						src/ray/r_utils.c
 
-INTERSECTION_FILES = 	src/intersection/i_cylinder_ends_utils.c \
+INTERSECTION_FILES  = 	src/intersection/i_cylinder_ends_utils.c \
 						src/intersection/i_cylinder_ends.c \
 						src/intersection/i_cylinder_wall_utils.c \
 						src/intersection/i_cylinder_wall.c \

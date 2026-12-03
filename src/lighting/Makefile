@@ -31,7 +31,9 @@ VECTOR_FILES		= ../../src/vector/v_ops.c \
 						../../src/vector/v_utils.c \
 						../../src/vector/v_valid.c
 RAY_FILES			= ../../src/ray/r_data.c \
-						../../src/ray/r_ray.c
+						../../src/ray/r_ray.c \
+						../../src/ray/r_camera.c \
+						../../src/ray/r_utils.c
 INTERSECTION_FILES	= ../../src/intersection/i_intersection.c \
 						../../src/intersection/i_utils.c \
 						../../src/intersection/i_sphere.c \

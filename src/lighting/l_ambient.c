@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_ambient.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:57:59 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 17:13:13 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 09:11:14 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,8 @@ Light management:
 
 t_color ambient_lighting(t_data* data, int ind)
 {
-	// t_vec amb_c = (scale_vec(data->amb_color, 255.0));
 	t_color color;
 	t_object* obj;
-	// int r, g, b, a;
 
 	obj = get_object_by_ind(data, ind);
 	color = vec_mul(&(data->amb_color), &(obj->color));
@@ -42,13 +40,6 @@ t_color ambient_lighting(t_data* data, int ind)
 		print_vec(&(obj->color), "obj-color");
 		print_vec(&color, "final-obj-amb-color");
 	}
-
-	// // to return rgba value
-	// r = (int)color.x;
-	// g = (int)color.y;
-	// b = (int)color.z;
-	// a = 255;
-	// return (get_rgba(r, g, b, a));
 
 	return (color);
 }

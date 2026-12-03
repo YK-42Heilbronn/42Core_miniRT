@@ -6,32 +6,30 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:37:30 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 03:11:38 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 08:53:40 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
 #include "intersection.h"
+#include "minirt.h"
 #include "test.h"
 
-int main(int argc, char* argv[])
+int	main(int argc, char *argv[])
 {
-    t_data  data;
+	t_data	data;
 
-    if (argc != 2)
-    {
-        write(2, "Error\nusage: ./miniRT <scene.rt>\n", 33);
-        return (1);
-    }
-    ft_bzero(&data, sizeof(t_data));
-    if (parsing_scene(argv[1], &data))
-        return (1);
-
-    set_window_params(&data, 800, 400);
-    setup_ray_generation(&data);
+	if (argc != 2)
+	{
+		write(2, "Error\nusage: ./miniRT <scene.rt>\n", 33);
+		return (1);
+	}
+	ft_bzero(&data, sizeof(t_data));
+	if (parsing_scene(argv[1], &data))
+		return (1);
+	set_window_params(&data, 800, 400);
+	setup_ray_generation(&data);
 	// printf("before");
-    calculate_ray_dir_per_pixel(&data, 799, 199);
+	calculate_ray_direction_per_pixel(&data, 799, 199);
 	// printf("after");
-
-    return (0);
+	return (0);
 }

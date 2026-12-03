@@ -26,7 +26,9 @@ LIBS                = -lm
 VECTOR_FILES		= v_ops.c v_valid.c v_utils.c
 
 # RAY_FILES			= ../../src/ray/r_data.c \
-# 						../../src/ray/r_ray.c
+# 						../../src/ray/r_ray.c \
+# 						../../src/ray/r_camera.c \
+# 						../../src/ray/r_utils.c
 
 VECTOR_TEST_OPS   = v_test/test_vec_ops.c
 VECTOR_TEST_UTILS   = v_test/test_vec_utils.c

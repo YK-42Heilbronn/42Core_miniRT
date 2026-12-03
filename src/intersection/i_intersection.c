@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:00:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 06:04:07 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 09:06:54 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,16 @@
 // lit = cast_shadow_ray(data, 0);
 // // data->camera.ray.hit_point = hit_point;
 // mlx_put_pixel(data->image, i, j, obj_final_color(data, 0, lit));
-static void fill_pixel(t_data* data, int i, int j, int ind, double hit)
+static void fill_pixel(t_data* data, int* i, int* j, int ind, double hit)
 {
 	int lit;
 
 	lit  = 0;
-	data->camera.ray.hit_distance = hit;
     // printf("sp hit: %10.9f\n", data->camera.ray.hit_distance);
-	ray(&(data->camera.ray));
+	ray(&(data->camera.ray), hit);
     // move this to pixel_final_color() function
 	lit = cast_shadow_ray(data, ind);
-	mlx_put_pixel(data->image, i, j, pixel_final_color(data, ind, lit));
+	mlx_put_pixel(data->image, *i, *j, pixel_final_color(data, ind, lit));
 }
 
 static double   get_obj_hit(t_data *data, t_ray *ray, int idx)
@@ -54,7 +53,7 @@ static void    fill_nearest_object_color(t_data *data, int* i, int* j, int* len)
     double  hit;
     double  nearest_hit;
 
-    calculate_ray_dir_per_pixel(data, *i, *j);
+    calculate_ray_direction_per_pixel(data, *i, *j);
     nearest = -1;
     nearest_hit = NO_HIT;
     k = 0;
@@ -70,7 +69,7 @@ static void    fill_nearest_object_color(t_data *data, int* i, int* j, int* len)
         k++;
     }
     if (nearest != -1)
-        fill_pixel(data, *i, *j, nearest, nearest_hit);
+        fill_pixel(data, i, j, nearest, nearest_hit);
 }
 
 t_error ray_intersection(t_data *data)

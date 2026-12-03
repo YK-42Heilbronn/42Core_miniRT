@@ -27,7 +27,9 @@ VECTOR_FILES		= ../../src/vector/v_ops.c \
 						../../src/vector/v_utils.c
 
 RAY_FILES			= ../../src/ray/r_data.c \
-						../../src/ray/r_ray.c
+						../../src/ray/r_ray.c \
+						../../src/ray/r_camera.c \
+						../../src/ray/r_utils.c
 
 RAY_TEST_FILES		= r_test/test.c
 RAY_VIEW_PORT_TEST_FILES		= r_test/test_view_port_params.c

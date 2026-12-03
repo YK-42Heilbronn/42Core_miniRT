@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 03:58:06 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 04:50:57 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 08:53:40 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int32_t	main(int argc, char *argv[])
 	set_window_params(&data, 800, 400);
 	camera_basis_vecs(&data);
 	view_params(&data);
-	calculate_ray_dir_per_pixel(&data, 542, 200);
+	calculate_ray_direction_per_pixel(&data, 542, 200);
 	hit = get_sphere_hit_distance(&(data.camera.ray), get_object_by_ind(&data, 0));
 	printf(GREEN "Direct sphere test: hit = %f\n" RESET, hit);
 	test_sp_direct();

@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:12:59 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 02:10:45 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 09:17:45 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,6 @@ formula:
 	f(d) = max(0, n.l)
 	C(d) = b . c(l)/255 . f(d) . c(o)
 */
-// static t_vec get_sphere_normal(t_vec* hit_pt, t_vec* obj_cntr)
-// {
-// 	t_vec temp;
-// 	t_vec normal;
-
-// 	temp = sub_vecs(hit_pt, obj_cntr);
-// 	normal = vec_div(&temp, get_vec_len(&temp));
-
-// 	return (normal);
-// }
 
 static t_vec light_vec(t_vec* light_pos, t_vec* hit_pt)
 {
@@ -76,19 +66,13 @@ madatory: c(l)/255 = (1, 1, 1)
 t_color diffuse_lighting(t_data* data, int ind)
 {
 	t_vec s_normal, light_v;
-	t_vec hit_pt, obj_c, light_p;
 	t_color color;
 	t_object* obj;
 	double df;
 
 	obj = get_object_by_ind(data, ind);
-	hit_pt = data->camera.ray.hit_point;
-	obj_c = obj->pos;
-	light_p = data->light_pos;
-
 	s_normal = get_obj_normal(&(data->camera.ray), obj, data->camera.ray.hit_distance);
-
-	light_v = light_vec(&light_p, &hit_pt);
+	light_v = light_vec(&(data->light_pos), &(data->camera.ray.hit_point));
 	df = diffuse_factor(&s_normal, &light_v);
 
 	color = scale_vec(scale_vec(obj->color, 255.0), data->light_ratio*df);
@@ -97,7 +81,7 @@ t_color diffuse_lighting(t_data* data, int ind)
 	{
 		printf(GREEN "light ratio: %10.9f\n" RESET, data->light_ratio);
 		print_vec(&(data->light_pos), GREEN "light pos" RESET);
-		print_vec(&(hit_pt), BLUE "ray hit point" RESET);
+		print_vec(&(data->camera.ray.hit_point), BLUE "ray hit point" RESET);
 		print_vec(&(data->light_color), "light color");
 		print_vec(&obj->color, "obj color");
 		print_vec(&s_normal, BLUE "sur normal" RESET);
