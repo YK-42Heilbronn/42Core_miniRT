@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:12:59 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 09:17:45 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 09:28:42 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,6 @@ static double diffuse_factor(t_vec* s_normal, t_vec* light_v)
 }
 
 /*
-t_vec get_suf_normal()
 C(d) = b . c(l)/255 . f(d) . c(o)
 madatory: c(l)/255 = (1, 1, 1)
 */

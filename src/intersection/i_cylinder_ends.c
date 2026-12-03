@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_cylinder_ends.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:42:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/02 15:44:00 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/12/03 12:36:13 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,19 @@ double  clip_ends(t_ray *ray, t_object *obj, double hit, int side)
         return (hit);
     return (NO_HIT);
 }
+
+// /*
+// to clip ends of the cylinder where they are defined on infinite plane,
+// we use the distance measurement between the center of the ends which has
+// circular shape, with the radius of the ends. this mathematical relation between these 2
+// properties of the cylinder are very convinient to render the cylinder top
+// & bottom ends
+// -------------------------------------------------------------------------
+
+// */
+// double clip_ends()
+// {
+// }
 
 double	get_cy_ends_hit_distance(t_ray *ray, t_object *obj, int side)
 {

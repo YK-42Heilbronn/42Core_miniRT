@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 00:42:40 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 10:06:05 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,8 @@ void set_s_ray_origin(t_data* data)
 }
 
 // @REQUIRE: must be invoked after the first object hit point
+// both origin and direction vecs are set and determined,
+// afterwards set to shadow ray dire vec of data struct element
 double set_shadow_ray(t_data* data)
 {
 	t_vec s_d_ray;
@@ -67,18 +69,17 @@ double set_shadow_ray(t_data* data)
 // @REQUIRE: ray(data);
 int cast_shadow_ray(t_data* data, int ind)
 {
-	int i, len;
+	int i, o_len;
 	double l_distance, hit;
 	t_object* obj;
-	//int objs_len;
 
 	l_distance = set_shadow_ray(data);
 	if (isnan(l_distance))
 		return (1);
-	// objs_len = get_objects_len(&(data->objects));
+
 	i = 0;
-	len = get_objects_len(&(data->objects));
-	while (i < len)
+	o_len = get_objects_len(&(data->objects));
+	while (i < o_len)
 	{
 		if (i != ind)
 		{
@@ -93,25 +94,3 @@ int cast_shadow_ray(t_data* data, int ind)
 	}
 	return (1);
 }
-
-// @REQUIRE: ray(data);
-// int	cast_shadow_ray(t_data *data, t_object *hit_obj)
-// {
-// 	t_object	*obj;
-// 	double		l_distance;
-// 	double		hit;
-
-// 	l_distance = set_shadow_ray(data);
-// 	obj = data->objects;
-// 	while (obj)
-// 	{
-// 		if (obj != hit_obj)
-// 		{
-// 			hit = hit_distance_per_obj(&(data->shadow_ray), obj);
-// 			if (hit > EPSILON && hit < l_distance)
-// 				return (0);
-// 		}
-// 		obj = obj->next;
-// 	}
-// 	return (1);
-// }

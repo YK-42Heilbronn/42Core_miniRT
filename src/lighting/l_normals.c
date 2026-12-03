@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 01:57:11 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/01 04:22:07 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/03 10:06:30 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,20 +54,3 @@ t_vec   get_plane_normal(t_ray *ray, t_object *obj, double hit)
         n = scale_vec(n, -1.0);
     return (n);
 }
-
-// t_vec   get_cylinder_normal(t_ray *ray, t_object *obj, double hit)
-// {
-//     t_vec   dir_vec;
-//     t_vec   point;
-//     t_vec   p_c;
-//     t_vec   n;
-
-//     dir_vec = scale_vec(ray->norm_dir, hit);
-//     point = add_vecs(&ray->origin, &dir_vec);
-//     p_c = sub_vecs(&point, &obj->pos);
-//     n = get_cy_wall_f_perpndr(&p_c, &obj->axis);
-// 	normalize_vec(&n);
-// 	if (dot_product(&n, &ray->norm_dir) > 0.0)
-// 		n = scale_vec(n, -1.0);
-// 	return (n);
-// }
