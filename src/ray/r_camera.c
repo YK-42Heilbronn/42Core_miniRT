@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   r_camera.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 08:44:53 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 08:51:20 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/05 21:34:44 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,19 @@ t_error camera_basis_vecs(t_data *data)
 	// calculate the camera positional vectors
 	t_vec forward = data->cam_dir;
 	normalize_vec(&forward);
-	t_vec world_up = get_world_basis_vector(2);
+	t_vec ups[3];
+	t_vec world_up;
+	ups[0] = get_world_basis_vector(1);
+	ups[1] = get_world_basis_vector(2);
+	ups[2] = get_world_basis_vector(3);
+	if (fabs(dot_product(&forward, &ups[1])) < 0.999)
+		world_up = ups[1];
+	else if (fabs(dot_product(&forward, &ups[0])) < 0.999)
+		world_up = ups[0];
+	else
+		world_up = ups[2];
+	// t_vec world_up = get_world_basis_vector(2);
+	printf("%10.9f\n", dot_product(&forward, &world_up));
 	t_vec right = cross_product(&world_up, &forward);
 	normalize_vec(&right);
 	t_vec up = cross_product(&forward, &right);

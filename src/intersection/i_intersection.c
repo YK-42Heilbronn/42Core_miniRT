@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   i_intersection.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:00:41 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 17:36:07 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/05 19:15:53 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ static void fill_pixel(t_data* data, int* i, int* j, int ind, double hit)
     // printf("sp hit: %10.9f\n", data->camera.ray.hit_distance);
 	ray(&(data->camera.ray), hit);
     // move this to pixel_final_color() function
-	// lit = cast_shadow_ray(data, ind);
-	mlx_put_pixel(data->image, *i, *j, pixel_final_color(data, ind, 1));
+	lit = cast_shadow_ray(data, ind);
+	mlx_put_pixel(data->image, *i, *j, pixel_final_color(data, ind, lit));
 }
 
 static double   get_obj_hit(t_data *data, t_ray *ray, int idx)

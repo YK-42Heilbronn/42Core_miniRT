@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   l_shadow.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:51:43 by ykonka            #+#    #+#             */
-/*   Updated: 2026/12/03 19:19:50 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/12/05 21:20:49 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,14 +43,15 @@ Formula && Pseudocode:
 // O(shadow) = P + (epsilon*s_normal);
 void set_s_ray_origin(t_data* data, t_object* obj)
 {
-	t_vec temp;
-	t_vec s_normal;
-	double offset_v;
-
-	offset_v = 1e-4;
-	s_normal = get_obj_normal(&(data->camera.ray), obj, data->camera.ray.hit_distance);
-	temp = scale_vec(s_normal, offset_v);
-	data->shadow_ray.origin = add_vecs(&(data->camera.ray.hit_point), &temp);
+	// t_vec temp;
+	// t_vec s_normal;
+	// double offset_v;
+	(void)obj;
+	// offset_v = 1e-4;
+	// s_normal = get_obj_normal(&(data->camera.ray), obj, data->camera.ray.hit_distance);
+	// temp = scale_vec(s_normal, offset_v);
+	// data->shadow_ray.origin = add_vecs(&(data->camera.ray.hit_point), &temp);
+	data->shadow_ray.origin = data->camera.ray.hit_point;
 }
 
 // @REQUIRE: must be invoked after the first object hit point
@@ -93,7 +94,9 @@ int cast_shadow_ray(t_data* data, int ind)
 		{
 			obj = get_object_by_ind(data, i);
 			hit = hit_distance_per_obj(&(data->shadow_ray), obj);
-			if (hit > EPSILON && hit < l_distance)
+			// dark spickles are removed just by substracting EPSILON from the l_distance
+			// the adding surface normal components fractional in this case ineffective
+			if (hit > EPSILON && hit < l_distance - EPSILON)
 			{
 				return (0);
 			}
